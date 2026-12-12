@@ -2,7 +2,7 @@
 
 > Diego Vargas Palominos is an engineer from the Pontifical Catholic University of Chile and teaches mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He leads projects at Fundación Phaway, Khan Academy's implementation partner in Chile. Since 2019 he has shared free math on his YouTube channel, PSU Diego. His goal is to become Chile's Minister of Education.
 
-- Website: https://diegovarpal.com/
+- Website: https://diegovarpal.vercel.app/
 - LinkedIn: https://www.linkedin.com/in/diegovarpal/
 - YouTube: https://www.youtube.com/@psudiego
 - Email: diego010427@gmail.com
@@ -197,8 +197,8 @@ Languages and tools: Languages: Spanish (native) and English (TOEIC 960/990). To
 
 ## Press kit
 
-- Press kit (ZIP: bios, key facts and photos): https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
-- One-page CV (PDF): https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf
+- Press kit (ZIP: bios, key facts and photos): https://diegovarpal.vercel.app/kit/diego-vargas-palominos-press-kit.zip
+- One-page CV (PDF): https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-en.pdf
 
 ### Short bio
 
@@ -227,6 +227,6 @@ Diego Vargas Palominos is an Electrical Industrial Engineer from the Pontifical 
 
 ## Other languages and files
 
-- Spanish version: https://diegovarpal.com/es/diego.md
-- llms.txt: https://diegovarpal.com/llms.txt
-- diego.json: https://diegovarpal.com/diego.json
+- Spanish version: https://diegovarpal.vercel.app/es/diego.md
+- llms.txt: https://diegovarpal.vercel.app/llms.txt
+- diego.json: https://diegovarpal.vercel.app/diego.json

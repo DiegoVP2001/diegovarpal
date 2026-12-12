@@ -2,7 +2,7 @@
 
 > Diego Vargas Palominos es ingeniero de la Pontificia Universidad Católica de Chile y hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, con Enseña Chile. Lidera proyectos en Fundación Phaway, que implementa Khan Academy en Chile. Desde 2019 comparte matemática gratis en su canal PSU Diego. Su meta es ser Ministro de Educación de Chile.
 
-- Sitio web: https://diegovarpal.com/es/
+- Sitio web: https://diegovarpal.vercel.app/es/
 - LinkedIn: https://www.linkedin.com/in/diegovarpal/
 - YouTube: https://www.youtube.com/@psudiego
 - Correo: diego010427@gmail.com
@@ -197,8 +197,8 @@ Idiomas y herramientas: Idiomas: español (nativo) e inglés (TOEIC 960/990). He
 
 ## Kit de prensa
 
-- Kit de prensa (ZIP: bios, datos clave y fotos): https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
-- CV de una página (PDF): https://diegovarpal.com/cv/diego-vargas-palominos-cv-es.pdf
+- Kit de prensa (ZIP: bios, datos clave y fotos): https://diegovarpal.vercel.app/kit/diego-vargas-palominos-press-kit.zip
+- CV de una página (PDF): https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-es.pdf
 
 ### Bio corta
 
@@ -227,6 +227,6 @@ Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Unive
 
 ## Otros idiomas y archivos
 
-- Versión en inglés: https://diegovarpal.com/diego.md
-- llms.txt: https://diegovarpal.com/llms.txt
-- diego.json: https://diegovarpal.com/diego.json
+- Versión en inglés: https://diegovarpal.vercel.app/diego.md
+- llms.txt: https://diegovarpal.vercel.app/llms.txt
+- diego.json: https://diegovarpal.vercel.app/diego.json

@@ -6,20 +6,20 @@ Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish
 
 ## Pages
 
-- [Website, English](https://diegovarpal.com/): journey, publications, certifications, press and contact
-- [Sitio web, español](https://diegovarpal.com/es/): same content in Chilean Spanish
+- [Website, English](https://diegovarpal.vercel.app/): journey, publications, certifications, press and contact
+- [Sitio web, español](https://diegovarpal.vercel.app/es/): same content in Chilean Spanish
 
 ## Machine-readable
 
-- [diego.md](https://diegovarpal.com/diego.md): full profile in Markdown (English)
-- [diego.md, español](https://diegovarpal.com/es/diego.md): full profile in Markdown (Spanish)
-- [diego.json](https://diegovarpal.com/diego.json): the same data as JSON, in both languages
+- [diego.md](https://diegovarpal.vercel.app/diego.md): full profile in Markdown (English)
+- [diego.md, español](https://diegovarpal.vercel.app/es/diego.md): full profile in Markdown (Spanish)
+- [diego.json](https://diegovarpal.vercel.app/diego.json): the same data as JSON, in both languages
 
 ## Documents
 
-- [One-page CV, English (PDF)](https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf)
-- [CV de una página, español (PDF)](https://diegovarpal.com/cv/diego-vargas-palominos-cv-es.pdf)
-- [Press kit (ZIP)](https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip): bios, key facts and photos
+- [One-page CV, English (PDF)](https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-en.pdf)
+- [CV de una página, español (PDF)](https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-es.pdf)
+- [Press kit (ZIP)](https://diegovarpal.vercel.app/kit/diego-vargas-palominos-press-kit.zip): bios, key facts and photos
 
 ## Elsewhere
 

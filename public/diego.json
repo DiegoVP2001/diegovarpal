@@ -2,8 +2,8 @@
   "name": "Diego Vargas Palominos",
   "updated": "2026-12-12",
   "website": {
-    "en": "https://diegovarpal.com/",
-    "es": "https://diegovarpal.com/es/"
+    "en": "https://diegovarpal.vercel.app/",
+    "es": "https://diegovarpal.vercel.app/es/"
   },
   "contact": {
     "email": "diego010427@gmail.com",
@@ -578,16 +578,16 @@
     }
   ],
   "files": {
-    "llms_txt": "https://diegovarpal.com/llms.txt",
+    "llms_txt": "https://diegovarpal.vercel.app/llms.txt",
     "markdown": {
-      "en": "https://diegovarpal.com/diego.md",
-      "es": "https://diegovarpal.com/es/diego.md"
+      "en": "https://diegovarpal.vercel.app/diego.md",
+      "es": "https://diegovarpal.vercel.app/es/diego.md"
     },
     "cv_pdf": {
-      "en": "https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf",
-      "es": "https://diegovarpal.com/cv/diego-vargas-palominos-cv-es.pdf"
+      "en": "https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-en.pdf",
+      "es": "https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-es.pdf"
     },
-    "press_kit_zip": "https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip"
+    "press_kit_zip": "https://diegovarpal.vercel.app/kit/diego-vargas-palominos-press-kit.zip"
   },
   "usage_notes": {
     "en": [

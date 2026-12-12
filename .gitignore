@@ -2,3 +2,6 @@
 __pycache__/
 .vercel/
 node_modules/
+
+.vercel
+.env*
