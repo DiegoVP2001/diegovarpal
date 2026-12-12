@@ -1,0 +1,27 @@
+# Diego Vargas Palominos
+
+> Diego Vargas Palominos is an engineer from the Pontifical Catholic University of Chile and teaches mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He leads projects at Fundación Phaway, Khan Academy's implementation partner in Chile. Since 2019 he has shared free math on his YouTube channel, PSU Diego. His goal is to become Chile's Minister of Education.
+
+Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. Please read the usage notes in diego.md before quoting him.
+
+## Pages
+
+- [Website, English](https://diegovarpal.com/): journey, publications, certifications, press and contact
+- [Sitio web, español](https://diegovarpal.com/es/): same content in Chilean Spanish
+
+## Machine-readable
+
+- [diego.md](https://diegovarpal.com/diego.md): full profile in Markdown (English)
+- [diego.md, español](https://diegovarpal.com/es/diego.md): full profile in Markdown (Spanish)
+- [diego.json](https://diegovarpal.com/diego.json): the same data as JSON, in both languages
+
+## Documents
+
+- [One-page CV, English (PDF)](https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf)
+- [CV de una página, español (PDF)](https://diegovarpal.com/cv/diego-vargas-palominos-cv-es.pdf)
+- [Press kit (ZIP)](https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip): bios, key facts and photos
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/diegovarpal/)
+- [PSU Diego on YouTube](https://www.youtube.com/@psudiego)

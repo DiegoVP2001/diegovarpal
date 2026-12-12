@@ -1,0 +1,17 @@
+{
+  "_note": "Site-wide settings. The domain below is the ONLY place the domain is written.",
+  "domain": "https://diegovarpal.com",
+  "name": "Diego Vargas Palominos",
+  "email": "diego010427@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/diegovarpal/",
+  "youtube": "https://www.youtube.com/@psudiego",
+  "default_language": "en",
+  "languages": ["en", "es"],
+  "kit_drive_url": "",
+  "student_photos": {
+    "ids": ["descifra", "encuentro", "lun"],
+    "include": true,
+    "consent_confirmed": true,
+    "consent_note": "Diego confirmed consent photo by photo on 2026-12-12 (descifra, encuentro, lun). The 2026 consent expires 2026-12-31: review it again before then."
+  }
+}

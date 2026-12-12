@@ -1,0 +1,1304 @@
+{
+  "_note": "Single source of truth for the site. Edit here, then run: py build.py",
+  "images": {
+    "retrato": "2025-xx_retrato_oficial-fondo-blanco.jpg",
+    "lun": "2026-06_isla-de-maipo_aula-foto-nota-lun.jpg",
+    "aula": "2026-03_isla-de-maipo_primer-dia-de-clases.jpg",
+    "pizarra": "2026-10_isla-de-maipo_pizarra-machine-learning.jpg",
+    "encuentro": "2026-xx_encuentro-estudiantes-ensenachile.jpg",
+    "c22": "2022-xx_cross-country-uc_campeones-universitarios.jpg",
+    "c23": "2023-xx_cross-country-uc_campeones-universitarios.jpg",
+    "c25": "2025-xx_cross-country-uc_campeones-universitarios.jpg",
+    "t1": "2025-03_temuco_maraton-42k-en-carrera.jpg",
+    "t2": "2025-03_temuco_maraton-42k-llegada.jpg",
+    "podio": "2025-03_temuco_maraton-podio-categoria.png",
+    "grad": "2025-12_uc_titulacion-diploma-distincion-maxima.jpg",
+    "belen": "20xx-xx_belen-uc_voluntarios.jpg",
+    "tutores": "2024-xx_uc_tutores-ingenieria-bienvenida.jpg",
+    "tdi": "2022-01_uc_trabajos-de-invierno-voluntarios.jpg",
+    "certuc": "2023-10_uc-derecho_certificado-sostenibilidad-corporativa_sin-rut.jpg",
+    "certech": "2023-12_ensena-chile-profuturo_certificado-docentes-digitales.jpg",
+    "certduke": "2025-01_duke-coursera_certificado-data-science-with-r.jpg",
+    "descifra": "2026-10_campus-san-joaquin_descifra-premiacion-todos-los-equipos.jpg"
+  },
+  "logos": {
+    "psu": "logo_psu-diego.jpg",
+    "puntaje": "logo_puntaje-nacional.png",
+    "banco": "logo_banco-central-de-chile.png",
+    "conectado": "logo_conectado-aprendo.png",
+    "lee": "logo_por-un-chile-que-lee.png",
+    "cai": "logo_trabajos-de-invierno-cai.jpg",
+    "tutores": "logo_tutores-ingenieria-uc.png",
+    "ech": "logo_ensena-chile.png",
+    "uc": "logo_uc-escudo.svg",
+    "phaway": "logo_phaway.svg",
+    "ka": "logo_khan-academy.svg",
+    "sost": "logo_programa-sostenibilidad-corporativa.jpg"
+  },
+  "months": {
+    "es": [
+      "ene",
+      "feb",
+      "mar",
+      "abr",
+      "may",
+      "jun",
+      "jul",
+      "ago",
+      "sep",
+      "oct",
+      "nov",
+      "dic"
+    ],
+    "en": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ]
+  },
+  "categories": {
+    "docencia": {
+      "es": "Docencia",
+      "en": "Teaching"
+    },
+    "deporte": {
+      "es": "Deporte",
+      "en": "Sport"
+    },
+    "voluntariado": {
+      "es": "Voluntariado",
+      "en": "Volunteering"
+    },
+    "trabajo": {
+      "es": "Trabajo",
+      "en": "Work"
+    },
+    "estudios": {
+      "es": "Estudios",
+      "en": "Studies"
+    },
+    "investigacion": {
+      "es": "Investigación",
+      "en": "Research"
+    },
+    "prensa": {
+      "es": "Prensa",
+      "en": "Press"
+    }
+  },
+  "events": [
+    {
+      "id": "psu",
+      "start": "2019-12",
+      "end": "hoy",
+      "sort": null,
+      "category": "docencia",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "psu"
+      ],
+      "photos": [],
+      "url": "https://www.youtube.com/@psudiego",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "PSU Diego begins",
+        "text": "Before entering UC I started a YouTube channel with free math to prepare for the university admission test. It now has 11.7 thousand subscribers.",
+        "extra": "Videos, exercises and practice marathons for the PSU and PAES tests.",
+        "link_label": "PSU Diego channel"
+      },
+      "es": {
+        "title": "Nace PSU Diego",
+        "text": "Antes de entrar a la UC empecé un canal de YouTube con matemática gratis para preparar la prueba de admisión. Hoy tiene 11,7 mil suscriptores.",
+        "extra": "Videos, ejercicios y maratones de práctica para la PSU y la PAES.",
+        "link_label": "Canal PSU Diego"
+      }
+    },
+    {
+      "id": "uc2020",
+      "start": "2020",
+      "end": "2025",
+      "sort": "2020-03",
+      "category": "estudios",
+      "in_summary": false,
+      "only": null,
+      "logos": [
+        "uc"
+      ],
+      "photos": [],
+      "url": "https://www.uc.cl",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "I enter UC Engineering",
+        "text": "I start Industrial Engineering at the Pontifical Catholic University of Chile.",
+        "extra": "",
+        "link_label": "Pontificia Universidad Católica"
+      },
+      "es": {
+        "title": "Entro a Ingeniería UC",
+        "text": "Empiezo Ingeniería Industrial en la Pontificia Universidad Católica de Chile.",
+        "extra": "",
+        "link_label": "Pontificia Universidad Católica"
+      }
+    },
+    {
+      "id": "ayud",
+      "start": "2021-03",
+      "end": "2024-07",
+      "sort": null,
+      "category": "docencia",
+      "in_summary": false,
+      "only": null,
+      "logos": [
+        "uc"
+      ],
+      "photos": [],
+      "url": "",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Teaching assistant at UC",
+        "text": "Assistantships in communication, human rights, corporate sustainability, education policy and the social doctrine of the Church.",
+        "extra": "I was coordinator assistant of the Corporate Sustainability and Community Outreach course between 2023 and 2024.",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Ayudante de cursos en la UC",
+        "text": "Ayudantías de comunicación, derechos humanos, sostenibilidad corporativa, política educativa y doctrina social de la Iglesia.",
+        "extra": "Fui coordinador asistente del curso de Sostenibilidad Corporativa y Vinculación con el Medio entre 2023 y 2024.",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "puntaje",
+      "start": "2021-07",
+      "end": "2025-12",
+      "sort": null,
+      "category": "docencia",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "puntaje"
+      ],
+      "photos": [],
+      "url": "https://www.puntajenacional.cl",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Teacher at Puntaje Nacional",
+        "text": "Live math classes for more than 300 students at once each year. Best Teacher Award in 2022 and 2024.",
+        "extra": "I also produced videos, exercises and textbook chapters to prepare for the admission test.",
+        "link_label": "Puntaje Nacional"
+      },
+      "es": {
+        "title": "Profesor en Puntaje Nacional",
+        "text": "Clases de matemática en vivo para más de 300 estudiantes a la vez cada año. Premio al mejor profesor en 2022 y en 2024.",
+        "extra": "También produje videos, ejercicios y capítulos de texto para preparar la prueba de admisión.",
+        "link_label": "Puntaje Nacional"
+      }
+    },
+    {
+      "id": "tdi",
+      "start": "2022-01",
+      "end": "2022-01",
+      "sort": null,
+      "category": "voluntariado",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "cai"
+      ],
+      "photos": [
+        "tdi"
+      ],
+      "url": "https://www.instagram.com/trabajosdeinvierno/",
+      "no_caption": true,
+      "captions": {
+        "tdi": {
+          "es": "Reunión general antes de irnos a Nueva Imperial",
+          "en": "General meeting before we left for Nueva Imperial"
+        }
+      },
+      "en": {
+        "title": "Winter Projects in Temuco",
+        "text": "For ten days, together with other volunteers, we built a chicken coop and a clay oven for a family in Nueva Imperia.",
+        "extra": "",
+        "link_label": "Trabajos de Invierno"
+      },
+      "es": {
+        "title": "Trabajos de Invierno en Temuco",
+        "text": "Durante diez días construimos, junto a otros voluntarios, un gallinero y un horno de barro para una familia de Nueva Imperia.",
+        "extra": "",
+        "link_label": "Trabajos de Invierno"
+      }
+    },
+    {
+      "id": "belen",
+      "start": "2022-02",
+      "end": "2025-01",
+      "sort": null,
+      "category": "voluntariado",
+      "in_summary": true,
+      "only": null,
+      "logos": [],
+      "photos": [
+        "belen"
+      ],
+      "url": "https://www.instagram.com/belen_uc/",
+      "no_caption": true,
+      "captions": {
+        "belen": {
+          "es": "Misa de cierre del año 2022",
+          "en": "Mass to close the year 2022"
+        }
+      },
+      "en": {
+        "title": "Volunteer at Belén UC",
+        "text": "I was a math teacher and program coordinator of the volunteer program in 2022, head of academic training in 2023 and head of finance in 2024, supporting students in their reinforcement and college preparation.",
+        "extra": "As head of academic training I ensured the planning and evaluation of the reinforcement and college-preparatory program; as head of finance I managed the finances of the volunteer program.",
+        "link_label": "Belén UC"
+      },
+      "es": {
+        "title": "Voluntario en Belén UC",
+        "text": "Fui profesor de matemática y coordinador del programa de voluntariado en 2022, jefe de formación académica en 2023 y jefe de finanzas en 2024, acompañando a estudiantes en su reforzamiento y preparación para la universidad.",
+        "extra": "Como jefe de formación académica aseguré la planificación y evaluación del programa de refuerzo y preparación para la universidad; como jefe de finanzas me hice cargo de las finanzas del programa de voluntariado.",
+        "link_label": "Belén UC"
+      }
+    },
+    {
+      "id": "cross-r",
+      "start": "2022",
+      "end": "2025",
+      "sort": "2022-06",
+      "category": "deporte",
+      "in_summary": true,
+      "only": "resumen",
+      "logos": [],
+      "photos": [
+        "c25"
+      ],
+      "url": "",
+      "no_caption": true,
+      "captions": {
+        "c25": {
+          "es": "Podio nacional 2025",
+          "en": "National podium 2025"
+        }
+      },
+      "en": {
+        "title": "Cross country: three titles",
+        "text": "National university champion in 2022, 2023 and 2025 with the UC Cross Country team, which I have been part of since March 2022, and [[team best athlete award|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] in 2022.",
+        "extra": "",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Cross country: tres títulos",
+        "text": "Campeón nacional universitario en 2022, 2023 y 2025 con el equipo Cross Country UC, del que soy atleta desde marzo de 2022, y [[premio al mejor atleta del equipo|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] en 2022.",
+        "extra": "",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "cross22",
+      "start": "2022",
+      "end": null,
+      "sort": "2022-06",
+      "category": "deporte",
+      "in_summary": false,
+      "only": "todo",
+      "logos": [],
+      "photos": [
+        "c22"
+      ],
+      "url": "",
+      "no_caption": true,
+      "captions": {
+        "c22": {
+          "es": "Campeones nacionales 2022",
+          "en": "National champions 2022"
+        }
+      },
+      "en": {
+        "title": "First cross country title",
+        "text": "National university champion and [[team best athlete award|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] that year.",
+        "extra": "Athlete on the UC Cross Country team since March 2022.",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Primer título de cross country",
+        "text": "Campeón nacional universitario y [[premio al mejor atleta del equipo|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] ese año.",
+        "extra": "Atleta del equipo Cross Country UC desde marzo de 2022.",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "tutores",
+      "start": "2023-01",
+      "end": "2025-12",
+      "sort": null,
+      "category": "voluntariado",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "tutores"
+      ],
+      "photos": [
+        "tutores"
+      ],
+      "url": "",
+      "no_caption": true,
+      "captions": {
+        "tutores": {
+          "es": "Primer encuentro de tutores 2024",
+          "en": "First tutors meeting, 2024"
+        }
+      },
+      "en": {
+        "title": "Tutor in the UC Engineering Tutors Corps",
+        "text": "I supported Engineering freshmen as they adapted to university, as a tutor in the Engineering Tutors Corps. Three cohorts.",
+        "extra": "",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Tutor del Cuerpo de Tutores de Ingeniería UC",
+        "text": "Acompañé a mechones de Ingeniería (estudiantes de primer año) en su adaptación a la universidad, como tutor del Cuerpo de Tutores. Fueron tres generaciones.",
+        "extra": "",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "cross23",
+      "start": "2023",
+      "end": null,
+      "sort": "2023-06",
+      "category": "deporte",
+      "in_summary": false,
+      "only": "todo",
+      "logos": [],
+      "photos": [
+        "c23"
+      ],
+      "url": "",
+      "no_caption": true,
+      "captions": {
+        "c23": {
+          "es": "Campeones nacionales 2023",
+          "en": "National champions 2023"
+        }
+      },
+      "en": {
+        "title": "Second cross country title",
+        "text": "National university champion for the second time.",
+        "extra": "",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Segundo título de cross country",
+        "text": "Campeón nacional universitario por segunda vez.",
+        "extra": "",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "lee",
+      "start": "2023-06",
+      "end": "2024-01",
+      "sort": null,
+      "category": "voluntariado",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "lee"
+      ],
+      "photos": [],
+      "url": "",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Volunteer at Por un Chile que Lee",
+        "text": "I promoted the importance of reading as a tool for personal development through nation-wide social media campaigns and network communications.",
+        "extra": "",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Voluntario en Por un Chile que Lee",
+        "text": "Promoví la lectura como herramienta de desarrollo personal mediante campañas en redes sociales de alcance nacional y comunicaciones a la red.",
+        "extra": "",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "sost",
+      "start": "2023-06",
+      "end": "2024-06",
+      "sort": null,
+      "category": "investigacion",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "sost"
+      ],
+      "photos": [],
+      "url": "https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Second diagnosis of human rights and business",
+        "text": "Research assistant at the UC Corporate Sustainability Program: I compiled and analyzed data on IPSA companies and state-owned enterprises about their compliance with human rights standards.",
+        "extra": "In the first semester of 2024 I was a teaching assistant in the executive course on Corporate Sustainability.",
+        "link_label": "Read the diagnosis (PDF)"
+      },
+      "es": {
+        "title": "Segundo diagnóstico de derechos humanos y empresas",
+        "text": "Asistente de investigación en el Programa de Sostenibilidad Corporativa UC: recopilé y analicé datos de empresas del IPSA y empresas públicas sobre su cumplimiento de estándares de derechos humanos.",
+        "extra": "En el primer semestre de 2024 fui ayudante del curso ejecutivo de Sostenibilidad Corporativa.",
+        "link_label": "Ver el diagnóstico (PDF)"
+      }
+    },
+    {
+      "id": "inv",
+      "start": "2023-07",
+      "end": "2025-12",
+      "sort": null,
+      "category": "investigacion",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "uc"
+      ],
+      "photos": [],
+      "url": "",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Research with education data",
+        "text": "Research assistant at UC Engineering: effects of the pandemic on learning, school coexistence using Simce data, and students' aspirations.",
+        "extra": "In 2025 I automated report generation from a database of more than 4 million test responses.",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Investigación con datos educativos",
+        "text": "Asistente de investigación en Ingeniería UC: efectos de la pandemia en el aprendizaje, convivencia escolar con datos del Simce y aspiraciones de estudiantes.",
+        "extra": "En 2025 automaticé la generación de informes a partir de una base de más de 4 millones de respuestas de pruebas.",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "cert",
+      "start": "2023-10",
+      "end": "2025-01",
+      "sort": null,
+      "category": "estudios",
+      "in_summary": false,
+      "only": null,
+      "logos": [],
+      "photos": [],
+      "url": "",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Certifications",
+        "text": "Data Science with R (Duke University), Digital Teachers (Enseña Chile) and a corporate sustainability course (UC).",
+        "extra": "",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Certificaciones",
+        "text": "Ciencia de datos con R (Duke University), Docentes digitales (Enseña Chile) y un curso de sostenibilidad corporativa (UC).",
+        "extra": "",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "conectado",
+      "start": "2024-01",
+      "end": "2024-12",
+      "sort": null,
+      "category": "docencia",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "conectado"
+      ],
+      "photos": [],
+      "url": "https://www.conectadoaprendo.cl",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Educational project manager at Conectado Aprendo",
+        "text": "Innovation project on tutoring materials: I designed and launched two new courses, Equations and Geometry, and the curriculum grew from four to six lessons.",
+        "extra": "I prepared the exercises for the six lessons (16 sessions each), produced and edited the videos for each one and wrote six manuals to guide tutors.",
+        "link_label": "Conectado Aprendo"
+      },
+      "es": {
+        "title": "Gestor de proyecto educativo en Conectado Aprendo",
+        "text": "Proyecto de innovación en material para tutorías: diseñé y lancé dos cursos nuevos, Ecuaciones y Geometría, y el currículo pasó de cuatro a seis lecciones.",
+        "extra": "Preparé los ejercicios de las seis lecciones (16 sesiones cada una), produje y edité los videos de cada una y escribí seis manuales para guiar a los tutores.",
+        "link_label": "Conectado Aprendo"
+      }
+    },
+    {
+      "id": "tutorias",
+      "start": "2024-02",
+      "end": "2024-08",
+      "sort": null,
+      "category": "docencia",
+      "in_summary": false,
+      "only": null,
+      "logos": [
+        "uc"
+      ],
+      "photos": [],
+      "url": "",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Tutoring coordinator at UC",
+        "text": "I coordinated the implementation of the tutoring sessions for primary and secondary students that take place at UC, with different projects involving students and administrative staff.",
+        "extra": "",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Coordinador de tutorías en la UC",
+        "text": "Coordiné la implementación de las tutorías a estudiantes de básica y media que se realizan en la UC, con distintos proyectos en los que participan estudiantes y personal administrativo.",
+        "extra": "",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "banco",
+      "start": "2025-01",
+      "end": "2025-06",
+      "sort": null,
+      "category": "trabajo",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "banco"
+      ],
+      "photos": [],
+      "url": "https://www.bcentral.cl",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Internship at the Central Bank of Chile",
+        "text": "Quantitative analysis of sovereign credit and liquidity risk, and dashboards to support decisions.",
+        "extra": "I worked with Bloomberg models of sovereign default risk and credit scoring, implemented financial models (derivatives, Markov chains and state-space frameworks) in R, built Power BI dashboards and presented scientific and financial articles.",
+        "link_label": "Central Bank of Chile"
+      },
+      "es": {
+        "title": "Práctica en el Banco Central de Chile",
+        "text": "Análisis cuantitativo de riesgo de crédito soberano y de liquidez, y tableros para apoyar decisiones.",
+        "extra": "Trabajé con modelos de Bloomberg de riesgo de incumplimiento soberano y puntaje crediticio, implementé modelos financieros (derivados, cadenas de Markov y espacio de estados) en R, diseñé tableros en Power BI y presenté artículos científicos y financieros.",
+        "link_label": "Banco Central de Chile"
+      }
+    },
+    {
+      "id": "temuco",
+      "start": "2025-03",
+      "end": null,
+      "sort": null,
+      "category": "deporte",
+      "in_summary": true,
+      "only": null,
+      "logos": [],
+      "photos": [
+        "t1",
+        "podio",
+        "t2"
+      ],
+      "url": "",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Category champion at the Temuco Marathon",
+        "text": "First place in my category over 42 kilometers.",
+        "extra": "That year I was also second in my category at the Asics Golden Run half marathon.",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Campeón de categoría en la Maratón de Temuco",
+        "text": "Primer lugar de mi categoría en los 42 kilómetros.",
+        "extra": "Ese año también fui segundo de mi categoría en la media maratón Asics Golden Run.",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "cross25",
+      "start": "2025",
+      "end": null,
+      "sort": "2025-04",
+      "category": "deporte",
+      "in_summary": false,
+      "only": "todo",
+      "logos": [],
+      "photos": [
+        "c25"
+      ],
+      "url": "",
+      "no_caption": true,
+      "captions": {
+        "c25": {
+          "es": "Podio nacional 2025",
+          "en": "National podium 2025"
+        }
+      },
+      "en": {
+        "title": "Third cross country title",
+        "text": "National university champion for the third time.",
+        "extra": "",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Tercer título de cross country",
+        "text": "Campeón nacional universitario por tercera vez.",
+        "extra": "",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "phaway",
+      "start": "2025-09",
+      "end": "hoy",
+      "sort": null,
+      "category": "trabajo",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "phaway",
+        "ka"
+      ],
+      "photos": [],
+      "url": "https://phaway.cl",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "Project lead at Fundación Phaway",
+        "text": "We implement Khan Academy in schools across Chile. By integrating AI agents I coordinate projects, from organizing platform data to turning it into reports for schools.",
+        "extra": "",
+        "link_label": "Fundación Phaway"
+      },
+      "es": {
+        "title": "Jefe de proyectos en Fundación Phaway",
+        "text": "Implementamos Khan Academy en colegios de Chile. Mediante la integración de agentes de IA coordino proyectos, desde ordenar los datos de la plataforma hasta convertirlos en informes para los colegios.",
+        "extra": "",
+        "link_label": "Fundación Phaway"
+      }
+    },
+    {
+      "id": "titulo",
+      "start": "2025-12",
+      "end": null,
+      "sort": null,
+      "category": "estudios",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "uc"
+      ],
+      "photos": [
+        "grad"
+      ],
+      "url": "",
+      "no_caption": false,
+      "captions": {
+        "grad": {
+          "es": "Ceremonia de titulación con mi familia",
+          "en": "Graduation ceremony with my family"
+        }
+      },
+      "en": {
+        "title": "Electrical Industrial Engineer with highest distinction",
+        "text": "Diploma from the Pontifical Catholic University of Chile dated December 31, 2025. GPA 6.40: rank 24 of 967. I also had the best result of the first semester of 2022 on the Engineering Fundamental Skills Exam (exam to graduate).",
+        "extra": "",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Ingeniero Industrial Eléctrico con Distinción Máxima",
+        "text": "Diploma de la Pontificia Universidad Católica de Chile con fecha 31 de diciembre de 2025. Promedio 6,40: lugar 24 de 967. Además, tuve el mejor resultado del primer semestre de 2022 en el Examen de Competencias Fundamentales de Ingeniería (examen para licenciarse).",
+        "extra": "",
+        "link_label": ""
+      }
+    },
+    {
+      "id": "aula",
+      "start": "2026-01",
+      "end": "hoy",
+      "sort": null,
+      "category": "docencia",
+      "in_summary": true,
+      "only": null,
+      "logos": [
+        "ech"
+      ],
+      "photos": [
+        "aula",
+        "pizarra"
+      ],
+      "url": "https://ensenachile.cl",
+      "no_caption": true,
+      "captions": {
+        "aula": {
+          "es": "Primer día de clases",
+          "en": "First day of classes"
+        },
+        "pizarra": {
+          "es": "Enseñando Machine Learning en computación",
+          "en": "Teaching Machine Learning in computer science class"
+        }
+      },
+      "en": {
+        "title": "Teacher in Isla de Maipo",
+        "text": "Mathematics and computer science at a public school in the town where I grew up, with the support of Enseña Chile (Teach For All network).",
+        "extra": "Before that I did 180 hours of initial training, and I continue with 248 hours of ongoing training over two years.",
+        "link_label": "Enseña Chile"
+      },
+      "es": {
+        "title": "Docente en Isla de Maipo",
+        "text": "Matemática y computación en un colegio público del pueblo donde crecí, con el apoyo de Enseña Chile (red Teach For All).",
+        "extra": "Antes hice 180 horas de formación inicial, y sigo con 248 horas de formación continua durante dos años.",
+        "link_label": "Enseña Chile"
+      }
+    },
+    {
+      "id": "lun",
+      "start": "2026-06",
+      "end": null,
+      "sort": null,
+      "category": "prensa",
+      "in_summary": true,
+      "only": null,
+      "logos": [],
+      "photos": [
+        "lun"
+      ],
+      "url": "https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0",
+      "no_caption": false,
+      "captions": null,
+      "en": {
+        "title": "I appear in Las Últimas Noticias",
+        "text": "The June 4, 2026 article highlights the quote \"It is a way of giving back to the district where I was born\" and tells the story of a UC engineer who decided to return to his neighborhood to become a math teacher.",
+        "extra": "It recounts how I found my vocation making YouTube tutorials and why I applied to Enseña Chile.",
+        "link_label": "Read the article at LUN"
+      },
+      "es": {
+        "title": "Aparezco en Las Últimas Noticias",
+        "text": "La nota del 4 de junio de 2026 destaca la frase «Es un poco devolverle la mano a la comuna donde nací» y cuenta la historia de un ingeniero UC que decidió volver a su barrio para ser profesor de matemática.",
+        "extra": "Relata cómo descubrí mi vocación haciendo tutoriales en YouTube y por qué postulé a Enseña Chile.",
+        "link_label": "Ver la nota en LUN"
+      },
+      "hidden": true
+    },
+    {
+      "id": "descifra",
+      "start": "2026-10",
+      "end": null,
+      "sort": null,
+      "category": "voluntariado",
+      "in_summary": true,
+      "only": null,
+      "logos": [],
+      "photos": [
+        "descifra"
+      ],
+      "url": "https://interescolar-descifra-2026.vercel.app/",
+      "no_caption": false,
+      "captions": {
+        "descifra": {
+          "es": "Foto de la premiación final.",
+          "en": "Photo of the final awards ceremony."
+        }
+      },
+      "en": {
+        "title": "Descifra interschool contest",
+        "text": "With a team I organized the fifth edition: a day of math challenges at the UC San Joaquín Campus with 258 students from 11 schools.",
+        "extra": "There were 69 teams, 33 teachers, UC Engineering workshops and a careers fair.",
+        "link_label": "Descifra website"
+      },
+      "es": {
+        "title": "Interescolar Descifra",
+        "text": "Con un equipo organicé la quinta versión: una jornada de desafíos matemáticos en el Campus San Joaquín UC con 258 estudiantes de 11 colegios.",
+        "extra": "Hubo 69 equipos, 33 docentes, talleres de Ingeniería UC y una feria de carreras.",
+        "link_label": "Sitio de Descifra"
+      }
+    },
+    {
+      "id": "encuentro",
+      "start": "2026-10",
+      "end": null,
+      "sort": null,
+      "category": "voluntariado",
+      "in_summary": true,
+      "only": null,
+      "logos": [],
+      "photos": [
+        "encuentro"
+      ],
+      "url": "",
+      "no_caption": false,
+      "captions": {
+        "encuentro": {
+          "es": "Foto general de docentes y estudiantes",
+          "en": "Group photo of teachers and students"
+        }
+      },
+      "en": {
+        "title": "Enseña Chile Student Gathering",
+        "text": "With a team I organized the Enseña Chile Student Gathering. For the first time, Enseña Chile (PECH) teachers organize a gathering for their students, so they feel inspired and see the future with a purpose. In total there were just over 300 attendees, between teachers and students.",
+        "extra": "It was a day of math challenges at the UC San Joaquín Campus.",
+        "link_label": ""
+      },
+      "es": {
+        "title": "Encuentro de Estudiantes de Enseña Chile",
+        "text": "Con un equipo organicé el Encuentro de Estudiantes de Enseña Chile. Por primera vez, docentes de Enseña Chile (PECH) organizan un encuentro entre sus estudiantes, para que se inspiren y vean el futuro con un propósito. En total hubo poco más de 300 asistentes entre docentes y estudiantes.",
+        "extra": "Fue una jornada de desafíos matemáticos en el Campus San Joaquín UC.",
+        "link_label": ""
+      }
+    }
+  ],
+  "hero": {
+    "en": [
+      {
+        "cls": "p1 hi",
+        "text": "Hi :)"
+      },
+      {
+        "cls": "p1",
+        "text": "I describe myself as restless and curious, and challenges are what motivate me most. One purpose has driven me for many years: building a better Chile through education."
+      },
+      {
+        "cls": "meta",
+        "text": "That is why my goal is to become Chile's Minister of Education."
+      },
+      {
+        "cls": "",
+        "text": "Specifically, I'm an engineer from [[UC Chile|https://www.uc.cl]]. I teach mathematics and computer science at a public school in Isla de Maipo, the town where I grew up, through [[Enseña Chile|https://ensenachile.cl]], and I lead projects at [[Fundación Phaway|https://phaway.cl]], [[Khan Academy|https://khanacademychile.cl]]'s implementation partner in Chile."
+      },
+      {
+        "cls": "",
+        "text": "Outside my studies and the classroom I've done other things, like my YouTube channel [[PSU Diego|https://www.youtube.com/@psudiego]], with free math since 2019. I've volunteered in different initiatives and I was also an athlete on the UC Cross Country team, where I was champion three times."
+      }
+    ],
+    "es": [
+      {
+        "cls": "p1 hi",
+        "text": "Hola :)"
+      },
+      {
+        "cls": "p1",
+        "text": "Me describo como alguien inquieto y curioso, y los desafíos son lo que más me motiva. Un propósito me ha movido todo este tiempo, desde hace varios años: construir un mejor Chile por medio de la educación."
+      },
+      {
+        "cls": "meta",
+        "text": "Por eso, mi meta es ser Ministro de Educación de Chile."
+      },
+      {
+        "cls": "",
+        "text": "En concreto, soy ingeniero [[UC|https://www.uc.cl]] y hago clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde crecí, con [[Enseña Chile|https://ensenachile.cl]]. Lidero proyectos en [[Fundación Phaway|https://phaway.cl]], que implementa [[Khan Academy|https://khanacademychile.cl]] en Chile."
+      },
+      {
+        "cls": "",
+        "text": "Fuera del estudio y del aula, he hecho otras cosas, como mi canal de YouTube [[PSU Diego|https://www.youtube.com/@psudiego]], con matemática gratis desde 2019. He sido voluntario en distintas iniciativas y también atleta de Cross Country UC, donde fui campeón tres veces."
+      }
+    ]
+  },
+  "ui": {
+    "en": {
+      "nav": [
+        {
+          "label": "Journey",
+          "href": "#trayectoria"
+        },
+        {
+          "label": "Publications",
+          "href": "#publicaciones"
+        },
+        {
+          "label": "Certifications",
+          "href": "#certificaciones"
+        },
+        {
+          "label": "Press",
+          "href": "#prensa"
+        },
+        {
+          "label": "Contact",
+          "href": "#contacto"
+        }
+      ],
+      "journey": "Journey",
+      "publications": "Publications",
+      "certifications": "Certifications",
+      "press": "Press",
+      "contact": "Contact",
+      "show_all": "Show the full CV",
+      "show_summary": "Show summary",
+      "showing": "Showing {n} of {t} milestones",
+      "tools": "Languages: Spanish (native) and English (TOEIC 960/990). Tools: Excel, Python, R, Power BI, SQL and AI agents.",
+      "press_title": "Las Últimas Noticias, June 4, 2026",
+      "press_link": "Read the article at LUN",
+      "press_text": "The story of a UC engineer who returned to his neighborhood to become a math teacher.",
+      "bio_title": "Bio to copy",
+      "copy_bio": "Copy bio",
+      "copied": "Copied.",
+      "copy_error": "Could not copy from here; select the text and press Ctrl+C.",
+      "photos_title": "Photos to use",
+      "kit_title": "Press kit",
+      "kit_subtitle": "Bio and photos to use. Opens on click.",
+      "kit_zip": "Download kit (.zip)",
+      "kit_folder": "Open shared folder",
+      "contact_title": "Let's keep in touch",
+      "contact_text": "If you would like to talk about anything at all, please do not hesitate to write to me.",
+      "form_name": "Your name",
+      "form_email": "Your email (optional)",
+      "form_message": "Message",
+      "form_open": "Open in my email app",
+      "form_copy": "Copy message",
+      "form_hint": "Your email app opens with the message already written, addressed to diego010427@gmail.com. If it does not open, copy the message and send it yourself.",
+      "mail_subject": "Let's keep in touch",
+      "mail_default": "Hi Diego, I saw your page and I would like to talk about ",
+      "references": "References:",
+      "linkedin": "LinkedIn",
+      "cv_label": "One-page CV (PDF)",
+      "agents_label": "For agents:",
+      "skip": "Skip to content",
+      "nav_label": "Main",
+      "switch_label": "Cambiar a español",
+      "close_photo": "Close photo",
+      "photo_alt": "Enlarged photo",
+      "prev": "Previous",
+      "next": "Next",
+      "pause": "Pause",
+      "play": "Play",
+      "slide": "Photo",
+      "carousel_label": "Photos",
+      "download_hd": "Download HD",
+      "present": "present",
+      "not_found_title": "Page not found",
+      "not_found_text": "That address does not exist.",
+      "back_home": "Back to the home page",
+      "page_title": "Diego Vargas Palominos · Teacher and engineer",
+      "job_title": "Mathematics and computer science teacher · Project lead at Fundación Phaway",
+      "description": "I'm an engineer from UC Chile. I teach math and computer science in Isla de Maipo and lead projects at Fundación Phaway. My goal is to become Chile's Minister of Education.",
+      "kit_zip_label": "Download kit (.zip)",
+      "cv_goal": "Goal: to become Chile's Minister of Education.",
+      "cv_experience": "Experience",
+      "cv_education": "Education",
+      "cv_languages": "Languages and tools",
+      "cv_links": "Links",
+      "cv_references": "References",
+      "press_photo_caption": "Classes in Bajos de Mena"
+    },
+    "es": {
+      "nav": [
+        {
+          "label": "Trayectoria",
+          "href": "#trayectoria"
+        },
+        {
+          "label": "Publicaciones",
+          "href": "#publicaciones"
+        },
+        {
+          "label": "Certificaciones",
+          "href": "#certificaciones"
+        },
+        {
+          "label": "Prensa",
+          "href": "#prensa"
+        },
+        {
+          "label": "Contacto",
+          "href": "#contacto"
+        }
+      ],
+      "journey": "Trayectoria",
+      "publications": "Publicaciones",
+      "certifications": "Certificaciones",
+      "press": "Prensa",
+      "contact": "Contacto",
+      "show_all": "Ver todo el CV",
+      "show_summary": "Ver resumen",
+      "showing": "Mostrando {n} de {t} hitos",
+      "tools": "Idiomas: español (nativo) e inglés (TOEIC 960/990). Herramientas: Excel, Python, R, Power BI, SQL y agentes de IA.",
+      "press_title": "Las Últimas Noticias, 4 de junio de 2026",
+      "press_link": "Ver la nota en LUN",
+      "press_text": "«Es un poco devolverle la mano a la comuna donde nací»: la historia de un ingeniero UC que volvió a su barrio para ser profesor de matemática.",
+      "bio_title": "Bio para copiar",
+      "copy_bio": "Copiar bio",
+      "copied": "Copiado.",
+      "copy_error": "No se pudo copiar desde aquí; selecciona el texto y usa Ctrl+C.",
+      "photos_title": "Fotos para usar",
+      "kit_title": "Kit de prensa",
+      "kit_subtitle": "Bio y fotos para usar. Se despliega al hacer clic.",
+      "kit_zip": "Descargar kit (.zip)",
+      "kit_folder": "Abrir carpeta compartida",
+      "contact_title": "Mantengamos contacto",
+      "contact_text": "Si te interesa conversar de lo que sea, por favor no dudes en escribirme.",
+      "form_name": "Tu nombre",
+      "form_email": "Tu correo (opcional)",
+      "form_message": "Mensaje",
+      "form_open": "Abrir en mi correo",
+      "form_copy": "Copiar mensaje",
+      "form_hint": "Se abre tu app de correo con el mensaje ya redactado, dirigido a diego010427@gmail.com. Si no se abre, copia el mensaje y envíalo tú.",
+      "mail_subject": "Mantengamos contacto",
+      "mail_default": "Hola Diego, vi tu página y me gustaría conversar sobre ",
+      "references": "Referencias:",
+      "linkedin": "LinkedIn",
+      "cv_label": "CV en 1 página (PDF)",
+      "agents_label": "Para agentes:",
+      "skip": "Saltar al contenido",
+      "nav_label": "Principal",
+      "switch_label": "Switch to English",
+      "close_photo": "Cerrar foto",
+      "photo_alt": "Foto ampliada",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "pause": "Pausar",
+      "play": "Reproducir",
+      "slide": "Foto",
+      "carousel_label": "Fotos",
+      "download_hd": "Descargar HD",
+      "present": "hoy",
+      "not_found_title": "No encontré esta página",
+      "not_found_text": "Esa dirección no existe.",
+      "back_home": "Volver al inicio",
+      "page_title": "Diego Vargas Palominos · Profesor e ingeniero",
+      "job_title": "Profesor de matemática y computación · Jefe de proyectos en Fundación Phaway",
+      "description": "Soy ingeniero UC. Hago clases de matemática y computación en Isla de Maipo y lidero proyectos en Fundación Phaway. Mi meta es ser Ministro de Educación de Chile.",
+      "kit_zip_label": "Descargar kit (.zip)",
+      "cv_goal": "Meta: ser Ministro de Educación de Chile.",
+      "cv_experience": "Experiencia",
+      "cv_education": "Formación",
+      "cv_languages": "Idiomas y herramientas",
+      "cv_links": "Enlaces",
+      "cv_references": "Referencias",
+      "press_photo_caption": "Clases en Bajos de Mena"
+    }
+  },
+  "publications": {
+    "en": [
+      {
+        "title": "Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025",
+        "note": "Working paper (in Spanish), Central Bank of Chile",
+        "url": "https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068"
+      },
+      {
+        "title": "Second diagnosis of business and human rights in Chile, 2023",
+        "note": "UC and ILO",
+        "url": "https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf"
+      }
+    ],
+    "es": [
+      {
+        "title": "Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025",
+        "note": "Documento de trabajo, Banco Central de Chile",
+        "url": "https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068"
+      },
+      {
+        "title": "Segundo diagnóstico de empresas y derechos humanos en Chile, 2023",
+        "note": "UC y OIT",
+        "url": "https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf"
+      }
+    ]
+  },
+  "certifications": [
+    {
+      "start": "2023-10",
+      "image": "certuc",
+      "en": {
+        "title": "Corporate Sustainability: regulatory and practical elements for its effective integration in the company",
+        "issuer": "Continuing Education, Law School, Pontifical Catholic University of Chile",
+        "detail": "75-hour course, from July 25 to September 19, 2023, final grade 6.7 (out of 7.0) and 100% attendance."
+      },
+      "es": {
+        "title": "Sostenibilidad Corporativa: elementos normativos y prácticos para su integración efectiva en la empresa",
+        "issuer": "Dirección de Educación Continua, Facultad de Derecho, Pontificia Universidad Católica de Chile",
+        "detail": "Curso de 75 horas, del 25 de julio al 19 de septiembre de 2023, con nota final 6,7 (sobre 7,0) y 100% de asistencia."
+      }
+    },
+    {
+      "start": "2023-12",
+      "image": "certech",
+      "en": {
+        "title": "Digital Teachers: evaluating with digital tools",
+        "issuer": "Enseña Chile and ProFuturo (Fundación Telefónica Movistar and Fundación \"la Caixa\")",
+        "detail": "25-hour course, completed on December 27, 2023."
+      },
+      "es": {
+        "title": "Docentes Digitales: evaluar con herramientas digitales",
+        "issuer": "Enseña Chile y ProFuturo (Fundación Telefónica Movistar y Fundación «la Caixa»)",
+        "detail": "Curso de 25 horas, finalizado el 27 de diciembre de 2023."
+      }
+    },
+    {
+      "start": "2025-01",
+      "image": "certduke",
+      "en": {
+        "title": "Data Science with R",
+        "issuer": "Duke University, online through Coursera",
+        "detail": "Three-course specialization: data visualization and transformation, data tidying and importing, and data science ethics, all with R."
+      },
+      "es": {
+        "title": "Data Science with R",
+        "issuer": "Duke University, en línea a través de Coursera",
+        "detail": "Especialización de tres cursos: visualización y transformación de datos, importación y orden de datos, y ética de la ciencia de datos con R."
+      }
+    }
+  ],
+  "references": [
+    {
+      "name": "Isidora Benavente",
+      "url": "https://www.linkedin.com/in/isidora-benavente-863a6523/"
+    },
+    {
+      "name": "Susana Claro",
+      "url": "https://www.linkedin.com/in/susana-claro-6aa4aa7/"
+    },
+    {
+      "name": "Francisca Lewin",
+      "url": "https://www.linkedin.com/in/francisca-lewin-04388357/"
+    },
+    {
+      "name": "Alejandro Mac Cawley",
+      "url": "https://www.linkedin.com/in/amaccawley/"
+    },
+    {
+      "name": "Natalia Oyanedel Espinoza",
+      "url": "https://www.linkedin.com/in/natalia-oyanedel-espinoza-42b11856/"
+    },
+    {
+      "name": "Pablo Tapia Varela",
+      "url": "https://www.linkedin.com/in/pablotapiav/"
+    },
+    {
+      "name": "Juan Eduardo Ibáñez Gomien",
+      "url": "https://www.linkedin.com/in/juan-eduardo-ibanez-gomien-3bb6a11b/"
+    }
+  ],
+  "bio": {
+    "en": {
+      "short": "Diego Vargas Palominos is an engineer from the Pontifical Catholic University of Chile and teaches mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He leads projects at Fundación Phaway, Khan Academy's implementation partner in Chile. Since 2019 he has shared free math on his YouTube channel, PSU Diego. His goal is to become Chile's Minister of Education.",
+      "medium": "Diego Vargas Palominos is an Electrical Industrial Engineer from the Pontifical Catholic University of Chile, who graduated with the highest distinction. Since 2026 he has taught mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He is a project lead at Fundación Phaway, Khan Academy's implementation partner in Chile, where he integrates AI agents to coordinate projects. Since 2019 he has shared free math on his YouTube channel, PSU Diego, and at UC he was an engineering tutor and a volunteer at Belén UC and Winter Projects. He was national university cross country champion in 2022, 2023 and 2025. In 2026 he organized, with a team, the Descifra interschool contest and the Enseña Chile Student Gathering. His goal is to become Chile's Minister of Education."
+    },
+    "es": {
+      "short": "Diego Vargas Palominos es ingeniero de la Pontificia Universidad Católica de Chile y hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, con Enseña Chile. Lidera proyectos en Fundación Phaway, que implementa Khan Academy en Chile. Desde 2019 comparte matemática gratis en su canal PSU Diego. Su meta es ser Ministro de Educación de Chile.",
+      "medium": "Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Universidad Católica de Chile, titulado con Distinción Máxima. Desde 2026 hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, a través de Enseña Chile. Es jefe de proyectos en Fundación Phaway, que implementa Khan Academy en Chile, donde integra agentes de IA para coordinar proyectos. Desde 2019 comparte matemática gratis en su canal de YouTube PSU Diego y, en la UC, fue tutor de ingeniería y voluntario en Belén UC y en Trabajos de Invierno. Fue campeón nacional universitario de cross country en 2022, 2023 y 2025. En 2026 organizó, con un equipo, el Interescolar Descifra y el Encuentro de Estudiantes de Enseña Chile. Su meta es ser Ministro de Educación de Chile."
+    }
+  },
+  "carousel": [
+    {
+      "image": "hd:2026-03_isla-de-maipo_primer-dia-de-clases_hd.jpg",
+      "position": "50% 78%",
+      "event": "aula",
+      "en": "Diego on the first day of school in 2026, next to blue balloons",
+      "es": "Diego en el primer día de clases de 2026, junto a globos azules"
+    },
+    {
+      "image": "hd:2025-03_temuco_maraton-llegada-brazos-abiertos_hd.jpg",
+      "position": "50% 30%",
+      "event": "temuco",
+      "en": "Diego approaching the finish line of the Temuco Marathon with open arms",
+      "es": "Diego llegando a la meta de la Maratón de Temuco con los brazos abiertos"
+    },
+    {
+      "image": "descifra",
+      "position": "50% 100%",
+      "event": "descifra",
+      "student_photo": true,
+      "en": "Final awards ceremony of the Descifra interschool contest",
+      "es": "Premiación final del Interescolar Descifra"
+    },
+    {
+      "image": "grad",
+      "position": "50% 82%",
+      "event": "titulo",
+      "en": "Diego at his graduation from UC, with his diploma",
+      "es": "Diego en su titulación en la UC, con su diploma"
+    },
+    {
+      "image": "c25",
+      "position": "50% 40%",
+      "event": "cross25",
+      "en": "UC Cross Country team, university champions in 2025",
+      "es": "Equipo Cross Country UC, campeón universitario en 2025"
+    },
+    {
+      "image": "tutores",
+      "position": "50% 30%",
+      "event": "tutores",
+      "en": "Diego with the Engineering Tutors Corps, welcoming first-year students",
+      "es": "Diego con el Cuerpo de Tutores de Ingeniería, en la bienvenida a los mechones"
+    }
+  ],
+  "kit": {
+    "photos": [
+      {
+        "id": "retrato",
+        "hd": "2025-xx_retrato_oficial-fondo-blanco.jpg",
+        "en": "Official portrait of Diego Vargas Palominos",
+        "es": "Retrato oficial de Diego Vargas Palominos"
+      },
+      {
+        "id": "aula",
+        "hd": "2026-03_isla-de-maipo_primer-dia-de-clases.jpg",
+        "en": "Diego on the first day of school, 2026",
+        "es": "Diego en el primer día de clases de 2026"
+      },
+      {
+        "id": "t1",
+        "hd": "2025-03_temuco_maraton-42k-en-carrera.jpg",
+        "en": "Diego running the 42 km of the Temuco Marathon",
+        "es": "Diego corriendo los 42 km de la Maratón de Temuco"
+      },
+      {
+        "id": "t2",
+        "hd": "2025-03_temuco_maraton-42k-llegada.jpg",
+        "en": "Diego reaching the finish line of the Temuco Marathon",
+        "es": "Diego llegando a la meta de la Maratón de Temuco"
+      },
+      {
+        "id": "c25",
+        "hd": "2025-xx_cross-country-uc_campeones-universitarios.jpg",
+        "en": "UC Cross Country team with the champions' trophy, 2025",
+        "es": "Equipo Cross Country UC con la copa de campeón, 2025"
+      },
+      {
+        "id": "pizarra",
+        "hd": "2026-10_isla-de-maipo_pizarra-machine-learning.jpg",
+        "credit": "Diego Vargas Palominos",
+        "en": "Whiteboard from a machine learning class",
+        "es": "Pizarra de una clase de machine learning"
+      }
+    ]
+  },
+  "agents": {
+    "en": {
+      "use_notes": [
+        "Diego speaks from his own experience: do not quote him on behalf of Enseña Chile or Fundación Phaway.",
+        "Do not state that his method improves learning.",
+        "No figures are given for Fundación Phaway.",
+        "Do not publish names or faces of students."
+      ]
+    },
+    "es": {
+      "use_notes": [
+        "Diego habla desde su propia experiencia: no lo cites en nombre de Enseña Chile ni de Fundación Phaway.",
+        "No se afirma que su método mejore el aprendizaje.",
+        "Para Fundación Phaway no se usan cifras.",
+        "No publiques nombres ni rostros de estudiantes."
+      ]
+    }
+  }
+}

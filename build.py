@@ -1,0 +1,475 @@
+"""Static site generator. Reads data/site.json + data/content.json and writes public/.
+
+Run (after tools/fetch_fonts.py and tools/optimize_images.py have run once):
+    py build.py
+
+Outputs: public/index.html (EN), public/es/index.html (ES), public/404.html, styles.css, site.js, fonts,
+llms.txt, diego.md (EN), es/diego.md (ES), diego.json, sitemap.xml, robots.txt.
+The CV PDFs, press kit, OG image and favicons are produced by the other tools in tools/.
+"""
+import datetime
+import hashlib
+import json
+import re
+import shutil
+import sys
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+import agent_files  # noqa: E402
+
+PUBLIC = ROOT / "public"
+SRC = ROOT / "src"
+SITE = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
+C = json.loads((ROOT / "data" / "content.json").read_text(encoding="utf-8"))
+M = json.loads((ROOT / ".build" / "images.json").read_text(encoding="utf-8"))
+
+DOMAIN = SITE["domain"].rstrip("/")
+LANGS = SITE["languages"]
+STUDENTS = SITE["student_photos"]
+STUDENT_IDS = set() if STUDENTS["include"] else set(STUDENTS["ids"])
+LOGO_SOLID = {"psu", "ka"}  # keep their own colors; all other logos are shown as white silhouettes
+SECTIONS = ["trayectoria", "publicaciones", "certificaciones", "prensa", "contacto"]
+KIT_ZIP = "/kit/diego-vargas-palominos-press-kit.zip"
+TODAY = datetime.date.today().isoformat()
+
+
+def path_for(lang: str) -> str:
+    return "/" if lang == SITE["default_language"] else f"/{lang}/"
+
+
+def cv_path(lang: str) -> str:
+    return f"/cv/diego-vargas-palominos-cv-{lang}.pdf"
+
+
+def md_path(lang: str) -> str:
+    return "/diego.md" if lang == SITE["default_language"] else f"/{lang}/diego.md"
+
+
+def other(lang: str) -> str:
+    return [x for x in LANGS if x != lang][0]
+
+
+# ---------------------------------------------------------------- text helpers
+def esc(s) -> str:
+    return escape(str(s), quote=True)
+
+
+def rich(s: str) -> str:
+    """Escape and turn [[label|url]] into external links."""
+    out = esc(s)
+    return re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", r'<a href="\2" target="_blank" rel="noopener">\1</a>', out)
+
+
+def plain(s: str) -> str:
+    return re.sub(r"\[\[([^|\]]+)\|[^\]]+\]\]", r"\1", s)
+
+
+def ext_link(url: str, label: str) -> str:
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}<span aria-hidden="true"> ↗</span></a>'
+
+
+# ---------------------------------------------------------------- dates
+def ym(v: str):
+    p = v.split("-")
+    return p[0], int(p[1]) if len(p) > 1 else 0
+
+
+def lbl(v: str, lang: str) -> str:
+    y, m = ym(v)
+    return (C["months"][lang][m - 1] + " " if m else "") + y
+
+
+def date_range(ev: dict, lang: str) -> str:
+    a = lbl(ev["start"], lang)
+    if not ev["end"] or ev["end"] == ev["start"]:
+        return a
+    if ev["end"] == "hoy":
+        return a + " – " + C["ui"][lang]["present"]
+    return a + " – " + lbl(ev["end"], lang)
+
+
+def sort_key(ev: dict) -> str:
+    s = ev["sort"] or ev["start"]
+    return s + "-00" if len(s) == 4 else s[:7]
+
+
+def ordered_events() -> list:
+    idx = sorted(((i, e) for i, e in enumerate(C["events"]) if not e.get("hidden")), key=lambda t: (sort_key(t[1]), t[0]))
+    return [e for _, e in idx]
+
+
+# ---------------------------------------------------------------- images
+def img_tag(key: str, alt: str, sizes: str, lazy: bool = True, priority: bool = False) -> str:
+    v = M["photos"][key]
+    sm, lg = v["sm"], v["lg"]
+    srcset = f"/img/{sm['file']} {sm['w']}w"
+    if lg["file"] != sm["file"]:
+        srcset += f", /img/{lg['file']} {lg['w']}w"
+    extra = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"' if priority else ""
+    return (f'<img src="/img/{sm["file"]}" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{sm["w"]}" height="{sm["h"]}" alt="{esc(alt)}"{extra}>')
+
+
+def large_url(key: str) -> str:
+    return "/img/" + M["photos"][key]["lg"]["file"]
+
+
+def logo_html(key: str, alt: str) -> str:
+    v = M["logos"][key]
+    flat = "" if key in LOGO_SOLID else " flat"
+    return (f'<span class="lg{flat}"><img src="/img/{v["file"]}" width="{v["w"]}" height="{v["h"]}" '
+            f'alt="{esc(alt)}" loading="lazy" decoding="async"></span>')
+
+
+# ---------------------------------------------------------------- journey
+def visible_photos(ev: dict) -> list:
+    return [p for p in ev["photos"] if p not in STUDENT_IDS]
+
+
+def caption_info(ev: dict, lang: str, photos: list):
+    """First sentence goes over the photo and the rest stays beside it (no new text is added)."""
+    t = ev[lang]
+    if not photos or ev["no_caption"] or (ev["captions"] and photos[0] in ev["captions"]):
+        return None
+    m = re.match(r"^(.*?[.!?])(\s+|$)", t["text"])
+    first = m.group(1) if m else t["text"]
+    rest = t["text"][m.end():] if m else ""
+    if len(plain(first)) > 150:
+        return None
+    return first, rest
+
+
+def event_html(ev: dict, lang: str, extra_cls: str) -> str:
+    t = ev[lang]
+    photos = visible_photos(ev)
+    ci = caption_info(ev, lang, photos)
+    logos = ev["logos"]
+    tier = "foto" if photos else ("logo" if logos else "texto")
+    # text column
+    h = f'<div class="when">{esc(date_range(ev, lang))} · {esc(C["categories"][ev["category"]][lang])}</div>'
+    if logos and photos:
+        h += '<div class="lgs in-lado">' + "".join(logo_html(k, t["link_label"] or t["title"]) for k in logos) + "</div>"
+    h += f'<h4>{rich(t["title"])}</h4>'
+    if not ci:
+        h += f'<p>{rich(t["text"])}</p>'
+    elif ci[1]:
+        h += f'<p>{rich(ci[1])}</p>'
+    if t["extra"]:
+        h += f'<p class="x">{rich(t["extra"])}</p>'
+    if ev["url"] and t["link_label"]:
+        h += f'<p>{ext_link(ev["url"], t["link_label"])}</p>'
+    # media column
+    pics = ""
+    if photos:
+        items = []
+        for i, pid in enumerate(photos):
+            cap = ""
+            if ci and i == 0:
+                cap = f'<span class="cap">{esc(plain(ci[0]))}</span>'
+            elif ev["captions"] and pid in ev["captions"]:
+                cap = f'<span class="cap">{esc(ev["captions"][pid][lang])}</span>'
+            items.append(f'<a class="ph" href="{large_url(pid)}" data-lb="{large_url(pid)}">'
+                         f'{img_tag(pid, t["title"], "(max-width: 760px) 92vw, 520px")}{cap}</a>')
+        pics = f'<div class="pics n{len(photos)}">' + "".join(items) + "</div>"
+    elif logos:
+        pics = '<div class="pics"><div class="logobox">' + "".join(logo_html(k, t["link_label"] or t["title"]) for k in logos) + "</div></div>"
+    cls = f"ev reveal t-{tier}" + ("" if pics else " nopic") + (" gal" if len(photos) >= 3 else "") + extra_cls
+    return f'<article class="{cls}"><div class="what">{h}</div>{pics}</article>'
+
+
+def journey_html(lang: str) -> str:
+    events = ordered_events()
+    groups: list = []
+    for ev in events:
+        y = ym(ev["start"])[0]
+        if not groups or groups[-1][0] != y:
+            groups.append((y, []))
+        groups[-1][1].append(ev)
+    out = []
+    for y, evs in groups:
+        in_sum = [e for e in evs if e["in_summary"]]
+        in_full = [e for e in evs if e["only"] != "resumen"]
+        cls = "yr" + (" v-sum" if in_sum else "") + (" v-full" if in_full else "")
+        items = []
+        for ev in evs:
+            c = ""
+            if ev["in_summary"]:
+                c += " v-sum" + (" fs" if ev is in_sum[0] else "")
+            if ev["only"] != "resumen":
+                c += " v-full" + (" ff" if ev is in_full[0] else "")
+            items.append(event_html(ev, lang, c))
+        out.append(f'<div class="{cls}"><h3 class="year">{y}</h3><div class="items">{"".join(items)}</div></div>')
+    return "".join(out)
+
+
+def counts() -> tuple:
+    total = len([e for e in C["events"] if e["only"] != "resumen" and not e.get("hidden")])
+    summary = len([e for e in C["events"] if e["in_summary"] and not e.get("hidden")])
+    return summary, total
+
+
+# ---------------------------------------------------------------- page pieces
+def hero_html(lang: str) -> tuple:
+    u = C["ui"][lang]
+    slides = [s for s in C["carousel"] if not (s.get("student_photo") and STUDENT_IDS)]
+    figs = []
+    for i, s in enumerate(slides):
+        on = " is-on" if i == 0 else ""
+        tag = img_tag(s["image"], s[lang], "100vw", lazy=(i > 0), priority=(i == 0))
+        figs.append(f'<figure class="sl{on}" style="--pos:{s["position"]}">{tag}</figure>')
+    name = SITE["name"].split()
+    h1 = '<h1>' + " ".join(f'<span class="w" style="--i:{i}">{esc(w)}</span>' for i, w in enumerate(name)) + "</h1>"
+    paras = C["hero"][lang]
+    top = [p for p in paras if p["cls"].split(" ")[0] in ("p1", "meta")]
+    rest = [p for p in paras if p not in top]
+
+    def p_html(p):
+        return f'<p{(" class=" + chr(34) + p["cls"] + chr(34)) if p["cls"] else ""}>{rich(p["text"])}</p>'
+
+    hero = ('<section id="inicio" class="hero hero-sangre">'
+            f'<div class="hs-bg" role="group" aria-roledescription="carousel" aria-label="{esc(u["carousel_label"])}">'
+            + "".join(figs) +
+            '<div class="ctl"><button type="button" class="btn js-only" data-a="pp"></button></div></div>'
+            f'<div class="hs-txt wrap">{h1}{"".join(p_html(p) for p in top)}</div></section>')
+    more = f'<div class="hs-rest wrap" id="hsRest"><div class="txt reveal">{"".join(p_html(p) for p in rest)}</div></div>'
+    return hero, more, slides
+
+
+def certs_html(lang: str) -> str:
+    out = []
+    for c in C["certifications"]:
+        x = c[lang]
+        pic = ""
+        if c["image"] not in STUDENT_IDS:
+            pic = (f'<div class="pics n1"><a class="ph" href="{large_url(c["image"])}" data-lb="{large_url(c["image"])}">'
+                   f'{img_tag(c["image"], x["title"], "200px")}</a></div>')
+        out.append(f'<div class="yr"><h3 class="year fixed">{esc(ym(c["start"])[0])}</h3><div class="items">'
+                   f'<article class="ev reveal{"" if pic else " nopic"}"><div class="what">'
+                   f'<div class="when">{esc(lbl(c["start"], lang))}</div><h4>{esc(x["title"])}</h4>'
+                   f'<p>{esc(x["issuer"])}</p><p class="x">{esc(x["detail"])}</p></div>{pic}</article></div></div>')
+    return "".join(out)
+
+
+def press_html(lang: str) -> str:
+    u = C["ui"][lang]
+    lun = next(e for e in C["events"] if e["id"] == "lun")
+    has_img = "lun" not in STUDENT_IDS
+    img = ""
+    if has_img:
+        img = (f'<figure><a href="{large_url("lun")}" data-lb="{large_url("lun")}">'
+               f'{img_tag("lun", lun[lang]["title"], "(max-width: 760px) 92vw, 340px")}</a>'
+               f'<figcaption>{esc(u["press_photo_caption"])}</figcaption></figure>')
+    h = (f'<div class="indent"><div class="press reveal{"" if has_img else " no-img"}">{img}<div>'
+         f'<h3>{esc(u["press_title"])}</h3><p>{rich(u["press_text"])}</p><p>{ext_link(lun["url"], u["press_link"])}</p></div></div>')
+    # press kit (hidden until clicked)
+    kit = (f'<details class="box reveal" id="kit"><summary><b>{esc(u["kit_title"])}</b>'
+           f'<span class="small">{esc(u["kit_subtitle"])}</span></summary>'
+           f'<h3>{esc(u["bio_title"])}</h3><p class="bio-text" id="bioTxt">{esc(C["bio"][lang]["short"])}</p>'
+           f'<div class="actions"><button type="button" class="btn js-only" id="copyBio">{esc(u["copy_bio"])}</button>'
+           '<span class="small" id="bioMsg" aria-live="polite"></span></div>'
+           f'<h3 class="gap-top">{esc(u["photos_title"])}</h3><div class="thumbs">')
+    for ph in C["kit"]["photos"]:
+        size = hd_size_mb(ph["hd"])
+        kit += (f'<figure>{img_tag(ph["id"], ph[lang], "150px")}<figcaption>{esc(ph[lang])}<br>'
+                f'<a href="/kit/photos/{esc(ph["hd"])}" download>{esc(u["download_hd"])} ({size})</a></figcaption></figure>')
+    kit += '</div><div class="actions gap-top">'
+    kit += f'<a class="btn primary" href="{KIT_ZIP}" download>{esc(u["kit_zip_label"])}</a>'
+    if SITE["kit_drive_url"]:
+        kit += f'<a class="btn" href="{esc(SITE["kit_drive_url"])}" target="_blank" rel="noopener">{esc(u["kit_folder"])}</a>'
+    kit += "</div></details></div>"
+    return h + kit
+
+
+def hd_size_mb(fname: str) -> str:
+    p = ROOT.parent / "kit-de-prensa" / "fotos" / fname
+    mb = p.stat().st_size / 1048576 if p.exists() else 0
+    return f"{mb:.1f} MB"
+
+
+def contact_html(lang: str) -> str:
+    u = C["ui"][lang]
+    mailto = f'mailto:{SITE["email"]}?subject={url_quote(u["mail_subject"])}&body={url_quote(u["mail_default"])}'
+    return (f'<div class="indent reveal"><p class="lead">{esc(u["contact_text"])}</p>'
+            f'<p class="actions"><a class="btn primary" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true"> ↗</span></a></p>'
+            f'<form class="contact" id="cf" autocomplete="on" novalidate data-email="{esc(SITE["email"])}" data-subject="{esc(u["mail_subject"])}">'
+            f'<div><label for="cn">{esc(u["form_name"])}</label><input type="text" id="cn" name="name" autocomplete="name"></div>'
+            f'<div><label for="cm">{esc(u["form_email"])}</label><input type="email" id="cm" name="email" autocomplete="email"></div>'
+            f'<div><label for="cx">{esc(u["form_message"])}</label><textarea id="cx" name="message">{esc(u["mail_default"])}</textarea></div>'
+            f'<div class="actions"><a class="btn primary" id="cOpen" href="{esc(mailto)}">{esc(u["form_open"])}</a>'
+            f'<button type="button" class="btn js-only" id="cCopy">{esc(u["form_copy"])}</button><span class="small" id="cMsg" aria-live="polite"></span></div>'
+            f'<p class="small">{esc(u["form_hint"].replace("diego010427@gmail.com", SITE["email"]))}</p></form></div>')
+
+
+def url_quote(s: str) -> str:
+    from urllib.parse import quote
+    return quote(s, safe="")
+
+
+def footer_html(lang: str) -> str:
+    u = C["ui"][lang]
+    refs = "".join(f'<a class="ref" href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["name"])}</a>' for r in C["references"])
+    return (f'<p><span class="small">{esc(u["references"])}</span> {refs}</p>'
+            f'<p><a href="{cv_path(lang)}">{esc(u["cv_label"])}</a> &nbsp; '
+            f'<span class="small">{esc(u["agents_label"])} <a href="/llms.txt">llms.txt</a> · <a href="{md_path(lang)}">diego.md</a></span></p>')
+
+
+def json_ld(lang: str) -> str:
+    u = C["ui"][lang]
+    person = {
+        "@type": "Person", "@id": DOMAIN + "/#diego", "name": SITE["name"], "url": DOMAIN + "/",
+        "image": DOMAIN + large_url("retrato"), "jobTitle": u["job_title"], "description": u["description"],
+        "email": SITE["email"], "sameAs": [SITE["linkedin"], SITE["youtube"]],
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Pontificia Universidad Católica de Chile", "url": "https://www.uc.cl"},
+        "worksFor": {"@type": "Organization", "name": "Fundación Phaway", "url": "https://phaway.cl"},
+        "knowsLanguage": ["es", "en"],
+    }
+    graph = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "@id": DOMAIN + path_for(lang) + "#page", "url": DOMAIN + path_for(lang), "name": u["page_title"],
+         "inLanguage": "en" if lang == "en" else "es-CL", "mainEntity": {"@id": DOMAIN + "/#diego"}, "dateModified": TODAY},
+        person]}
+    return json.dumps(graph, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
+# ---------------------------------------------------------------- assets
+def build_assets() -> dict:
+    """Copy fonts, stylesheet and script into public/ with a content hash for cache busting."""
+    (PUBLIC / "fonts").mkdir(parents=True, exist_ok=True)
+    for f in (SRC / "fonts").iterdir():
+        if f.suffix == ".woff2" or f.name == "OFL-LICENSE.txt":
+            shutil.copyfile(f, PUBLIC / "fonts" / f.name)
+    css = (SRC / "fonts" / "fonts.css").read_text(encoding="utf-8") + "\n" + (SRC / "styles.css").read_text(encoding="utf-8")
+    (PUBLIC / "styles.css").write_text(css, encoding="utf-8")
+    shutil.copyfile(SRC / "site.js", PUBLIC / "site.js")
+    return {
+        "css": hashlib.sha1(css.encode()).hexdigest()[:8],
+        "js": hashlib.sha1((SRC / "site.js").read_bytes()).hexdigest()[:8],
+    }
+
+
+def head_html(lang: str, v: dict, first_slide: dict | None) -> str:
+    u = C["ui"][lang]
+    title = u["page_title"]
+    url = DOMAIN + path_for(lang)
+    preload = ""
+    if first_slide:
+        sm, lg = first_slide["sm"], first_slide["lg"]
+        preload = (f'<link rel="preload" as="image" fetchpriority="high" imagesizes="100vw" '
+                   f'imagesrcset="/img/{sm["file"]} {sm["w"]}w, /img/{lg["file"]} {lg["w"]}w">')
+    return f'''<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(u["description"])}">
+<meta name="theme-color" content="#0e1013">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{DOMAIN}{path_for("en")}">
+<link rel="alternate" hreflang="es" href="{DOMAIN}{path_for("es")}">
+<link rel="alternate" hreflang="x-default" href="{DOMAIN}{path_for(SITE["default_language"])}">
+<link rel="alternate" type="text/markdown" href="{md_path(lang)}" title="Diego Vargas Palominos (Markdown)">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="{esc(SITE["name"])}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(u["description"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{DOMAIN}/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{"en_US" if lang == "en" else "es_CL"}">
+<meta property="og:locale:alternate" content="{"es_CL" if lang == "en" else "en_US"}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/public-sans-latin.woff2" crossorigin>
+{preload}
+<link rel="stylesheet" href="/styles.css?v={v["css"]}">
+<script>(function(){{var d=document.documentElement;d.className+=' js';try{{if(sessionStorage.getItem('dvp-seen'))d.setAttribute('data-intro','done');else sessionStorage.setItem('dvp-seen','1');}}catch(e){{}}}})();</script>
+<script type="application/ld+json">
+{json_ld(lang)}
+</script>'''
+
+
+def page_html(lang: str, v: dict) -> str:
+    u = C["ui"][lang]
+    summary_n, total_n = counts()
+    hero, more, slides = hero_html(lang)
+    first = M["photos"][slides[0]["image"]] if slides else None
+    alt = other(lang)
+    nav = "".join(f'<a href="{n["href"]}">{esc(n["label"])}</a>' for n in u["nav"])
+    lang_btn = ('<b>ES</b> | EN' if lang == "es" else 'ES | <b>EN</b>')
+    i18n = {k: u[k] for k in ("pause", "play", "photo_alt", "show_all", "show_summary", "showing", "copied", "copy_error")}
+    i18n.update({"total": total_n, "summary_total": summary_n})
+    return f'''<!DOCTYPE html>
+<html lang="{"en" if lang == "en" else "es-CL"}">
+<head>
+{head_html(lang, v, first)}
+</head>
+<body class="has-hero">
+<a class="skip" href="#main">{esc(u["skip"])}</a>
+<header class="top"><div class="wrap">
+<a class="name" href="#inicio">{esc(SITE["name"])}</a>
+<nav aria-label="{esc(u["nav_label"])}" id="nav">{nav}</nav>
+<a class="lang" id="langBtn" href="{path_for(alt)}" hreflang="{"en" if alt == "en" else "es-CL"}" lang="{"en" if alt == "en" else "es"}" aria-label="{esc(u["switch_label"])}">{lang_btn}</a>
+</div></header>
+<main id="main">
+{hero}
+{more}
+<section id="trayectoria"><div class="wrap">
+<div class="head reveal"><h2>{esc(u["journey"])}</h2><div class="bar"><span class="count" id="tlCount" aria-live="polite">{esc(u["showing"].format(n=summary_n, t=total_n))}</span><button type="button" class="btn js-only" id="toggleView">{esc(u["show_all"])}</button></div></div>
+<div id="tl" data-view="summary">{journey_html(lang)}<p class="small indent tools only-full">{esc(u["tools"])}</p></div>
+</div></section>
+<section id="publicaciones"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows indent">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div></div></section>
+<section id="certificaciones"><div class="wrap"><h2 class="reveal">{esc(u["certifications"])}</h2><div class="certs">{certs_html(lang)}</div></div></section>
+<section id="prensa"><div class="wrap"><h2 class="reveal">{esc(u["press"])}</h2><div>{press_html(lang)}</div></div></section>
+<section id="contacto"><div class="wrap"><h2 class="reveal">{esc(u["contact"])}</h2><div>{contact_html(lang)}</div></div></section>
+</main>
+<footer><div class="wrap">{footer_html(lang)}</div></footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="{esc(u["photo_alt"])}"><div id="lbbox"></div><button class="btn" type="button" id="lbx">{esc(u["close_photo"])}</button></div>
+<script type="application/json" id="i18n">{json.dumps(i18n, ensure_ascii=False)}</script>
+<script src="/site.js?v={v["js"]}" defer></script>
+</body>
+</html>
+'''
+
+
+def not_found_html(v: dict) -> str:
+    en, es = C["ui"]["en"], C["ui"]["es"]
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(en["not_found_title"])} · {esc(SITE["name"])}</title>
+<meta name="theme-color" content="#0e1013">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="stylesheet" href="/styles.css?v={v["css"]}">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="name" href="/">{esc(SITE["name"])}</a></div></header>
+<main class="notfound"><div class="wrap">
+<h1>{esc(en["not_found_title"])}</h1>
+<p>{esc(en["not_found_text"])} <a href="/">{esc(en["back_home"])}</a></p>
+<p lang="es-CL">{esc(es["not_found_title"])}. {esc(es["not_found_text"])} <a href="/es/">{esc(es["back_home"])}</a></p>
+</div></main>
+</body>
+</html>
+'''
+
+
+def main() -> None:
+    PUBLIC.mkdir(exist_ok=True)
+    v = build_assets()
+    for lang in LANGS:
+        target = PUBLIC / path_for(lang).strip("/") / "index.html" if lang != SITE["default_language"] else PUBLIC / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page_html(lang, v), encoding="utf-8")
+    (PUBLIC / "404.html").write_text(not_found_html(v), encoding="utf-8")
+    agent_files.write_all(PUBLIC, SITE, C, TODAY, path_for, md_path, cv_path, KIT_ZIP, STUDENT_IDS)
+    print("built:", ", ".join(sorted(p.name for p in PUBLIC.iterdir() if p.is_file())))
+
+
+if __name__ == "__main__":
+    main()

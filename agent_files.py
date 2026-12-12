@@ -1,0 +1,182 @@
+"""Machine-readable files generated from the same data as the pages:
+llms.txt, diego.md (EN) and es/diego.md (ES), diego.json (both languages), sitemap.xml, robots.txt.
+Called from build.py."""
+import json
+import re
+from pathlib import Path
+
+
+def _plain(s: str) -> str:
+    """[[label|url]] -> [label](url) for Markdown."""
+    return re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", r"[\1](\2)", s)
+
+
+def _strip(s: str) -> str:
+    return re.sub(r"\[\[([^|\]]+)\|[^\]]+\]\]", r"\1", s)
+
+
+def _months(C, lang, v):
+    y, _, m = v.partition("-")
+    return (C["months"][lang][int(m) - 1] + " " if m else "") + y
+
+
+def _range(C, ev, lang):
+    a = _months(C, lang, ev["start"])
+    if not ev["end"] or ev["end"] == ev["start"]:
+        return a
+    return a + " – " + (C["ui"][lang]["present"] if ev["end"] == "hoy" else _months(C, lang, ev["end"]))
+
+
+def _sort_key(ev):
+    s = ev["sort"] or ev["start"]
+    return s + "-00" if len(s) == 4 else s[:7]
+
+
+def _full_events(C):
+    """Events of the full CV, most recent first."""
+    evs = [e for e in C["events"] if e["only"] != "resumen" and not e.get("hidden")]
+    return sorted(evs, key=_sort_key, reverse=True)
+
+
+LABELS = {
+    "en": {"site": "Website", "now": "Now", "journey": "Journey (most recent first)", "pubs": "Publications", "certs": "Certifications",
+           "press": "Press", "kit": "Press kit", "notes": "Notes for use", "refs": "References (LinkedIn)", "contact": "Contact",
+           "bio_short": "Short bio", "bio_medium": "Medium bio", "other": "Other languages and files", "cv": "One-page CV (PDF)",
+           "zip": "Press kit (ZIP: bios, key facts and photos)", "spanish": "Spanish version", "english": "English version",
+           "email": "Email", "tools": "Languages and tools"},
+    "es": {"site": "Sitio web", "now": "Hoy", "journey": "Trayectoria (lo más reciente primero)", "pubs": "Publicaciones", "certs": "Certificaciones",
+           "press": "Prensa", "kit": "Kit de prensa", "notes": "Notas de uso", "refs": "Referencias (LinkedIn)", "contact": "Contacto",
+           "bio_short": "Bio corta", "bio_medium": "Bio media", "other": "Otros idiomas y archivos", "cv": "CV de una página (PDF)",
+           "zip": "Kit de prensa (ZIP: bios, datos clave y fotos)", "spanish": "Versión en español", "english": "Versión en inglés",
+           "email": "Correo", "tools": "Idiomas y herramientas"},
+}
+
+
+def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip):
+    L = LABELS[lang]
+    u = C["ui"][lang]
+    dom = site["domain"].rstrip("/")
+    o = "es" if lang == "en" else "en"
+    out = [f"# {site['name']}", "", f"> {C['bio'][lang]['short']}", "",
+           f"- {L['site']}: {dom}{path_for(lang)}",
+           f"- LinkedIn: {site['linkedin']}",
+           f"- YouTube: {site['youtube']}",
+           f"- {L['email']}: {site['email']}", ""]
+    out += [f"## {L['now']}", ""]
+    for e in C["events"]:
+        if e["end"] == "hoy":
+            out.append(f"- **{e[lang]['title']}** ({_range(C, e, lang)}). {_strip(e[lang]['text'])}")
+    out += ["", f"## {L['journey']}", ""]
+    for e in _full_events(C):
+        t = e[lang]
+        out.append(f"### {_range(C, e, lang)} · {t['title']}")
+        out.append(f"*{C['categories'][e['category']][lang]}*")
+        out.append("")
+        out.append(_plain(t["text"]))
+        if t["extra"]:
+            out += ["", _plain(t["extra"])]
+        if e["url"] and t["link_label"]:
+            out += ["", f"[{t['link_label']}]({e['url']})"]
+        out.append("")
+    out += [f"{L['tools']}: {_strip(u['tools'])}", ""]
+    out += [f"## {L['pubs']}", ""]
+    for p in C["publications"][lang]:
+        out.append(f"- [{p['title']}]({p['url']}): {p['note']}")
+    out += ["", f"## {L['certs']}", ""]
+    for c in C["certifications"]:
+        x = c[lang]
+        out.append(f"- **{x['title']}**, {x['issuer']} ({_months(C, lang, c['start'])}). {x['detail']}")
+    lun = next(e for e in C["events"] if e["id"] == "lun")
+    out += ["", f"## {L['press']}", "", f"- [{u['press_title']}]({lun['url']}): {_strip(u['press_text'])}", ""]
+    out += [f"## {L['kit']}", "", f"- {L['zip']}: {dom}{kit_zip}", f"- {L['cv']}: {dom}{cv_path(lang)}", ""]
+    out += [f"### {L['bio_short']}", "", C["bio"][lang]["short"], "", f"### {L['bio_medium']}", "", C["bio"][lang]["medium"], ""]
+    out += [f"## {L['notes']}", ""] + [f"- {n}" for n in C["agents"][lang]["use_notes"]] + [""]
+    out += [f"## {L['refs']}", ""] + [f"- [{r['name']}]({r['url']})" for r in C["references"]] + [""]
+    out += [f"## {L['other']}", "", f"- {L['spanish'] if o == 'es' else L['english']}: {dom}{md_path(o)}",
+            f"- llms.txt: {dom}/llms.txt", f"- diego.json: {dom}/diego.json", ""]
+    return "\n".join(out)
+
+
+def llms_txt(site, C, path_for, md_path, cv_path, kit_zip):
+    dom = site["domain"].rstrip("/")
+    return "\n".join([
+        f"# {site['name']}", "",
+        f"> {C['bio']['en']['short']}", "",
+        "Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. "
+        "Please read the usage notes in diego.md before quoting him.", "",
+        "## Pages", "",
+        f"- [Website, English]({dom}{path_for('en')}): journey, publications, certifications, press and contact",
+        f"- [Sitio web, español]({dom}{path_for('es')}): same content in Chilean Spanish", "",
+        "## Machine-readable", "",
+        f"- [diego.md]({dom}{md_path('en')}): full profile in Markdown (English)",
+        f"- [diego.md, español]({dom}{md_path('es')}): full profile in Markdown (Spanish)",
+        f"- [diego.json]({dom}/diego.json): the same data as JSON, in both languages", "",
+        "## Documents", "",
+        f"- [One-page CV, English (PDF)]({dom}{cv_path('en')})",
+        f"- [CV de una página, español (PDF)]({dom}{cv_path('es')})",
+        f"- [Press kit (ZIP)]({dom}{kit_zip}): bios, key facts and photos", "",
+        "## Elsewhere", "",
+        f"- [LinkedIn]({site['linkedin']})",
+        f"- [PSU Diego on YouTube]({site['youtube']})", "",
+    ])
+
+
+def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip):
+    dom = site["domain"].rstrip("/")
+
+    def both(get):
+        return {l: get(l) for l in ("en", "es")}
+
+    journey = []
+    for e in _full_events(C):
+        journey.append({
+            "id": e["id"], "start": e["start"], "end": e["end"], "category": e["category"], "url": e["url"] or None,
+            "title": both(lambda l: e[l]["title"]),
+            "summary": both(lambda l: _strip(e[l]["text"])),
+            "details": both(lambda l: _strip(e[l]["extra"]) or None),
+        })
+    lun = next(e for e in C["events"] if e["id"] == "lun")
+    return {
+        "name": site["name"], "updated": today, "website": {"en": dom + path_for("en"), "es": dom + path_for("es")},
+        "contact": {"email": site["email"], "linkedin": site["linkedin"], "youtube": site["youtube"]},
+        "bio": C["bio"],
+        "goal": both(lambda l: _strip(next(p["text"] for p in C["hero"][l] if p["cls"] == "meta"))),
+        "journey": journey,
+        "publications": both(lambda l: C["publications"][l]),
+        "certifications": [{"start": c["start"], "title": both(lambda l, c=c: c[l]["title"]), "issuer": both(lambda l, c=c: c[l]["issuer"]),
+                            "detail": both(lambda l, c=c: c[l]["detail"])} for c in C["certifications"]],
+        "press": {"url": lun["url"], "title": both(lambda l: C["ui"][l]["press_title"]), "summary": both(lambda l: _strip(C["ui"][l]["press_text"]))},
+        "references": C["references"],
+        "files": {"llms_txt": dom + "/llms.txt", "markdown": {"en": dom + md_path("en"), "es": dom + md_path("es")},
+                  "cv_pdf": {"en": dom + cv_path("en"), "es": dom + cv_path("es")}, "press_kit_zip": dom + kit_zip},
+        "usage_notes": both(lambda l: C["agents"][l]["use_notes"]),
+    }
+
+
+def sitemap(site, today, path_for):
+    dom = site["domain"].rstrip("/")
+    langs = site["languages"]
+    rows = ['<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for l in langs:
+        rows.append("  <url>")
+        rows.append(f"    <loc>{dom}{path_for(l)}</loc>")
+        rows.append(f"    <lastmod>{today}</lastmod>")
+        for a in langs:
+            rows.append(f'    <xhtml:link rel="alternate" hreflang="{a}" href="{dom}{path_for(a)}"/>')
+        rows.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{dom}{path_for(site["default_language"])}"/>')
+        rows.append("  </url>")
+    rows.append("</urlset>")
+    return "\n".join(rows) + "\n"
+
+
+def write_all(public: Path, site, C, today, path_for, md_path, cv_path, kit_zip, student_ids):
+    dom = site["domain"].rstrip("/")
+    (public / "es").mkdir(exist_ok=True)
+    (public / "diego.md").write_text(diego_md(site, C, "en", path_for, md_path, cv_path, kit_zip), encoding="utf-8")
+    (public / "es" / "diego.md").write_text(diego_md(site, C, "es", path_for, md_path, cv_path, kit_zip), encoding="utf-8")
+    (public / "llms.txt").write_text(llms_txt(site, C, path_for, md_path, cv_path, kit_zip), encoding="utf-8")
+    (public / "diego.json").write_text(
+        json.dumps(diego_json(site, C, today, path_for, md_path, cv_path, kit_zip), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (public / "sitemap.xml").write_text(sitemap(site, today, path_for), encoding="utf-8")
+    (public / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {dom}/sitemap.xml\n", encoding="utf-8")
