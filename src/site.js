@@ -11,6 +11,20 @@
   function $(id) { return document.getElementById(id); }
   function all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
+  /* Swipe with a finger: left shows the next one, right the previous one. Vertical movement stays with the
+     browser (touch-action in styles.css), which then cancels the pointer. */
+  function onSwipe(el, step) {
+    var x = 0, y = 0, id = null;
+    el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' && e.isPrimary) { id = e.pointerId; x = e.clientX; y = e.clientY; } });
+    el.addEventListener('pointercancel', function () { id = null; });
+    el.addEventListener('pointerup', function (e) {
+      if (e.pointerId !== id) return;
+      id = null;
+      var dx = e.clientX - x, dy = e.clientY - y;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    });
+  }
+
   /* ---------- Hero carousel: first change at 7 s, then every 4.5 s; pause button; still with reduced motion ---------- */
   (function carousel() {
     var box = document.querySelector('.hs-bg');
@@ -32,7 +46,7 @@
       }
       return img;
     }
-    function go(i) { figs[cur].classList.remove('is-on'); cur = (i + n) % n; figs[cur].classList.add('is-on'); load(cur + 1); sync(); }
+    function go(i) { figs[cur].classList.remove('is-on'); cur = (i + n) % n; wanted = cur; figs[cur].classList.add('is-on'); load(cur + 1); sync(); }
     /* the click also leaves the focus on the button: that must not keep the photos held */
     if (pp) pp.onclick = function () { playing = !playing; held = false; sync(); };
     box.addEventListener('focusin', function () { held = true; });
@@ -40,8 +54,18 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.25 }).observe(box);
     }
+    /* a swipe asks for a photo that may not be downloaded yet: show it once it arrives */
+    var wanted = 0, swiped = 0;
+    onSwipe(box.closest('.hero'), function (d) {
+      wanted = (wanted + d + n) % n;
+      swiped = Date.now();
+      var target = wanted, img = load(target);
+      function show() { if (target === wanted && target !== cur) go(target); }
+      if (img.complete && img.naturalWidth) show(); else img.addEventListener('load', show, { once: true });
+    });
     function tick() {
-      if (!playing || !visible || held || document.hidden) return;
+      /* after a swipe the chosen photo stays for a full turn */
+      if (!playing || !visible || held || document.hidden || Date.now() - swiped < 4500) return;
       var next = load(cur + 1);
       if (next.complete && next.naturalWidth) go(cur + 1); /* on a slow network, wait for the next round */
     }
@@ -97,6 +121,7 @@
       slides[cur].querySelector('img').loading = 'eager';
       if (out) out.textContent = (cur + 1) + ' / ' + slides.length;
     }
+    onSwipe(mc, function (d) { go(cur + d); });
     all('[data-mc]', mc).forEach(function (b) { b.onclick = function () { go(cur + Number(b.getAttribute('data-mc'))); }; });
     mc.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') go(cur - 1);
@@ -159,6 +184,56 @@
   var ticking = false;
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { spy(); ticking = false; }); } }, { passive: true });
   spy();
+
+  /* ---------- Change of language: same milestone, same view, same draft ----------
+     Both pages are built from the same data, so the n-th block in one is the n-th block in the other.
+     The state lives in this tab only and is erased as soon as it is read. */
+  (function keepPlace() {
+    var KEY = 'lang-switch';
+    var BLOCKS = 'main > section, .hs-rest, .ev, .row, .press, #kit, .ct, footer';
+    var FIELDS = ['name', 'email', 'reason', 'message'];
+    function offset() { return header ? header.getBoundingClientRect().bottom : 0; }
+    if (langBtn) langBtn.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      var blocks = all(BLOCKS), at = -1, share = 0, line = offset() + 1;
+      for (var i = 0; i < blocks.length; i++) {
+        var r = blocks[i].getBoundingClientRect();
+        /* the last one that starts above the header line and is still on screen */
+        if (r.height && r.top <= line && r.bottom > line) { at = i; share = (line - r.top) / r.height; }
+      }
+      var tl = $('tl'), kit = $('kit'), form = $('cf');
+      var state = {
+        to: langBase, at: window.scrollY > 40 ? at : -1, share: share,
+        view: tl && tl.getAttribute('data-view'), kit: !!(kit && kit.open),
+        fields: form ? FIELDS.map(function (k) { return form.elements[k].value; }) : []
+      };
+      try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (x) { return; /* the plain link still works */ }
+      e.preventDefault();
+      location.href = langBtn.getAttribute('href').split('#')[0];
+    });
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (x) { saved = null; }
+    if (!saved || saved.to !== location.pathname) return;
+    var tl = $('tl'), kit = $('kit'), form = $('cf');
+    if (tl && saved.view === 'full') $('toggleView').click();
+    if (kit && saved.kit) kit.open = true;
+    if (form) FIELDS.forEach(function (k, i) { if (saved.fields[i]) form.elements[k].value = saved.fields[i]; });
+    if (saved.at < 0) return;
+    var block = all(BLOCKS)[saved.at];
+    if (!block) return;
+    /* what is already on screen appears at once */
+    block.classList.add('in');
+    function place() {
+      var r = block.getBoundingClientRect();
+      window.scrollTo({ top: Math.max(0, window.scrollY + r.top + saved.share * r.height - offset() - 1), behavior: 'instant' });
+      spy();
+    }
+    place();
+    /* once more when fonts and images have settled, unless the person has already moved */
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { once: true, passive: true }); });
+    window.addEventListener('load', function () { if (!moved) requestAnimationFrame(place); });
+  })();
 
   /* ---------- Copy helpers ---------- */
   function copy(text, out) {

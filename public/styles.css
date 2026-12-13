@@ -420,3 +420,6 @@ html.lb-open { overflow: hidden; }
 @media (min-width: 2200px) {
   .sl img { object-position: var(--pos-wide, var(--pos, 50% 30%)); }
 }
+
+/* ---------- Swipe: vertical movement and pinch zoom stay with the browser ---------- */
+.hero-sangre, .mc-view { touch-action: pan-y pinch-zoom; }
