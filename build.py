@@ -244,7 +244,8 @@ def hero_html(lang: str) -> tuple:
         if i > 0:  # site.js loads each of these just before its turn
             tag = tag.replace(' src="', ' data-src="').replace(' srcset="', ' data-srcset="')
         wide = f';--pos-wide:{s["position_wide"]}' if s.get("position_wide") else ""
-        figs.append(f'<figure class="sl{on}" style="--pos:{s["position"]}{wide}">{tag}</figure>')
+        phone = f';--pos-phone:{s["position_phone"]}' if s.get("position_phone") else ""
+        figs.append(f'<figure class="sl{on}" style="--pos:{s["position"]}{wide}{phone}">{tag}</figure>')
     name = SITE["name"].split()
     h1 = '<h1>' + " ".join(f'<span class="w" style="--i:{i}">{esc(w)}</span>' for i, w in enumerate(name)) + "</h1>"
     paras = C["hero"][lang]

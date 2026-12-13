@@ -146,6 +146,12 @@ h2 { font: var(--hw) clamp(2.6rem, 5.4vw, 4rem)/1 var(--f-head); }
 #tl[data-view="summary"] .ev:not(.v-sum), #tl[data-view="full"] .ev:not(.v-full) { display: none; }
 #tl[data-view="summary"] .yr:not(.v-sum), #tl[data-view="full"] .yr:not(.v-full) { display: none; }
 #tl[data-view="summary"] .x, #tl[data-view="summary"] .only-full { display: none; }
+/* without JavaScript there is no button, so the full CV is shown */
+html:not(.js) #tl[data-view] .ev.v-full, html:not(.js) #tl[data-view] .yr.v-full { display: grid; }
+html:not(.js) #tl[data-view] .ev:not(.v-full), html:not(.js) #tl[data-view] .yr:not(.v-full) { display: none; }
+html:not(.js) #tl[data-view] .x, html:not(.js) #tl[data-view] .only-full { display: block; }
+html:not(.js) #tl[data-view] .ev.fs { border-top: 1px solid var(--line); }
+html:not(.js) #tl[data-view] .ev.ff { border-top: 0; }
 
 /* ---------- Reveal on scroll (class .in is set by site.js) ---------- */
 @keyframes up { from { opacity: 0; transform: translateY(var(--rise)); } to { opacity: 1; transform: none; } }
@@ -345,7 +351,10 @@ html:not(.js) .mc-view { aspect-ratio: auto; }
 footer a:not(.ref) { padding-top: 14px; padding-bottom: 14px; }
 footer p { line-height: 44px; margin-bottom: 0; }
 .press p a { padding-top: 12px; padding-bottom: 12px; }
-@media (max-width: 760px) { .ctl { bottom: 6px; } }
+@media (max-width: 760px) {
+  .ctl { bottom: 6px; }
+  .sl img { object-position: var(--pos-phone, var(--pos, 50% 30%)); }
+}
 .courses .cl a { position: relative; }
 .courses .cl a::after { content: ""; position: absolute; inset: -9px -7px; }
 
