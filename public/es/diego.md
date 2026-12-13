@@ -4,6 +4,7 @@
 
 - Sitio web: https://diegovarpal.com/es/
 - LinkedIn: https://www.linkedin.com/in/diegovarpal/
+- ORCID: https://orcid.org/0009-0005-7484-2977
 - YouTube: https://www.youtube.com/@psudiego
 - Correo: diego010427@gmail.com
 - Última actualización: 2026-12-13

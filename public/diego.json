@@ -9,6 +9,7 @@
     "email": "diego010427@gmail.com",
     "linkedin": "https://www.linkedin.com/in/diegovarpal/",
     "youtube": "https://www.youtube.com/@psudiego",
+    "orcid": "https://orcid.org/0009-0005-7484-2977",
     "how": {
       "en": [
         "Write to diego010427@gmail.com. A LinkedIn message also works: https://www.linkedin.com/in/diegovarpal/",
@@ -643,7 +644,7 @@
   "publications": {
     "en": [
       {
-        "title": "Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025",
+        "title": "Credit Risk Managed through a State-Space Model Applied to a Sovereign Portfolio, 2025",
         "note": "Working paper (in Spanish), Central Bank of Chile",
         "url": "https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068",
         "role": "Diego is a co-author of this working paper."

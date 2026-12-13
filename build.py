@@ -330,15 +330,17 @@ def hd_size_mb(fname: str) -> str:
 def contact_html(lang: str) -> str:
     u = C["ui"][lang]
     mailto = f'mailto:{SITE["email"]}?subject={url_quote(u["mail_subject"])}&body={url_quote(u["mail_default"])}'
-    return (f'<div class="indent reveal"><p class="lead">{esc(u["contact_text"])}</p>'
-            f'<p class="actions"><a class="btn primary" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true"> ↗</span></a></p>'
+    return (f'<h2>{esc(u["contact"])}</h2><p class="lead">{esc(u["contact_text"])}</p>'
+            f'<div class="ct-links"><p><span class="lbl">{esc(u["email_label"])}</span><a href="mailto:{esc(SITE["email"])}">{esc(SITE["email"])}</a></p>'
+            f'<p><a class="btn primary" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true"> ↗</span></a></p>'
+            f'<p><a class="tap" href="{esc(SITE["orcid"])}" target="_blank" rel="noopener">ORCID<span aria-hidden="true"> ↗</span></a></p></div>'
             f'<form class="contact" id="cf" autocomplete="on" novalidate data-email="{esc(SITE["email"])}" data-subject="{esc(u["mail_subject"])}">'
             f'<div><label for="cn">{esc(u["form_name"])}</label><input type="text" id="cn" name="name" autocomplete="name"></div>'
             f'<div><label for="cm">{esc(u["form_email"])}</label><input type="email" id="cm" name="email" autocomplete="email"></div>'
             f'<div><label for="cx">{esc(u["form_message"])}</label><textarea id="cx" name="message">{esc(u["mail_default"])}</textarea></div>'
             f'<div class="actions"><a class="btn primary" id="cOpen" href="{esc(mailto)}">{esc(u["form_open"])}</a>'
             f'<button type="button" class="btn js-only" id="cCopy">{esc(u["form_copy"])}</button><span class="small" id="cMsg" aria-live="polite"></span></div>'
-            f'<p class="small">{esc(u["form_hint"].replace("diego010427@gmail.com", SITE["email"]))}</p></form></div>')
+            f'<p class="small">{esc(u["form_hint"])}</p></form>')
 
 
 def url_quote(s: str) -> str:
@@ -376,7 +378,7 @@ def json_ld(lang: str) -> str:
         "@type": "Person", **me, "name": SITE["name"], "givenName": given, "familyName": family,
         "alternateName": "diegovarpal", "url": DOMAIN + "/", "image": DOMAIN + large_url("retrato"),
         "jobTitle": u["job_title"].split(" · "), "description": u["description"], "email": "mailto:" + SITE["email"],
-        "sameAs": [SITE["linkedin"], SITE["youtube"], *SITE.get("same_as", [])],
+        "sameAs": [SITE["linkedin"], SITE["youtube"], SITE["orcid"]],
         "alumniOf": UC, "worksFor": org("Fundación Phaway", "https://phaway.cl"),
         "affiliation": org("Enseña Chile", "https://ensenachile.cl"),
         "workLocation": {"@type": "Place", "name": "Isla de Maipo, Chile"},
@@ -535,7 +537,7 @@ def page_html(lang: str, v: dict) -> str:
 <section id="publicaciones"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows indent">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div></div></section>
 <section id="certificaciones"><div class="wrap"><h2 class="reveal">{esc(u["certifications"])}</h2><div class="certs">{certs_html(lang)}</div></div></section>
 <section id="prensa"><div class="wrap"><h2 class="reveal">{esc(u["press"])}</h2><div>{press_html(lang)}</div></div></section>
-<section id="contacto"><div class="wrap"><h2 class="reveal">{esc(u["contact"])}</h2><div>{contact_html(lang)}</div></div></section>
+<section id="contacto"><div class="wrap"><div class="ct reveal">{contact_html(lang)}</div></div></section>
 </main>
 <footer><div class="wrap">{footer_html(lang)}</div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="{esc(u["photo_alt"])}"><div id="lbbox"></div><button class="btn" type="button" id="lbx">{esc(u["close_photo"])}</button></div>

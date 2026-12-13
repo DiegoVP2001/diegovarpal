@@ -4,6 +4,7 @@
 
 - Website: https://diegovarpal.com/
 - LinkedIn: https://www.linkedin.com/in/diegovarpal/
+- ORCID: https://orcid.org/0009-0005-7484-2977
 - YouTube: https://www.youtube.com/@psudiego
 - Email: diego010427@gmail.com
 - Last updated: 2026-12-13
@@ -219,7 +220,7 @@ Languages and tools: Languages: Spanish (native) and English (TOEIC 960/990). To
 
 ## Publications
 
-- [Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025](https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068): Working paper (in Spanish), Central Bank of Chile. Diego is a co-author of this working paper.
+- [Credit Risk Managed through a State-Space Model Applied to a Sovereign Portfolio, 2025](https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068): Working paper (in Spanish), Central Bank of Chile. Diego is a co-author of this working paper.
 - [Second diagnosis of business and human rights in Chile, 2023](https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf): UC and ILO. Diego was a research assistant; the report thanks him by name among the researchers and assistants.
 
 ## Certifications

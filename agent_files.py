@@ -73,6 +73,7 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
     out = [f"# {site['name']}", "", f"> {C['bio'][lang]['short']}", "",
            f"- {L['site']}: {dom}{path_for(lang)}",
            f"- LinkedIn: {site['linkedin']}",
+           f"- ORCID: {site['orcid']}",
            f"- YouTube: {site['youtube']}",
            f"- {L['email']}: {site['email']}",
            f"- {L['updated']}: {today}", ""]
@@ -148,6 +149,7 @@ def llms_txt(site, C, path_for, md_path, cv_path, kit_zip, info, today):
         f"- [Press kit (ZIP)]({dom}{kit_zip}): bios, key facts, photos and the PSU Diego logo", "",
         "## Elsewhere", "",
         f"- [LinkedIn]({site['linkedin']})",
+        f"- [ORCID]({site['orcid']})",
         f"- [PSU Diego on YouTube]({site['youtube']})", "",
     ])
 
@@ -171,7 +173,7 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info):
     lun = next(e for e in C["events"] if e["id"] == "lun")
     return {
         "name": site["name"], "updated": today, "website": {"en": dom + path_for("en"), "es": dom + path_for("es")},
-        "contact": {"email": site["email"], "linkedin": site["linkedin"], "youtube": site["youtube"],
+        "contact": {"email": site["email"], "linkedin": site["linkedin"], "youtube": site["youtube"], "orcid": site["orcid"],
                     "how": both(lambda l: info[l]["contact_how"])},
         "for_assistants": both(lambda l: info[l]["intro"]),
         "open_to": both(lambda l: info[l]["open_to"]),
