@@ -190,9 +190,9 @@ def event_html(ev: dict, lang: str, extra_cls: str) -> str:
         for i, pid in enumerate(photos):
             cap = ""
             if ci and i == 0:
-                cap = f'<span class="cap">{esc(plain(ci[0]))}</span>'
+                cap = f'<span class="cap">{esc(plain(ci[0]).rstrip("."))}</span>'
             elif ev["captions"] and pid in ev["captions"]:
-                cap = f'<span class="cap">{esc(ev["captions"][pid][lang])}</span>'
+                cap = f'<span class="cap">{esc(ev["captions"][pid][lang].rstrip("."))}</span>'
             items.append(f'<a class="ph" href="{large_url(pid)}" data-lb="{large_url(pid)}">'
                          f'{img_tag(pid, t["title"], "(max-width: 760px) 92vw, 520px")}{cap}</a>')
         pics = f'<div class="pics n{len(photos)}">' + "".join(items) + "</div>"
@@ -241,7 +241,10 @@ def hero_html(lang: str) -> tuple:
     for i, s in enumerate(slides):
         on = " is-on" if i == 0 else ""
         tag = img_tag(s["image"], s[lang], "100vw", lazy=(i > 0), priority=(i == 0))
-        figs.append(f'<figure class="sl{on}" style="--pos:{s["position"]}">{tag}</figure>')
+        if i > 0:  # site.js loads each of these just before its turn
+            tag = tag.replace(' src="', ' data-src="').replace(' srcset="', ' data-srcset="')
+        wide = f';--pos-wide:{s["position_wide"]}' if s.get("position_wide") else ""
+        figs.append(f'<figure class="sl{on}" style="--pos:{s["position"]}{wide}">{tag}</figure>')
     name = SITE["name"].split()
     h1 = '<h1>' + " ".join(f'<span class="w" style="--i:{i}">{esc(w)}</span>' for i, w in enumerate(name)) + "</h1>"
     paras = C["hero"][lang]
@@ -251,7 +254,7 @@ def hero_html(lang: str) -> tuple:
     def p_html(p):
         return f'<p{(" class=" + chr(34) + p["cls"] + chr(34)) if p["cls"] else ""}>{rich(p["text"])}</p>'
 
-    hero = ('<section id="{ANCHORS[lang]["inicio"]}" class="hero hero-sangre">'
+    hero = (f'<section id="{ANCHORS[lang]["inicio"]}" class="hero hero-sangre">'
             f'<div class="hs-bg" role="group" aria-roledescription="carousel" aria-label="{esc(u["carousel_label"])}">'
             + "".join(figs) +
             '<div class="ctl"><button type="button" class="btn js-only" data-a="pp"></button></div></div>'
@@ -261,17 +264,19 @@ def hero_html(lang: str) -> tuple:
 
 
 def certs_html(lang: str) -> str:
-    out = []
+    years: dict = {}
     for c in C["certifications"]:
         x = c[lang]
         pic = ""
         if c["image"] not in STUDENT_IDS:
             pic = (f'<div class="pics n1"><a class="ph" href="{large_url(c["image"])}" data-lb="{large_url(c["image"])}">'
                    f'{img_tag(c["image"], x["title"], "200px")}</a></div>')
-        out.append(f'<div class="yr"><h3 class="year fixed">{esc(ym(c["start"])[0])}</h3><div class="items">'
-                   f'<article class="ev reveal{"" if pic else " nopic"}"><div class="what">'
-                   f'<div class="when">{esc(lbl(c["start"], lang))}</div><h4>{esc(x["title"])}</h4>'
-                   f'<p>{esc(x["issuer"])}</p><p class="x">{esc(x["detail"])}</p></div>{pic}</article></div></div>')
+        years.setdefault(ym(c["start"])[0], []).append(
+            f'<article class="ev reveal{"" if pic else " nopic"}"><div class="what">'
+            f'<div class="when">{esc(lbl(c["start"], lang))}</div><h4>{esc(x["title"])}</h4>'
+            f'<p>{esc(x["issuer"])}</p><p class="x">{esc(x["detail"])}</p></div>{pic}</article>')
+    out = [f'<div class="yr"><h3 class="year fixed">{esc(y)}</h3><div class="items">{"".join(a)}</div></div>'
+           for y, a in years.items()]
     return "".join(out) + anthropic_html(lang)
 
 
@@ -357,7 +362,7 @@ def contact_html(lang: str) -> str:
             f'<form class="contact js-only" id="cf" method="post" data-api="{esc(api)}/message" data-sitekey="{esc(SITE["contact"]["turnstile_sitekey"])}" '
             f'data-lang="{lang}" toolname="send_message_to_diego" tooldescription="{esc(hint[0])}">'
             + field("cn", "name", u["form_name"], hint[1], 'type="text" autocomplete="name" required maxlength="80"')
-            + field("cm", "email", u["form_email"], hint[2], 'type="email" autocomplete="email" required maxlength="120"')
+            + field("cm", "email", u["form_email"], hint[2], 'type="email" autocomplete="email" required maxlength="120" pattern="[^\\s@]+@[^\\s@]+[.][^\\s@]+"')
             + field("cr", "reason", u["form_reason"], hint[3], 'type="text" required maxlength="120"', ' class="all"')
             + field("cx", "message", u["form_message"], hint[4], 'required maxlength="4000"', ' class="all"')
             + f'<div class="all" id="cTurnstile"></div>'
@@ -376,7 +381,7 @@ def footer_html(lang: str) -> str:
     refs = "".join(f'<a class="ref" href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["name"])}</a>' for r in C["references"])
     return (f'<p><span class="small">{esc(u["references"])}</span> {refs}</p>'
             f'<p><a href="{cv_path(lang)}">{esc(u["cv_label"])}</a> &nbsp; '
-            f'<span class="small">{esc(u["agents_label"])} <a href="/llms.txt">llms.txt</a> · <a href="{md_path(lang)}">diego.md</a></span></p>'
+            f'<span class="small">{esc(u["agents_label"])} <a href="{agent_files.llms_path(SITE, lang)}">llms.txt</a> · <a href="{md_path(lang)}">diego.md</a></span></p>'
             f'<p class="small"><a href="{pv["path"]}">{esc(pv["title"])}</a></p>')
 
 
@@ -418,7 +423,7 @@ def json_ld(lang: str) -> str:
         works.append({"@type": "ScholarlyArticle" if bank else "Report", "name": p["title"], "url": p["url"],
                       "datePublished": "2025" if bank else "2023",
                       "publisher": org("Banco Central de Chile" if bank else "Programa de Sostenibilidad Corporativa UC"),
-                      "author" if bank else "contributor": me})
+                      "contributor": me})  # co-author: never claim sole authorship
     graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "ProfilePage", "@id": DOMAIN + path_for(lang) + "#page", "url": DOMAIN + path_for(lang), "name": u["page_title"],
          "inLanguage": "en" if lang == "en" else "es-CL", "mainEntity": me, "dateModified": UPDATED},
@@ -437,7 +442,7 @@ def vercel_config() -> dict:
 
     def page(lang: str) -> dict:
         return rule(path_for(lang), header("Cache-Control", "public, max-age=0, must-revalidate"), header("Vary", "Accept, User-Agent"),
-                    header("Link", f'<{md_path(lang)}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="alternate"; type="text/plain"'))
+                    header("Link", f'<{md_path(lang)}>; rel="alternate"; type="text/markdown", <{agent_files.llms_path(SITE, lang)}>; rel="alternate"; type="text/plain"'))
 
     def markdown(lang: str, source: str) -> dict:
         return rule(source, header("Content-Type", "text/markdown; charset=utf-8"),
@@ -507,7 +512,7 @@ def head_html(lang: str, v: dict, first_slide: dict | None) -> str:
 <link rel="alternate" hreflang="es" href="{DOMAIN}{path_for("es")}">
 <link rel="alternate" hreflang="x-default" href="{DOMAIN}{path_for(SITE["default_language"])}">
 <link rel="alternate" type="text/markdown" href="{md_path(lang)}" title="Diego Vargas Palominos (Markdown)">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="{agent_files.llms_path(SITE, lang)}" title="llms.txt">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="{esc(SITE["name"])}">
 <meta property="og:title" content="{esc(title)}">
@@ -541,7 +546,7 @@ def page_html(lang: str, v: dict) -> str:
     nav = "".join(f'<a href="{n["href"]}">{esc(n["label"])}</a>' for n in u["nav"])
     lang_btn = ('<b>ES</b> | EN' if lang == "es" else 'ES | <b>EN</b>')
     i18n = {k: u[k] for k in ("pause", "play", "photo_alt", "show_all", "show_summary", "showing", "copied", "copy_error",
-                              "sending", "sent", "send_error", "check_wait", "agent_filled")}
+                              "sending", "sent", "send_error", "check_wait", "agent_filled", "agent_missing")}
     i18n.update({"total": total_n, "summary_total": summary_n})
     return f'''<!DOCTYPE html>
 <html lang="{"en" if lang == "en" else "es-CL"}">
@@ -594,6 +599,11 @@ def privacy_html(lang: str, v: dict) -> str:
 <meta name="description" content="{esc(pv["items"][0])}">
 <meta name="theme-color" content="#0e1013">
 <link rel="canonical" href="{DOMAIN}{pv["path"]}">
+<meta property="og:title" content="{esc(pv["title"])} · {esc(SITE["name"])}">
+<meta property="og:description" content="{esc(pv["items"][0])}">
+<meta property="og:url" content="{DOMAIN}{pv["path"]}">
+<meta property="og:image" content="{DOMAIN}/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 {links}<link rel="alternate" hreflang="x-default" href="{DOMAIN}{C["privacy"][SITE["default_language"]]["path"]}">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -631,6 +641,7 @@ def not_found_html(v: dict) -> str:
 <p>{esc(en["not_found_text"])} <a href="/">{esc(en["back_home"])}</a></p>
 <p lang="es-CL">{esc(es["not_found_title"])}. {esc(es["not_found_text"])} <a href="/es/">{esc(es["back_home"])}</a></p>
 </div></main>
+<footer><div class="wrap">{footer_html("en")}</div></footer>
 </body>
 </html>
 '''

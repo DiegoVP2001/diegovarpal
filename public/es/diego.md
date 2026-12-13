@@ -59,7 +59,7 @@ https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
 ### oct 2026 · Interescolar Descifra
 *Voluntariado*
 
-Con un equipo organicé la quinta versión: una jornada de desafíos matemáticos en el Campus San Joaquín UC con 258 estudiantes de 11 colegios.
+Con un colega docente organizamos la quinta versión de Descifra: una jornada de desafíos matemáticos en el Campus San Joaquín UC con poco más de 300 asistentes entre docentes y estudiantes.
 
 Hubo 69 equipos, 33 docentes, talleres de Ingeniería UC y una feria de carreras.
 
@@ -68,9 +68,7 @@ Hubo 69 equipos, 33 docentes, talleres de Ingeniería UC y una feria de carreras
 ### oct 2026 · Encuentro de Estudiantes de Enseña Chile
 *Voluntariado*
 
-Con un equipo organicé el Encuentro de Estudiantes de Enseña Chile. Por primera vez, docentes de Enseña Chile (PECH) organizan un encuentro entre sus estudiantes, para que se inspiren y vean el futuro con un propósito. En total hubo poco más de 300 asistentes entre docentes y estudiantes.
-
-Fue una jornada de desafíos matemáticos en el Campus San Joaquín UC.
+Con un grupo de docentes de Enseña Chile organizamos por primera vez un encuentro para nuestros estudiantes, para que se inspiren y vean el futuro con un propósito.
 
 ### ene 2026 – hoy · Docente en Isla de Maipo
 *Docencia*
@@ -276,5 +274,5 @@ Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Unive
 ## Otros idiomas y archivos
 
 - Versión en inglés: https://diegovarpal.com/diego.md
-- llms.txt: https://diegovarpal.com/llms.txt
+- llms.txt: https://diegovarpal.com/es/llms.txt
 - diego.json: https://diegovarpal.com/diego.json

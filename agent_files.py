@@ -121,7 +121,7 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
     out += [f"## {L['notes']}", ""] + [f"- {n}" for n in C["agents"][lang]["use_notes"]] + [""]
     out += [f"## {L['refs']}", ""] + [f"- [{r['name']}]({r['url']})" for r in C["references"]] + [""]
     out += [f"## {L['other']}", "", f"- {L['spanish'] if o == 'es' else L['english']}: {dom}{md_path(o)}",
-            f"- llms.txt: {dom}/llms.txt", f"- diego.json: {dom}/diego.json", ""]
+            f"- llms.txt: {dom}{llms_path(site, lang)}", f"- diego.json: {dom}/diego.json", ""]
     return "\n".join(out)
 
 
@@ -225,7 +225,7 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info):
                      "pdf": f"{dom}/certificates/{c['pdf']}"} for c in C["anthropic"]["items"]],
         "press": {"url": lun["url"], "title": both(lambda l: C["ui"][l]["press_title"]), "summary": both(lambda l: _strip(C["ui"][l]["press_text"]))},
         "references": C["references"],
-        "files": {"llms_txt": dom + "/llms.txt", "markdown": {"en": dom + md_path("en"), "es": dom + md_path("es")},
+        "files": {"llms_txt": dom + "/llms.txt", "llms_txt_es": dom + llms_path(site, "es"), "markdown": {"en": dom + md_path("en"), "es": dom + md_path("es")},
                   "cv_pdf": {"en": dom + cv_path("en"), "es": dom + cv_path("es")}, "press_kit_zip": dom + kit_zip},
         "usage_notes": both(lambda l: C["agents"][l]["use_notes"]),
     }

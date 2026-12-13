@@ -59,7 +59,7 @@ https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
 ### Oct 2026 · Descifra interschool contest
 *Volunteering*
 
-With a team I organized the fifth edition: a day of math challenges at the UC San Joaquín Campus with 258 students from 11 schools.
+With a teacher colleague, we organized the fifth edition of Descifra: a day of math challenges at the UC San Joaquín Campus with just over 300 attendees, between teachers and students.
 
 There were 69 teams, 33 teachers, UC Engineering workshops and a careers fair.
 
@@ -68,9 +68,7 @@ There were 69 teams, 33 teachers, UC Engineering workshops and a careers fair.
 ### Oct 2026 · Enseña Chile Student Gathering
 *Volunteering*
 
-With a team I organized the Enseña Chile Student Gathering. For the first time, Enseña Chile (PECH) teachers organize a gathering for their students, so they feel inspired and see the future with a purpose. In total there were just over 300 attendees, between teachers and students.
-
-It was a day of math challenges at the UC San Joaquín Campus.
+With a group of Enseña Chile teachers we organized, for the first time, a gathering for our students, so they feel inspired and see the future with a purpose.
 
 ### Jan 2026 – present · Teacher in Isla de Maipo
 *Teaching*
@@ -241,7 +239,7 @@ Languages and tools: Languages: Spanish (native) and English (TOEIC 960/990). To
 
 ## Press
 
-- [Las Últimas Noticias, June 4, 2026](https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0): The story of a UC engineer who returned to his neighborhood to become a math teacher.
+- [Las Últimas Noticias, June 4, 2026](https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0): "It is a way of giving back to the district where I was born": the story of a UC engineer who returned to his neighborhood to become a math teacher.
 
 ## Press kit
 

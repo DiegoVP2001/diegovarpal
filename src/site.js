@@ -23,14 +23,29 @@
       figs.forEach(function (f, i) { f.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
       if (pp) { pp.textContent = playing ? '❚❚' : '▶'; pp.setAttribute('aria-label', playing ? I.pause : I.play); }
     }
-    function go(i) { figs[cur].classList.remove('is-on'); cur = (i + n) % n; figs[cur].classList.add('is-on'); sync(); }
-    if (pp) pp.onclick = function () { playing = !playing; sync(); };
+    /* only the first photo comes with the page; each of the others is requested shortly before its turn */
+    function load(i) {
+      var img = figs[(i + n) % n].querySelector('img');
+      if (img.dataset.src) {
+        img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+        img.removeAttribute('data-src'); img.removeAttribute('data-srcset');
+      }
+      return img;
+    }
+    function go(i) { figs[cur].classList.remove('is-on'); cur = (i + n) % n; figs[cur].classList.add('is-on'); load(cur + 1); sync(); }
+    /* the click also leaves the focus on the button: that must not keep the photos held */
+    if (pp) pp.onclick = function () { playing = !playing; held = false; sync(); };
     box.addEventListener('focusin', function () { held = true; });
     box.addEventListener('focusout', function () { held = false; });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.25 }).observe(box);
     }
-    function tick() { if (playing && visible && !held && !document.hidden) go(cur + 1); }
+    function tick() {
+      if (!playing || !visible || held || document.hidden) return;
+      var next = load(cur + 1);
+      if (next.complete && next.naturalWidth) go(cur + 1); /* on a slow network, wait for the next round */
+    }
+    if (playing) setTimeout(function () { load(1); }, 3500);
     setTimeout(function () { tick(); setInterval(tick, 4500); }, 7000);
     sync();
   })();
@@ -38,7 +53,7 @@
   /* ---------- Photo viewer ---------- */
   var lb = $('lb'), lbBox = $('lbbox'), lbX = $('lbx'), lastFocus = null;
   function setInert(on) {
-    all('header.top, main, footer').forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+    all('.skip, header.top, main, footer').forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
   }
   function openLb(src) {
     if (!lb) return;
@@ -46,16 +61,25 @@
     var img = document.createElement('img');
     img.src = src; img.alt = I.photo_alt || '';
     lbBox.innerHTML = ''; lbBox.appendChild(img);
-    lb.classList.add('open'); setInert(true); lbX.focus();
+    lb.classList.add('open'); setInert(true); root.classList.add('lb-open'); lbX.focus({ preventScroll: true });
+    /* one history entry, so that "back" closes the photo instead of leaving the page */
+    if (!(history.state && history.state.lb)) history.pushState({ lb: true }, '');
+  }
+  var closing = false;
+  function dismissLb() {
+    if (closing) return;
+    if (history.state && history.state.lb) { closing = true; history.back(); }
+    else closeLb();
   }
   function closeLb() {
-    lb.classList.remove('open'); lbBox.innerHTML = ''; setInert(false);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lb.classList.remove('open'); lbBox.innerHTML = ''; setInert(false); root.classList.remove('lb-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   if (lb) {
-    lbX.onclick = closeLb;
-    lb.onclick = function (e) { if (e.target === lb) closeLb(); };
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+    lbX.onclick = dismissLb;
+    lb.onclick = function (e) { if (e.target === lb) dismissLb(); };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) dismissLb(); });
+    window.addEventListener('popstate', function () { closing = false; if (lb.classList.contains('open')) closeLb(); });
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-lb]') : null;
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -96,10 +120,14 @@
   (function reveal() {
     var els = all('.reveal');
     if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(function (el) { io.observe(el); });
+    function watch(threshold) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: threshold, rootMargin: '0px 0px -6% 0px' });
+      return io;
+    }
+    var normal = watch(0.14), tall = watch(0);
+    els.forEach(function (el) { (el.offsetHeight > window.innerHeight * 0.6 ? tall : normal).observe(el); });
   })();
 
   /* ---------- Header state, current section and language link that keeps the section ---------- */
@@ -199,19 +227,24 @@
         msg.textContent = I.sent;
         return I.sent;
       }).catch(function () {
-        var fail = I.send_error + ' ' + mail + '.';
-        msg.textContent = fail;
-        return fail;
+        var link = document.createElement('a');
+        link.href = 'mailto:' + mail; link.textContent = mail;
+        msg.textContent = I.send_error + ' ';
+        msg.appendChild(link); msg.appendChild(document.createTextNode('.'));
+        return msg.textContent;
       }).then(function (result) {
         btn.disabled = false;
         token = '';
         if (widget !== null && window.turnstile) window.turnstile.reset(widget);
+        msg.scrollIntoView({ block: 'nearest' });
         return result;
       });
     };
     cf.addEventListener('submit', function (e) {
       e.preventDefault();
       if (btn.disabled) return;
+      ['name', 'email', 'reason', 'message'].forEach(function (k) { cf.elements[k].value = cf.elements[k].value.trim(); });
+      if (!cf.reportValidity()) return;
       var result = deliver();
       /* WebMCP: when an agent filled the form, hand it the outcome */
       if (e.agentInvoked && e.respondWith) e.respondWith(result);
@@ -231,14 +264,17 @@
           description: cf.getAttribute('tooldescription'),
           inputSchema: { type: 'object', properties: properties, required: names },
           execute: function (input) {
+            /* only the fields that came with text are written; what the person typed stays */
             names.forEach(function (k) {
-              var field = cf.elements[k];
-              field.value = String((input && input[k]) || '').slice(0, field.maxLength);
+              var field = cf.elements[k], value = input && input[k];
+              if (typeof value === 'string' && value.trim()) field.value = value.trim().slice(0, field.maxLength);
             });
+            var missing = names.filter(function (k) { var f = cf.elements[k]; return !f.value.trim() || !f.checkValidity(); });
+            var outcome = missing.length ? I.agent_missing + ' ' + missing.join(', ') + '.' : I.agent_filled;
             loadCheck().catch(function () {});
             cf.scrollIntoView();
-            msg.textContent = I.agent_filled;
-            return I.agent_filled;
+            msg.textContent = outcome;
+            return outcome;
           }
         });
         /* a browser that already made a tool from the form's attributes refuses the repeated name */

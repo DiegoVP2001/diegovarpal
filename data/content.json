@@ -828,13 +828,13 @@
       },
       "en": {
         "title": "Descifra interschool contest",
-        "text": "With a team I organized the fifth edition: a day of math challenges at the UC San Joaquín Campus with 258 students from 11 schools.",
+        "text": "With a teacher colleague, we organized the fifth edition of Descifra: a day of math challenges at the UC San Joaquín Campus with just over 300 attendees, between teachers and students.",
         "extra": "There were 69 teams, 33 teachers, UC Engineering workshops and a careers fair.",
         "link_label": "Descifra website"
       },
       "es": {
         "title": "Interescolar Descifra",
-        "text": "Con un equipo organicé la quinta versión: una jornada de desafíos matemáticos en el Campus San Joaquín UC con 258 estudiantes de 11 colegios.",
+        "text": "Con un colega docente organizamos la quinta versión de Descifra: una jornada de desafíos matemáticos en el Campus San Joaquín UC con poco más de 300 asistentes entre docentes y estudiantes.",
         "extra": "Hubo 69 equipos, 33 docentes, talleres de Ingeniería UC y una feria de carreras.",
         "link_label": "Sitio de Descifra"
       }
@@ -861,14 +861,14 @@
       },
       "en": {
         "title": "Enseña Chile Student Gathering",
-        "text": "With a team I organized the Enseña Chile Student Gathering. For the first time, Enseña Chile (PECH) teachers organize a gathering for their students, so they feel inspired and see the future with a purpose. In total there were just over 300 attendees, between teachers and students.",
-        "extra": "It was a day of math challenges at the UC San Joaquín Campus.",
+        "text": "With a group of Enseña Chile teachers we organized, for the first time, a gathering for our students, so they feel inspired and see the future with a purpose.",
+        "extra": "",
         "link_label": ""
       },
       "es": {
         "title": "Encuentro de Estudiantes de Enseña Chile",
-        "text": "Con un equipo organicé el Encuentro de Estudiantes de Enseña Chile. Por primera vez, docentes de Enseña Chile (PECH) organizan un encuentro entre sus estudiantes, para que se inspiren y vean el futuro con un propósito. En total hubo poco más de 300 asistentes entre docentes y estudiantes.",
-        "extra": "Fue una jornada de desafíos matemáticos en el Campus San Joaquín UC.",
+        "text": "Con un grupo de docentes de Enseña Chile organizamos por primera vez un encuentro para nuestros estudiantes, para que se inspiren y vean el futuro con un propósito.",
+        "extra": "",
         "link_label": ""
       }
     }
@@ -954,7 +954,7 @@
       "tools": "Languages: Spanish (native) and English (TOEIC 960/990). Tools: Excel, Python, R, Power BI, SQL and AI agents.",
       "press_title": "Las Últimas Noticias, June 4, 2026",
       "press_link": "Read the article at LUN",
-      "press_text": "The story of a UC engineer who returned to his neighborhood to become a math teacher.",
+      "press_text": "\"It is a way of giving back to the district where I was born\": the story of a UC engineer who returned to his neighborhood to become a math teacher.",
       "bio_title": "Bio to copy",
       "copy_bio": "Copy bio",
       "copied": "Copied.",
@@ -1008,7 +1008,8 @@
       "sent": "Message sent. Thank you, I will reply to your email.",
       "send_error": "It could not be sent. Please write to me at",
       "check_wait": "One moment, checking that you are not a bot.",
-      "agent_filled": "The form is filled in. The person has to review it and press Send."
+      "agent_filled": "The form is filled in. The person has to review it and press Send.",
+      "agent_missing": "The form is not complete. Missing or invalid:"
     },
     "es": {
       "nav": [
@@ -1098,7 +1099,8 @@
       "sent": "Mensaje enviado. Gracias, te respondo a tu correo.",
       "send_error": "No se pudo enviar. Escríbeme a",
       "check_wait": "Un momento, comprobando que no eres un bot.",
-      "agent_filled": "El formulario quedó completo. La persona debe revisarlo y apretar Enviar."
+      "agent_filled": "El formulario quedó completo. La persona debe revisarlo y apretar Enviar.",
+      "agent_missing": "Falta completar el formulario. Faltan o no son válidos:"
     }
   },
   "publications": {
@@ -1239,6 +1241,7 @@
     {
       "image": "hd:2026-03_isla-de-maipo_primer-dia-de-clases_hd.jpg",
       "position": "50% 78%",
+      "position_wide": "50% 36%",
       "event": "aula",
       "en": "Diego on the first day of school in 2026, next to blue balloons",
       "es": "Diego en el primer día de clases de 2026, junto a globos azules"
@@ -1261,6 +1264,7 @@
     {
       "image": "grad",
       "position": "50% 82%",
+      "position_wide": "50% 45%",
       "event": "titulo",
       "en": "Diego at his graduation from UC, with his diploma",
       "es": "Diego en su titulación en la UC, con su diploma"

@@ -50,6 +50,23 @@ test('the Accept header is noted, cut to 100 characters, and nothing else from t
   assert.equal(body.accept.length, 100);
 });
 
+test('an unknown address asked in Markdown gets a Markdown 404, and is not noted', async () => {
+  for (const path of ['/nada/', '/es/nada/', '/nada.md']) {
+    const res = middleware(new Request('https://site.test' + path, { headers: { accept: 'text/markdown' } }), {});
+    assert.equal(res.status, 404, path);
+    assert.match(res.headers.get('content-type'), /text\/markdown/);
+    assert.match(await res.text(), /llms\.txt/);
+  }
+});
+
+test('other pages and unknown addresses asked by a browser pass through', async () => {
+  for (const [path, accept] of [['/privacy/', 'text/markdown'], ['/es/privacidad/', 'text/html'], ['/nada/', 'text/html']]) {
+    const r = await visit(path, { 'user-agent': 'Mozilla/5.0 (compatible; ClaudeBot/1.0)', accept });
+    assert.equal(r.next, '1', path);
+    assert.equal(r.calls.length, 0, path);
+  }
+});
+
 test('a person with a browser is never noted', async () => {
   const r = await visit('/', { 'user-agent': 'Mozilla/5.0 Chrome/158.0', accept: 'text/html' });
   assert.equal(r.next, '1');

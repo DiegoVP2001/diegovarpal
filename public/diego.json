@@ -187,8 +187,8 @@
         "es": "Interescolar Descifra"
       },
       "summary": {
-        "en": "With a team I organized the fifth edition: a day of math challenges at the UC San Joaquín Campus with 258 students from 11 schools.",
-        "es": "Con un equipo organicé la quinta versión: una jornada de desafíos matemáticos en el Campus San Joaquín UC con 258 estudiantes de 11 colegios."
+        "en": "With a teacher colleague, we organized the fifth edition of Descifra: a day of math challenges at the UC San Joaquín Campus with just over 300 attendees, between teachers and students.",
+        "es": "Con un colega docente organizamos la quinta versión de Descifra: una jornada de desafíos matemáticos en el Campus San Joaquín UC con poco más de 300 asistentes entre docentes y estudiantes."
       },
       "details": {
         "en": "There were 69 teams, 33 teachers, UC Engineering workshops and a careers fair.",
@@ -207,12 +207,12 @@
         "es": "Encuentro de Estudiantes de Enseña Chile"
       },
       "summary": {
-        "en": "With a team I organized the Enseña Chile Student Gathering. For the first time, Enseña Chile (PECH) teachers organize a gathering for their students, so they feel inspired and see the future with a purpose. In total there were just over 300 attendees, between teachers and students.",
-        "es": "Con un equipo organicé el Encuentro de Estudiantes de Enseña Chile. Por primera vez, docentes de Enseña Chile (PECH) organizan un encuentro entre sus estudiantes, para que se inspiren y vean el futuro con un propósito. En total hubo poco más de 300 asistentes entre docentes y estudiantes."
+        "en": "With a group of Enseña Chile teachers we organized, for the first time, a gathering for our students, so they feel inspired and see the future with a purpose.",
+        "es": "Con un grupo de docentes de Enseña Chile organizamos por primera vez un encuentro para nuestros estudiantes, para que se inspiren y vean el futuro con un propósito."
       },
       "details": {
-        "en": "It was a day of math challenges at the UC San Joaquín Campus.",
-        "es": "Fue una jornada de desafíos matemáticos en el Campus San Joaquín UC."
+        "en": null,
+        "es": null
       },
       "evidence": []
     },
@@ -775,7 +775,7 @@
       "es": "Las Últimas Noticias, 4 de junio de 2026"
     },
     "summary": {
-      "en": "The story of a UC engineer who returned to his neighborhood to become a math teacher.",
+      "en": "\"It is a way of giving back to the district where I was born\": the story of a UC engineer who returned to his neighborhood to become a math teacher.",
       "es": "«Es un poco devolverle la mano a la comuna donde nací»: la historia de un ingeniero UC que volvió a su barrio para ser profesor de matemática."
     }
   },
@@ -811,6 +811,7 @@
   ],
   "files": {
     "llms_txt": "https://diegovarpal.com/llms.txt",
+    "llms_txt_es": "https://diegovarpal.com/es/llms.txt",
     "markdown": {
       "en": "https://diegovarpal.com/diego.md",
       "es": "https://diegovarpal.com/es/diego.md"

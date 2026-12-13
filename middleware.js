@@ -5,10 +5,23 @@
 // It also notes visits from agents and search engines (see "record"). People's browsers are never noted.
 import site from './data/site.json' with { type: 'json' };
 
-// The two home pages, the files for agents and the downloads. Photos inside /kit/ are not included.
+// The two home pages, the files for agents and the downloads (photos inside /kit/ are not included),
+// plus addresses without an extension or ending in .md, to answer "not found" in Markdown.
 export const config = {
-  matcher: ['/', '/es/', '/index.md', '/es/index.md', '/llms.txt', '/es/llms.txt', '/diego.md', '/es/diego.md', '/diego.json', '/cv/:file', '/kit/:file'],
+  matcher: ['/', '/es/', '/index.md', '/es/index.md', '/llms.txt', '/es/llms.txt', '/diego.md', '/es/diego.md', '/diego.json', '/cv/:file', '/kit/:file',
+    '/((?!.*\\.).*)', '/(.*)\\.md'],
 };
+
+// Only these are noted in the visit log, and only these exist among the addresses above.
+const LOGGED = /^\/(es\/)?$|^\/(es\/)?(index\.md|diego\.md|llms\.txt)$|^\/diego\.json$|^\/(cv|kit)\/[^/]+$/;
+const OTHER_PAGES = ['/es', '/privacy', '/privacy/', '/es/privacidad', '/es/privacidad/', '/en', '/en/'];
+
+const notFound = () => new Response([
+  '# Page not found / No encontré esta página', '',
+  `- [llms.txt](${site.domain}/llms.txt) · [llms.txt en español](${site.domain}/es/llms.txt)`,
+  `- [Profile in Markdown](${site.domain}/diego.md) · [Perfil en Markdown](${site.domain}/es/diego.md)`,
+  `- [Website](${site.domain}/) · [Sitio en español](${site.domain}/es/)`, '',
+].join('\n'), { status: 404, headers: { 'Content-Type': 'text/markdown; charset=utf-8', Vary: 'Accept' } });
 
 // Search-engine indexers (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot...)
 // are left out on purpose: they decide how the site looks in search results.
@@ -67,6 +80,10 @@ export default function middleware(request, context) {
   const userAgent = request.headers.get('user-agent') || '';
   const assistant = isAssistant(userAgent);
   const agent = findName(ASSISTANTS, userAgent) || findName(CRAWLERS, userAgent) || (asksMarkdown ? 'asked-for-markdown' : null);
+  if (!LOGGED.test(url.pathname)) {
+    if (asksMarkdown && !OTHER_PAGES.includes(url.pathname)) return notFound();
+    return new Response(null, { headers: { 'x-middleware-next': '1' } });
+  }
   if (agent) record(context, { agent, path: url.pathname, country: request.headers.get('x-vercel-ip-country') || '', accept: accept.slice(0, 100) });
   const home = url.pathname === '/' || url.pathname === '/es/';
 

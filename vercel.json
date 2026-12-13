@@ -102,7 +102,7 @@
         },
         {
           "key": "Link",
-          "value": "</es/diego.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+          "value": "</es/diego.md>; rel=\"alternate\"; type=\"text/markdown\", </es/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
         }
       ]
     },

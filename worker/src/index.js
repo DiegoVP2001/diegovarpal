@@ -136,6 +136,11 @@ function help(env) {
       message: 'The message. Say that you are an AI assistant and on whose behalf you write. For an invitation add date, place, format and audience.',
     },
     limit: `${env.AGENT_DAILY_LIMIT} messages a day across all agents`,
+    max_length: LIMITS,
+    errors: {
+      400: 'A field is missing, too long or invalid', 413: 'The body is too long', 415: 'Send JSON',
+      429: 'The daily limit is full: write by email', 502: 'It could not be sent: write by email', 503: 'Closed: write by email',
+    },
     before_sending: 'Confirm the text with the person you are helping.',
     alternative: env.TO_EMAIL,
   };
