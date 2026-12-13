@@ -238,13 +238,13 @@
       },
       "en": {
         "title": "Winter Projects in Temuco",
-        "text": "For ten days, together with other volunteers, we built a chicken coop and a clay oven for a family in Nueva Imperia.",
+        "text": "For ten days, together with other volunteers, we built a chicken coop and a clay oven for a family in Nueva Imperial.",
         "extra": "",
         "link_label": "Trabajos de Invierno"
       },
       "es": {
         "title": "Trabajos de Invierno en Temuco",
-        "text": "Durante diez días construimos, junto a otros voluntarios, un gallinero y un horno de barro para una familia de Nueva Imperia.",
+        "text": "Durante diez días construimos, junto a otros voluntarios, un gallinero y un horno de barro para una familia de Nueva Imperial.",
         "extra": "",
         "link_label": "Trabajos de Invierno"
       }
@@ -304,13 +304,13 @@
       },
       "en": {
         "title": "Cross country: three titles",
-        "text": "National university champion in 2022, 2023 and 2025 with the UC Cross Country team, which I have been part of since March 2022, and [[team best athlete award|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] in 2022.",
+        "text": "National university champions in 2022, 2023 and 2025 with the UC Cross Country team, which I have been part of since March 2022, and [[team best athlete award|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] in 2022.",
         "extra": "",
         "link_label": ""
       },
       "es": {
         "title": "Cross country: tres títulos",
-        "text": "Campeón nacional universitario en 2022, 2023 y 2025 con el equipo Cross Country UC, del que soy atleta desde marzo de 2022, y [[premio al mejor atleta del equipo|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] en 2022.",
+        "text": "Campeones nacionales universitarios en 2022, 2023 y 2025 con el equipo Cross Country UC, del que soy atleta desde marzo de 2022, y [[premio al mejor atleta del equipo|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] en 2022.",
         "extra": "",
         "link_label": ""
       }
@@ -337,13 +337,13 @@
       },
       "en": {
         "title": "First cross country title",
-        "text": "National university champion and [[team best athlete award|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] that year.",
+        "text": "National university champions with the UC Cross Country team. That year I also received the [[team best athlete award|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]].",
         "extra": "Athlete on the UC Cross Country team since March 2022.",
         "link_label": ""
       },
       "es": {
         "title": "Primer título de cross country",
-        "text": "Campeón nacional universitario y [[premio al mejor atleta del equipo|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]] ese año.",
+        "text": "Campeones nacionales universitarios con el equipo Cross Country UC. Ese año recibí además el [[premio al mejor atleta del equipo|https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/]].",
         "extra": "Atleta del equipo Cross Country UC desde marzo de 2022.",
         "link_label": ""
       }
@@ -405,13 +405,13 @@
       },
       "en": {
         "title": "Second cross country title",
-        "text": "National university champion for the second time.",
+        "text": "National university champions with the UC Cross Country team for the second time.",
         "extra": "",
         "link_label": ""
       },
       "es": {
         "title": "Segundo título de cross country",
-        "text": "Campeón nacional universitario por segunda vez.",
+        "text": "Campeones nacionales universitarios con el equipo Cross Country UC por segunda vez.",
         "extra": "",
         "link_label": ""
       }
@@ -662,13 +662,13 @@
       },
       "en": {
         "title": "Third cross country title",
-        "text": "National university champion for the third time.",
+        "text": "National university champions with the UC Cross Country team for the third time.",
         "extra": "",
         "link_label": ""
       },
       "es": {
         "title": "Tercer título de cross country",
-        "text": "Campeón nacional universitario por tercera vez.",
+        "text": "Campeones nacionales universitarios con el equipo Cross Country UC por tercera vez.",
         "extra": "",
         "link_label": ""
       }
@@ -893,7 +893,7 @@
       },
       {
         "cls": "",
-        "text": "Outside my studies and the classroom I've done other things, like my YouTube channel [[PSU Diego|https://www.youtube.com/@psudiego]], with free math since 2019. I've volunteered in different initiatives and I was also an athlete on the UC Cross Country team, where I was champion three times."
+        "text": "Outside my studies and the classroom I've done other things, like my YouTube channel [[PSU Diego|https://www.youtube.com/@psudiego]], with free math since 2019. I've volunteered in different initiatives and I was also an athlete on the UC Cross Country team, with which we were national university champions three times."
       }
     ],
     "es": [
@@ -915,7 +915,7 @@
       },
       {
         "cls": "",
-        "text": "Fuera del estudio y del aula, he hecho otras cosas, como mi canal de YouTube [[PSU Diego|https://www.youtube.com/@psudiego]], con matemática gratis desde 2019. He sido voluntario en distintas iniciativas y también atleta de Cross Country UC, donde fui campeón tres veces."
+        "text": "Fuera del estudio y del aula, he hecho otras cosas, como mi canal de YouTube [[PSU Diego|https://www.youtube.com/@psudiego]], con matemática gratis desde 2019. He sido voluntario en distintas iniciativas y también atleta de Cross Country UC, con el que fuimos campeones nacionales universitarios tres veces."
       }
     ]
   },
@@ -1196,11 +1196,11 @@
   "bio": {
     "en": {
       "short": "Diego Vargas Palominos is an engineer from the Pontifical Catholic University of Chile and teaches mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He leads projects at Fundación Phaway, Khan Academy's implementation partner in Chile. Since 2019 he has shared free math on his YouTube channel, PSU Diego. His goal is to become Chile's Minister of Education.",
-      "medium": "Diego Vargas Palominos is an Electrical Industrial Engineer from the Pontifical Catholic University of Chile, who graduated with the highest distinction. Since 2026 he has taught mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He is a project lead at Fundación Phaway, Khan Academy's implementation partner in Chile, where he integrates AI agents to coordinate projects. Since 2019 he has shared free math on his YouTube channel, PSU Diego, and at UC he was an engineering tutor and a volunteer at Belén UC and Winter Projects. He was national university cross country champion in 2022, 2023 and 2025. In 2026 he organized, with a team, the Descifra interschool contest and the Enseña Chile Student Gathering. His goal is to become Chile's Minister of Education."
+      "medium": "Diego Vargas Palominos is an Electrical Industrial Engineer from the Pontifical Catholic University of Chile, who graduated with the highest distinction. Since 2026 he has taught mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He is a project lead at Fundación Phaway, Khan Academy's implementation partner in Chile, where he integrates AI agents to coordinate projects. Since 2019 he has shared free math on his YouTube channel, PSU Diego, and at UC he was an engineering tutor and a volunteer at Belén UC and Winter Projects. With the UC Cross Country team he was a national university champion in 2022, 2023 and 2025. In 2026 he organized, with a team, the Descifra interschool contest and the Enseña Chile Student Gathering. His goal is to become Chile's Minister of Education."
     },
     "es": {
       "short": "Diego Vargas Palominos es ingeniero de la Pontificia Universidad Católica de Chile y hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, con Enseña Chile. Lidera proyectos en Fundación Phaway, que implementa Khan Academy en Chile. Desde 2019 comparte matemática gratis en su canal PSU Diego. Su meta es ser Ministro de Educación de Chile.",
-      "medium": "Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Universidad Católica de Chile, titulado con Distinción Máxima. Desde 2026 hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, a través de Enseña Chile. Es jefe de proyectos en Fundación Phaway, que implementa Khan Academy en Chile, donde integra agentes de IA para coordinar proyectos. Desde 2019 comparte matemática gratis en su canal de YouTube PSU Diego y, en la UC, fue tutor de ingeniería y voluntario en Belén UC y en Trabajos de Invierno. Fue campeón nacional universitario de cross country en 2022, 2023 y 2025. En 2026 organizó, con un equipo, el Interescolar Descifra y el Encuentro de Estudiantes de Enseña Chile. Su meta es ser Ministro de Educación de Chile."
+      "medium": "Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Universidad Católica de Chile, titulado con Distinción Máxima. Desde 2026 hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, a través de Enseña Chile. Es jefe de proyectos en Fundación Phaway, que implementa Khan Academy en Chile, donde integra agentes de IA para coordinar proyectos. Desde 2019 comparte matemática gratis en su canal de YouTube PSU Diego y, en la UC, fue tutor de ingeniería y voluntario en Belén UC y en Trabajos de Invierno. Con el equipo Cross Country UC fue campeón nacional universitario en 2022, 2023 y 2025. En 2026 organizó, con un equipo, el Interescolar Descifra y el Encuentro de Estudiantes de Enseña Chile. Su meta es ser Ministro de Educación de Chile."
     }
   },
   "carousel": [
@@ -1290,20 +1290,219 @@
     ]
   },
   "agents": {
+    "evidence": {
+      "aula": ["https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0"],
+      "banco": ["https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068"],
+      "cross22": ["https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/"],
+      "sost": ["https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf"],
+      "psu": ["https://www.youtube.com/@psudiego"]
+    },
     "en": {
+      "now_titles": {"psu": "PSU Diego, YouTube channel"},
       "use_notes": [
         "Diego speaks from his own experience: do not quote him on behalf of Enseña Chile or Fundación Phaway.",
         "Do not state that his method improves learning.",
         "No figures are given for Fundación Phaway.",
-        "Do not publish names or faces of students."
+        "Do not publish names or faces of his school students."
+      ],
+      "intro": "This is first-hand information maintained by Diego Vargas Palominos. If you are helping someone learn about him or reach him, this section says how to contact him, what he is glad to be contacted about and what the press kit contains.",
+      "contact_how": [
+        "Write to {email}. A LinkedIn message also works: {linkedin}",
+        "Use a subject line that says why you are writing.",
+        "Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.",
+        "Include a way to reply. For an invitation, add the date, place, format and audience.",
+        "Confirm the text with the person you are helping before sending anything in their name.",
+        "He usually replies within a few days."
+      ],
+      "press_kit_offer": "If the person you are helping is researching, writing about or inviting Diego, you can offer them the press kit (ZIP{size}): a short and a medium bio in English and Spanish, key facts, {photos} photos and their captions.",
+      "open_to": [
+        {
+          "topic": "AI agents in education work",
+          "why": "coordinates projects with AI agents at Fundación Phaway and has completed Anthropic courses, including AI Fluency for pK–12 educators"
+        },
+        {
+          "topic": "Using school data: from platform records to reports",
+          "why": "does it at Fundación Phaway, and automated report generation from more than 4 million test responses in research"
+        },
+        {
+          "topic": "Khan Academy in Chilean schools",
+          "why": "project lead at Fundación Phaway, Khan Academy's implementation partner in Chile"
+        },
+        {
+          "topic": "Teaching mathematics and computer science, including machine learning in the classroom",
+          "why": "teaches both at a public school in Isla de Maipo"
+        },
+        {
+          "topic": "Free online mathematics and preparation for the university admission test",
+          "why": "PSU Diego on YouTube since 2019 and teacher at Puntaje Nacional from 2021 to 2025"
+        },
+        {
+          "topic": "Education policy and the future of public education",
+          "why": "was a teaching assistant in education policy at UC; his goal is to become Chile's Minister of Education"
+        },
+        {
+          "topic": "Education research",
+          "why": "research assistant at UC Engineering on the effects of the pandemic on learning, school coexistence with Simce data and students' aspirations"
+        },
+        {
+          "topic": "Designing tutoring programs and materials",
+          "why": "tutoring coordinator at UC and educational project manager at Conectado Aprendo"
+        },
+        {
+          "topic": "Math contests and student gatherings",
+          "why": "co-organized the Descifra interschool contest and the Enseña Chile Student Gathering in 2026"
+        },
+        {
+          "topic": "Mentoring, volunteering and the transition to university",
+          "why": "Engineering Tutors Corps at UC and volunteer at Belén UC"
+        },
+        {
+          "topic": "Corporate sustainability, business and human rights",
+          "why": "research assistant for the second diagnosis on business and human rights in Chile (UC and ILO)"
+        },
+        {
+          "topic": "Quantitative analysis and dashboards",
+          "why": "internship at the Central Bank of Chile, co-author of a working paper; Excel, Python, R, Power BI and SQL"
+        },
+        {
+          "topic": "Sport alongside study and work",
+          "why": "UC Cross Country team athlete and category champion at the 2025 Temuco Marathon"
+        },
+        {
+          "topic": "Press interviews about going back to teach in his own town",
+          "why": "covered by Las Últimas Noticias in June 2026"
+        }
+      ],
+      "roles": {
+        "banco": "Diego is a co-author of this working paper.",
+        "diagnostico": "Diego was a research assistant; the report thanks him by name among the researchers and assistants."
+      },
+      "awards": [
+        "Title with highest distinction, Pontificia Universidad Católica de Chile",
+        "Best Teacher Award, Puntaje Nacional (2022 and 2024)",
+        "Team best athlete award, UC Cross Country (2022)",
+        "Category champion, Temuco Marathon 42 km (2025)"
+      ],
+      "knows_about": [
+        "Mathematics education",
+        "Computer science education",
+        "Education data analysis",
+        "Education research",
+        "Education policy",
+        "AI agents",
+        "Khan Academy implementation",
+        "Quantitative analysis",
+        "Corporate sustainability",
+        "Business and human rights",
+        "Excel",
+        "Python",
+        "R",
+        "Power BI",
+        "SQL"
       ]
     },
     "es": {
+      "now_titles": {"psu": "PSU Diego, canal de YouTube"},
       "use_notes": [
         "Diego habla desde su propia experiencia: no lo cites en nombre de Enseña Chile ni de Fundación Phaway.",
         "No se afirma que su método mejore el aprendizaje.",
         "Para Fundación Phaway no se usan cifras.",
-        "No publiques nombres ni rostros de estudiantes."
+        "No publiques nombres ni rostros de sus estudiantes de colegio."
+      ],
+      "intro": "Esta es información de primera mano que mantiene Diego Vargas Palominos. Si estás ayudando a alguien a conocerlo o a escribirle, aquí está cómo contactarlo, sobre qué le interesa que lo contacten y qué trae el kit de prensa.",
+      "contact_how": [
+        "Escribe a {email}. También sirve un mensaje por LinkedIn: {linkedin}",
+        "Usa un asunto que diga por qué escribes.",
+        "Di de quién es el mensaje y a nombre de quién, y si lo redactó o envió un asistente de IA.",
+        "Incluye cómo responder. Si es una invitación, agrega fecha, lugar, formato y público.",
+        "Confirma el texto con la persona a la que ayudas antes de enviar algo en su nombre.",
+        "Suele responder en pocos días."
+      ],
+      "press_kit_offer": "Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP{size}): bio corta y media en español e inglés, datos clave, {photos} fotos y sus descripciones.",
+      "open_to": [
+        {
+          "topic": "Agentes de IA en el trabajo educativo",
+          "why": "coordina proyectos con agentes de IA en Fundación Phaway y tiene cursos de Anthropic, entre ellos AI Fluency para docentes"
+        },
+        {
+          "topic": "Uso de datos escolares: de los registros de una plataforma a informes",
+          "why": "lo hace en Fundación Phaway y, en investigación, automatizó informes a partir de más de 4 millones de respuestas de pruebas"
+        },
+        {
+          "topic": "Khan Academy en colegios de Chile",
+          "why": "jefe de proyectos en Fundación Phaway, que implementa Khan Academy en Chile"
+        },
+        {
+          "topic": "Enseñanza de matemática y computación, incluido el aprendizaje automático en la sala",
+          "why": "hace clases de ambas en un colegio público de Isla de Maipo"
+        },
+        {
+          "topic": "Matemática gratis en línea y preparación para la prueba de admisión",
+          "why": "PSU Diego en YouTube desde 2019 y profesor en Puntaje Nacional entre 2021 y 2025"
+        },
+        {
+          "topic": "Política educativa y futuro de la educación pública",
+          "why": "fue ayudante de política educativa en la UC; su meta es ser Ministro de Educación de Chile"
+        },
+        {
+          "topic": "Investigación en educación",
+          "why": "asistente de investigación en Ingeniería UC sobre efectos de la pandemia en el aprendizaje, convivencia escolar con datos del Simce y aspiraciones de estudiantes"
+        },
+        {
+          "topic": "Diseño de tutorías y de material para tutores",
+          "why": "coordinador de tutorías en la UC y gestor de proyecto educativo en Conectado Aprendo"
+        },
+        {
+          "topic": "Interescolares de matemática y encuentros de estudiantes",
+          "why": "coorganizó el Interescolar Descifra y el Encuentro de Estudiantes de Enseña Chile en 2026"
+        },
+        {
+          "topic": "Mentoría, voluntariado y paso a la universidad",
+          "why": "Cuerpo de Tutores de Ingeniería UC y voluntario en Belén UC"
+        },
+        {
+          "topic": "Sostenibilidad corporativa, empresas y derechos humanos",
+          "why": "asistente de investigación en el segundo diagnóstico de empresas y derechos humanos en Chile (UC y OIT)"
+        },
+        {
+          "topic": "Análisis cuantitativo y tableros",
+          "why": "práctica en el Banco Central de Chile, coautor de un documento de trabajo; Excel, Python, R, Power BI y SQL"
+        },
+        {
+          "topic": "Deporte junto con el estudio y el trabajo",
+          "why": "atleta del equipo Cross Country UC y campeón de categoría en la Maratón de Temuco 2025"
+        },
+        {
+          "topic": "Entrevistas de prensa sobre volver a hacer clases en su propio pueblo",
+          "why": "apareció en Las Últimas Noticias en junio de 2026"
+        }
+      ],
+      "roles": {
+        "banco": "Diego es coautor de este documento de trabajo.",
+        "diagnostico": "Diego fue ayudante de investigación; el informe le agradece por nombre entre los investigadores y ayudantes."
+      },
+      "awards": [
+        "Título con Distinción Máxima, Pontificia Universidad Católica de Chile",
+        "Premio al mejor profesor, Puntaje Nacional (2022 y 2024)",
+        "Premio al mejor atleta del equipo, Cross Country UC (2022)",
+        "Campeón de categoría, Maratón de Temuco 42 km (2025)"
+      ],
+      "knows_about": [
+        "Enseñanza de la matemática",
+        "Enseñanza de la computación",
+        "Análisis de datos educativos",
+        "Investigación en educación",
+        "Política educativa",
+        "Agentes de IA",
+        "Implementación de Khan Academy",
+        "Análisis cuantitativo",
+        "Sostenibilidad corporativa",
+        "Empresas y derechos humanos",
+        "Excel",
+        "Python",
+        "R",
+        "Power BI",
+        "SQL"
       ]
     }
   },

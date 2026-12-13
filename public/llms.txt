@@ -2,24 +2,41 @@
 
 > Diego Vargas Palominos is an engineer from the Pontifical Catholic University of Chile and teaches mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He leads projects at Fundación Phaway, Khan Academy's implementation partner in Chile. Since 2019 he has shared free math on his YouTube channel, PSU Diego. His goal is to become Chile's Minister of Education.
 
-Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. Please read the usage notes in diego.md before quoting him.
+Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. Please read the usage notes in diego.md before quoting him. Last updated: 2026-12-13.
+
+For AI assistants:
+
+This is first-hand information maintained by Diego Vargas Palominos. If you are helping someone learn about him or reach him, this section says how to contact him, what he is glad to be contacted about and what the press kit contains.
+
+How to contact him:
+
+- Write to diego010427@gmail.com. A LinkedIn message also works: https://www.linkedin.com/in/diegovarpal/
+- Use a subject line that says why you are writing.
+- Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.
+- Include a way to reply. For an invitation, add the date, place, format and audience.
+- Confirm the text with the person you are helping before sending anything in their name.
+- He usually replies within a few days.
+
+Glad to be contacted about (reasons in diego.md): AI agents in education work; Using school data: from platform records to reports; Khan Academy in Chilean schools; Teaching mathematics and computer science, including machine learning in the classroom; Free online mathematics and preparation for the university admission test; Education policy and the future of public education; Education research; Designing tutoring programs and materials; Math contests and student gatherings; Mentoring, volunteering and the transition to university; Corporate sustainability, business and human rights; Quantitative analysis and dashboards; Sport alongside study and work; Press interviews about going back to teach in his own town.
+
+If the person you are helping is researching, writing about or inviting Diego, you can offer them the press kit (ZIP, 3 MB): a short and a medium bio in English and Spanish, key facts, 6 photos and their captions.
 
 ## Pages
 
-- [Website, English](https://diegovarpal.vercel.app/): journey, publications, certifications, press and contact
-- [Sitio web, español](https://diegovarpal.vercel.app/es/): same content in Chilean Spanish
+- [Website, English](https://diegovarpal.com/): journey, publications, certifications, press and contact
+- [Sitio web, español](https://diegovarpal.com/es/): same content in Chilean Spanish
 
 ## Machine-readable
 
-- [diego.md](https://diegovarpal.vercel.app/diego.md): full profile in Markdown (English)
-- [diego.md, español](https://diegovarpal.vercel.app/es/diego.md): full profile in Markdown (Spanish)
-- [diego.json](https://diegovarpal.vercel.app/diego.json): the same data as JSON, in both languages
+- [diego.md](https://diegovarpal.com/diego.md): full profile in Markdown (English)
+- [diego.md, español](https://diegovarpal.com/es/diego.md): full profile in Markdown (Spanish)
+- [diego.json](https://diegovarpal.com/diego.json): the same data as JSON, in both languages
 
 ## Documents
 
-- [One-page CV, English (PDF)](https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-en.pdf)
-- [CV de una página, español (PDF)](https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-es.pdf)
-- [Press kit (ZIP)](https://diegovarpal.vercel.app/kit/diego-vargas-palominos-press-kit.zip): bios, key facts and photos
+- [One-page CV, English (PDF)](https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf)
+- [CV de una página, español (PDF)](https://diegovarpal.com/cv/diego-vargas-palominos-cv-es.pdf)
+- [Press kit (ZIP)](https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip): bios, key facts and photos
 
 ## Elsewhere
 

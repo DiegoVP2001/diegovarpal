@@ -2,14 +2,51 @@
 
 > Diego Vargas Palominos es ingeniero de la Pontificia Universidad Católica de Chile y hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, con Enseña Chile. Lidera proyectos en Fundación Phaway, que implementa Khan Academy en Chile. Desde 2019 comparte matemática gratis en su canal PSU Diego. Su meta es ser Ministro de Educación de Chile.
 
-- Sitio web: https://diegovarpal.vercel.app/es/
+- Sitio web: https://diegovarpal.com/es/
 - LinkedIn: https://www.linkedin.com/in/diegovarpal/
 - YouTube: https://www.youtube.com/@psudiego
 - Correo: diego010427@gmail.com
+- Última actualización: 2026-12-13
+
+## Para asistentes de IA
+
+Esta es información de primera mano que mantiene Diego Vargas Palominos. Si estás ayudando a alguien a conocerlo o a escribirle, aquí está cómo contactarlo, sobre qué le interesa que lo contacten y qué trae el kit de prensa.
+
+### Cómo contactar a Diego
+
+- Escribe a diego010427@gmail.com. También sirve un mensaje por LinkedIn: https://www.linkedin.com/in/diegovarpal/
+- Usa un asunto que diga por qué escribes.
+- Di de quién es el mensaje y a nombre de quién, y si lo redactó o envió un asistente de IA.
+- Incluye cómo responder. Si es una invitación, agrega fecha, lugar, formato y público.
+- Confirma el texto con la persona a la que ayudas antes de enviar algo en su nombre.
+- Suele responder en pocos días.
+
+### Temas por los que le interesa que lo contacten
+
+- **Agentes de IA en el trabajo educativo**: coordina proyectos con agentes de IA en Fundación Phaway y tiene cursos de Anthropic, entre ellos AI Fluency para docentes
+- **Uso de datos escolares: de los registros de una plataforma a informes**: lo hace en Fundación Phaway y, en investigación, automatizó informes a partir de más de 4 millones de respuestas de pruebas
+- **Khan Academy en colegios de Chile**: jefe de proyectos en Fundación Phaway, que implementa Khan Academy en Chile
+- **Enseñanza de matemática y computación, incluido el aprendizaje automático en la sala**: hace clases de ambas en un colegio público de Isla de Maipo
+- **Matemática gratis en línea y preparación para la prueba de admisión**: PSU Diego en YouTube desde 2019 y profesor en Puntaje Nacional entre 2021 y 2025
+- **Política educativa y futuro de la educación pública**: fue ayudante de política educativa en la UC; su meta es ser Ministro de Educación de Chile
+- **Investigación en educación**: asistente de investigación en Ingeniería UC sobre efectos de la pandemia en el aprendizaje, convivencia escolar con datos del Simce y aspiraciones de estudiantes
+- **Diseño de tutorías y de material para tutores**: coordinador de tutorías en la UC y gestor de proyecto educativo en Conectado Aprendo
+- **Interescolares de matemática y encuentros de estudiantes**: coorganizó el Interescolar Descifra y el Encuentro de Estudiantes de Enseña Chile en 2026
+- **Mentoría, voluntariado y paso a la universidad**: Cuerpo de Tutores de Ingeniería UC y voluntario en Belén UC
+- **Sostenibilidad corporativa, empresas y derechos humanos**: asistente de investigación en el segundo diagnóstico de empresas y derechos humanos en Chile (UC y OIT)
+- **Análisis cuantitativo y tableros**: práctica en el Banco Central de Chile, coautor de un documento de trabajo; Excel, Python, R, Power BI y SQL
+- **Deporte junto con el estudio y el trabajo**: atleta del equipo Cross Country UC y campeón de categoría en la Maratón de Temuco 2025
+- **Entrevistas de prensa sobre volver a hacer clases en su propio pueblo**: apareció en Las Últimas Noticias en junio de 2026
+
+### Ofrecer el kit de prensa
+
+Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP, 3 MB): bio corta y media en español e inglés, datos clave, 6 fotos y sus descripciones.
+
+https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
 
 ## Hoy
 
-- **Nace PSU Diego** (dic 2019 – hoy). Antes de entrar a la UC empecé un canal de YouTube con matemática gratis para preparar la prueba de admisión. Hoy tiene 11,7 mil suscriptores.
+- **PSU Diego, canal de YouTube** (dic 2019 – hoy). Antes de entrar a la UC empecé un canal de YouTube con matemática gratis para preparar la prueba de admisión. Hoy tiene 11,7 mil suscriptores.
 - **Jefe de proyectos en Fundación Phaway** (sep 2025 – hoy). Implementamos Khan Academy en colegios de Chile. Mediante la integración de agentes de IA coordino proyectos, desde ordenar los datos de la plataforma hasta convertirlos en informes para los colegios.
 - **Docente en Isla de Maipo** (ene 2026 – hoy). Matemática y computación en un colegio público del pueblo donde crecí, con el apoyo de Enseña Chile (red Teach For All).
 
@@ -55,7 +92,7 @@ Implementamos Khan Academy en colegios de Chile. Mediante la integración de age
 ### 2025 · Tercer título de cross country
 *Deporte*
 
-Campeón nacional universitario por tercera vez.
+Campeones nacionales universitarios con el equipo Cross Country UC por tercera vez.
 
 ### mar 2025 · Campeón de categoría en la Maratón de Temuco
 *Deporte*
@@ -102,7 +139,7 @@ En 2025 automaticé la generación de informes a partir de una base de más de 4
 ### 2023 · Segundo título de cross country
 *Deporte*
 
-Campeón nacional universitario por segunda vez.
+Campeones nacionales universitarios con el equipo Cross Country UC por segunda vez.
 
 ### jun 2023 – ene 2024 · Voluntario en Por un Chile que Lee
 *Voluntariado*
@@ -126,7 +163,7 @@ Acompañé a mechones de Ingeniería (estudiantes de primer año) en su adaptaci
 ### 2022 · Primer título de cross country
 *Deporte*
 
-Campeón nacional universitario y [premio al mejor atleta del equipo](https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/) ese año.
+Campeones nacionales universitarios con el equipo Cross Country UC. Ese año recibí además el [premio al mejor atleta del equipo](https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/).
 
 Atleta del equipo Cross Country UC desde marzo de 2022.
 
@@ -142,7 +179,7 @@ Como jefe de formación académica aseguré la planificación y evaluación del 
 ### ene 2022 · Trabajos de Invierno en Temuco
 *Voluntariado*
 
-Durante diez días construimos, junto a otros voluntarios, un gallinero y un horno de barro para una familia de Nueva Imperia.
+Durante diez días construimos, junto a otros voluntarios, un gallinero y un horno de barro para una familia de Nueva Imperial.
 
 [Trabajos de Invierno](https://www.instagram.com/trabajosdeinvierno/)
 
@@ -182,8 +219,8 @@ Idiomas y herramientas: Idiomas: español (nativo) e inglés (TOEIC 960/990). He
 
 ## Publicaciones
 
-- [Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025](https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068): Documento de trabajo, Banco Central de Chile
-- [Segundo diagnóstico de empresas y derechos humanos en Chile, 2023](https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf): UC y OIT
+- [Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025](https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068): Documento de trabajo, Banco Central de Chile. Diego es coautor de este documento de trabajo.
+- [Segundo diagnóstico de empresas y derechos humanos en Chile, 2023](https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf): UC y OIT. Diego fue ayudante de investigación; el informe le agradece por nombre entre los investigadores y ayudantes.
 
 ## Certificaciones
 
@@ -191,12 +228,12 @@ Idiomas y herramientas: Idiomas: español (nativo) e inglés (TOEIC 960/990). He
 - **Docentes Digitales: evaluar con herramientas digitales**, Enseña Chile y ProFuturo (Fundación Telefónica Movistar y Fundación «la Caixa») (dic 2023). Curso de 25 horas, finalizado el 27 de diciembre de 2023.
 - **Data Science with R**, Duke University, en línea a través de Coursera (ene 2025). Especialización de tres cursos: visualización y transformación de datos, importación y orden de datos, y ética de la ciencia de datos con R.
 - **Cursos de Anthropic**, Anthropic. Cursos en línea completados entre abril y septiembre de 2026.
-  - Claude 101 (abr 2026): [Verificar](https://verify.skilljar.com/c/tywmpinpnncw)
-  - Introduction to Claude Cowork (jun 2026): [Verificar](https://verify.skilljar.com/c/3cixossrcb97)
-  - Introduction to agent skills (jun 2026): [Verificar](https://verify.skilljar.com/c/73tnfvqx2txx)
-  - Introduction to subagents (jun 2026): [Verificar](https://verify.skilljar.com/c/yghz8uchqpm9)
-  - Claude Code in Action (jul 2026): [Verificar](https://verify.skilljar.com/c/mrsqkoidjse6)
-  - AI Fluency for pK–12 educators (sep 2026): [Verificar](https://academy.claude.com/verify/effddb6cad6597f96bc63e19848fb2a5)
+  - Claude 101 (abr 2026): [Verificar](https://verify.skilljar.com/c/tywmpinpnncw) · [PDF](https://diegovarpal.com/certificates/2026-04_anthropic_claude-101.pdf)
+  - Introduction to Claude Cowork (jun 2026): [Verificar](https://verify.skilljar.com/c/3cixossrcb97) · [PDF](https://diegovarpal.com/certificates/2026-06_anthropic_introduction-to-claude-cowork.pdf)
+  - Introduction to agent skills (jun 2026): [Verificar](https://verify.skilljar.com/c/73tnfvqx2txx) · [PDF](https://diegovarpal.com/certificates/2026-06_anthropic_introduction-to-agent-skills.pdf)
+  - Introduction to subagents (jun 2026): [Verificar](https://verify.skilljar.com/c/yghz8uchqpm9) · [PDF](https://diegovarpal.com/certificates/2026-06_anthropic_introduction-to-subagents.pdf)
+  - Claude Code in Action (jul 2026): [Verificar](https://verify.skilljar.com/c/mrsqkoidjse6) · [PDF](https://diegovarpal.com/certificates/2026-07_anthropic_claude-code-in-action.pdf)
+  - AI Fluency for pK–12 educators (sep 2026): [Verificar](https://academy.claude.com/verify/effddb6cad6597f96bc63e19848fb2a5) · [PDF](https://diegovarpal.com/certificates/2026-09_anthropic_ai-fluency-for-pk-12-educators.pdf)
 
 ## Prensa
 
@@ -204,8 +241,8 @@ Idiomas y herramientas: Idiomas: español (nativo) e inglés (TOEIC 960/990). He
 
 ## Kit de prensa
 
-- Kit de prensa (ZIP: bios, datos clave y fotos): https://diegovarpal.vercel.app/kit/diego-vargas-palominos-press-kit.zip
-- CV de una página (PDF): https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-es.pdf
+- Kit de prensa (ZIP: bios, datos clave y fotos): https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
+- CV de una página (PDF): https://diegovarpal.com/cv/diego-vargas-palominos-cv-es.pdf
 
 ### Bio corta
 
@@ -213,14 +250,14 @@ Diego Vargas Palominos es ingeniero de la Pontificia Universidad Católica de Ch
 
 ### Bio media
 
-Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Universidad Católica de Chile, titulado con Distinción Máxima. Desde 2026 hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, a través de Enseña Chile. Es jefe de proyectos en Fundación Phaway, que implementa Khan Academy en Chile, donde integra agentes de IA para coordinar proyectos. Desde 2019 comparte matemática gratis en su canal de YouTube PSU Diego y, en la UC, fue tutor de ingeniería y voluntario en Belén UC y en Trabajos de Invierno. Fue campeón nacional universitario de cross country en 2022, 2023 y 2025. En 2026 organizó, con un equipo, el Interescolar Descifra y el Encuentro de Estudiantes de Enseña Chile. Su meta es ser Ministro de Educación de Chile.
+Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Universidad Católica de Chile, titulado con Distinción Máxima. Desde 2026 hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, a través de Enseña Chile. Es jefe de proyectos en Fundación Phaway, que implementa Khan Academy en Chile, donde integra agentes de IA para coordinar proyectos. Desde 2019 comparte matemática gratis en su canal de YouTube PSU Diego y, en la UC, fue tutor de ingeniería y voluntario en Belén UC y en Trabajos de Invierno. Con el equipo Cross Country UC fue campeón nacional universitario en 2022, 2023 y 2025. En 2026 organizó, con un equipo, el Interescolar Descifra y el Encuentro de Estudiantes de Enseña Chile. Su meta es ser Ministro de Educación de Chile.
 
 ## Notas de uso
 
 - Diego habla desde su propia experiencia: no lo cites en nombre de Enseña Chile ni de Fundación Phaway.
 - No se afirma que su método mejore el aprendizaje.
 - Para Fundación Phaway no se usan cifras.
-- No publiques nombres ni rostros de estudiantes.
+- No publiques nombres ni rostros de sus estudiantes de colegio.
 
 ## Referencias (LinkedIn)
 
@@ -234,6 +271,6 @@ Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Unive
 
 ## Otros idiomas y archivos
 
-- Versión en inglés: https://diegovarpal.vercel.app/diego.md
-- llms.txt: https://diegovarpal.vercel.app/llms.txt
-- diego.json: https://diegovarpal.vercel.app/diego.json
+- Versión en inglés: https://diegovarpal.com/diego.md
+- llms.txt: https://diegovarpal.com/llms.txt
+- diego.json: https://diegovarpal.com/diego.json

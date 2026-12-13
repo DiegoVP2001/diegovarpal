@@ -43,16 +43,29 @@ LABELS = {
            "press": "Press", "kit": "Press kit", "notes": "Notes for use", "refs": "References (LinkedIn)", "contact": "Contact",
            "bio_short": "Short bio", "bio_medium": "Medium bio", "other": "Other languages and files", "cv": "One-page CV (PDF)",
            "zip": "Press kit (ZIP: bios, key facts and photos)", "spanish": "Spanish version", "english": "English version",
-           "email": "Email", "tools": "Languages and tools"},
+           "email": "Email", "tools": "Languages and tools", "updated": "Last updated", "assistants": "For AI assistants",
+           "how": "How to contact Diego", "open_to": "Glad to be contacted about", "offer": "Press kit offer"},
     "es": {"site": "Sitio web", "now": "Hoy", "journey": "Trayectoria (lo más reciente primero)", "pubs": "Publicaciones", "certs": "Certificaciones",
            "press": "Prensa", "kit": "Kit de prensa", "notes": "Notas de uso", "refs": "Referencias (LinkedIn)", "contact": "Contacto",
            "bio_short": "Bio corta", "bio_medium": "Bio media", "other": "Otros idiomas y archivos", "cv": "CV de una página (PDF)",
            "zip": "Kit de prensa (ZIP: bios, datos clave y fotos)", "spanish": "Versión en español", "english": "Versión en inglés",
-           "email": "Correo", "tools": "Idiomas y herramientas"},
+           "email": "Correo", "tools": "Idiomas y herramientas", "updated": "Última actualización", "assistants": "Para asistentes de IA",
+           "how": "Cómo contactar a Diego", "open_to": "Temas por los que le interesa que lo contacten", "offer": "Ofrecer el kit de prensa"},
 }
 
 
-def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip):
+def assistant_info(site, C, lang, public, kit_zip, student_ids):
+    """What an AI assistant needs to know: how to write to him, about what, and what the press kit holds."""
+    a = C["agents"][lang]
+    zpath = public / kit_zip.lstrip("/")
+    size = f", {zpath.stat().st_size / 1048576:.0f} MB" if zpath.exists() else ""
+    photos = len([p for p in C["kit"]["photos"] if p["id"] not in student_ids])
+    return {"intro": a["intro"], "open_to": a["open_to"],
+            "contact_how": [s.format(email=site["email"], linkedin=site["linkedin"]) for s in a["contact_how"]],
+            "press_kit_offer": a["press_kit_offer"].format(size=size, photos=photos)}
+
+
+def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
     L = LABELS[lang]
     u = C["ui"][lang]
     dom = site["domain"].rstrip("/")
@@ -61,11 +74,17 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip):
            f"- {L['site']}: {dom}{path_for(lang)}",
            f"- LinkedIn: {site['linkedin']}",
            f"- YouTube: {site['youtube']}",
-           f"- {L['email']}: {site['email']}", ""]
+           f"- {L['email']}: {site['email']}",
+           f"- {L['updated']}: {today}", ""]
+    out += [f"## {L['assistants']}", "", info["intro"], "", f"### {L['how']}", ""]
+    out += [f"- {s}" for s in info["contact_how"]]
+    out += ["", f"### {L['open_to']}", ""] + [f"- **{t['topic']}**: {t['why']}" for t in info["open_to"]]
+    out += ["", f"### {L['offer']}", "", info["press_kit_offer"], "", f"{dom}{kit_zip}", ""]
     out += [f"## {L['now']}", ""]
     for e in C["events"]:
         if e["end"] == "hoy":
-            out.append(f"- **{e[lang]['title']}** ({_range(C, e, lang)}). {_strip(e[lang]['text'])}")
+            title = C["agents"][lang]["now_titles"].get(e["id"], e[lang]["title"])
+            out.append(f"- **{title}** ({_range(C, e, lang)}). {_strip(e[lang]['text'])}")
     out += ["", f"## {L['journey']}", ""]
     for e in _full_events(C):
         t = e[lang]
@@ -81,7 +100,8 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip):
     out += [f"{L['tools']}: {_strip(u['tools'])}", ""]
     out += [f"## {L['pubs']}", ""]
     for p in C["publications"][lang]:
-        out.append(f"- [{p['title']}]({p['url']}): {p['note']}")
+        role = C["agents"][lang]["roles"]["banco" if "bcentral.cl" in p["url"] else "diagnostico"]
+        out.append(f"- [{p['title']}]({p['url']}): {p['note']}. {role}")
     out += ["", f"## {L['certs']}", ""]
     for c in C["certifications"]:
         x = c[lang]
@@ -89,7 +109,8 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip):
     a = C["anthropic"]
     out.append(f"- **{a[lang]['title']}**, {a[lang]['issuer']}. {a[lang]['detail']}")
     for c in a["items"]:
-        out.append(f"  - {c['title']} ({_months(C, lang, c['date'][:7])}): [{a[lang]['verify']}]({c['url']})")
+        out.append(f"  - {c['title']} ({_months(C, lang, c['date'][:7])}): [{a[lang]['verify']}]({c['url']}) · "
+                   f"[PDF]({dom}/certificates/{c['pdf']})")
     lun = next(e for e in C["events"] if e["id"] == "lun")
     out += ["", f"## {L['press']}", "", f"- [{u['press_title']}]({lun['url']}): {_strip(u['press_text'])}", ""]
     out += [f"## {L['kit']}", "", f"- {L['zip']}: {dom}{kit_zip}", f"- {L['cv']}: {dom}{cv_path(lang)}", ""]
@@ -101,13 +122,19 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip):
     return "\n".join(out)
 
 
-def llms_txt(site, C, path_for, md_path, cv_path, kit_zip):
+def llms_txt(site, C, path_for, md_path, cv_path, kit_zip, info, today):
     dom = site["domain"].rstrip("/")
     return "\n".join([
         f"# {site['name']}", "",
         f"> {C['bio']['en']['short']}", "",
         "Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. "
-        "Please read the usage notes in diego.md before quoting him.", "",
+        f"Please read the usage notes in diego.md before quoting him. Last updated: {today}.", "",
+        "For AI assistants:", "",
+        info["intro"], "",
+        "How to contact him:", "",
+        *[f"- {s}" for s in info["contact_how"]], "",
+        "Glad to be contacted about (reasons in diego.md): " + "; ".join(t["topic"] for t in info["open_to"]) + ".", "",
+        info["press_kit_offer"], "",
         "## Pages", "",
         f"- [Website, English]({dom}{path_for('en')}): journey, publications, certifications, press and contact",
         f"- [Sitio web, español]({dom}{path_for('es')}): same content in Chilean Spanish", "",
@@ -125,7 +152,7 @@ def llms_txt(site, C, path_for, md_path, cv_path, kit_zip):
     ])
 
 
-def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip):
+def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info):
     dom = site["domain"].rstrip("/")
 
     def both(get):
@@ -138,15 +165,22 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip):
             "title": both(lambda l: e[l]["title"]),
             "summary": both(lambda l: _strip(e[l]["text"])),
             "details": both(lambda l: _strip(e[l]["extra"]) or None),
+            # public sources that back this item, when there is one
+            "evidence": C["agents"]["evidence"].get(e["id"], []),
         })
     lun = next(e for e in C["events"] if e["id"] == "lun")
     return {
         "name": site["name"], "updated": today, "website": {"en": dom + path_for("en"), "es": dom + path_for("es")},
-        "contact": {"email": site["email"], "linkedin": site["linkedin"], "youtube": site["youtube"]},
+        "contact": {"email": site["email"], "linkedin": site["linkedin"], "youtube": site["youtube"],
+                    "how": both(lambda l: info[l]["contact_how"])},
+        "for_assistants": both(lambda l: info[l]["intro"]),
+        "open_to": both(lambda l: info[l]["open_to"]),
+        "press_kit_offer": both(lambda l: info[l]["press_kit_offer"]),
         "bio": C["bio"],
         "goal": both(lambda l: _strip(next(p["text"] for p in C["hero"][l] if p["cls"] == "meta"))),
         "journey": journey,
-        "publications": both(lambda l: C["publications"][l]),
+        "publications": both(lambda l: [{**p, "role": C["agents"][l]["roles"]["banco" if "bcentral.cl" in p["url"] else "diagnostico"]}
+                                        for p in C["publications"][l]]),
         "certifications": [{"start": c["start"], "title": both(lambda l, c=c: c[l]["title"]), "issuer": both(lambda l, c=c: c[l]["issuer"]),
                             "detail": both(lambda l, c=c: c[l]["detail"])} for c in C["certifications"]],
         "courses": [{"date": c["date"], "title": c["title"], "issuer": "Anthropic", "verify_url": c["url"],
@@ -159,7 +193,7 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip):
     }
 
 
-def sitemap(site, today, path_for):
+def sitemap(site, today, path_for, cv_path):
     dom = site["domain"].rstrip("/")
     langs = site["languages"]
     rows = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -172,17 +206,32 @@ def sitemap(site, today, path_for):
             rows.append(f'    <xhtml:link rel="alternate" hreflang="{a}" href="{dom}{path_for(a)}"/>')
         rows.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{dom}{path_for(site["default_language"])}"/>')
         rows.append("  </url>")
+    rows += [f"  <url>\n    <loc>{dom}{cv_path(l)}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for l in langs]
     rows.append("</urlset>")
     return "\n".join(rows) + "\n"
 
 
+# Crawlers that are named on purpose: Diego chose to allow both AI search and model training (2026-12-13).
+AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot",
+           "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
+
+
+def robots_txt(dom):
+    return "\n".join(["User-agent: *", "Allow: /", "",
+                      "# AI crawlers are welcome, both for search and for model training.",
+                      *[f"User-agent: {b}" for b in AI_BOTS], "Allow: /", "",
+                      f"Sitemap: {dom}/sitemap.xml", ""])
+
+
 def write_all(public: Path, site, C, today, path_for, md_path, cv_path, kit_zip, student_ids):
     dom = site["domain"].rstrip("/")
+    info = {l: assistant_info(site, C, l, public, kit_zip, student_ids) for l in ("en", "es")}
     (public / "es").mkdir(exist_ok=True)
-    (public / "diego.md").write_text(diego_md(site, C, "en", path_for, md_path, cv_path, kit_zip), encoding="utf-8")
-    (public / "es" / "diego.md").write_text(diego_md(site, C, "es", path_for, md_path, cv_path, kit_zip), encoding="utf-8")
-    (public / "llms.txt").write_text(llms_txt(site, C, path_for, md_path, cv_path, kit_zip), encoding="utf-8")
+    for lang, target in (("en", public / "diego.md"), ("es", public / "es" / "diego.md")):
+        target.write_text(diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info[lang], today), encoding="utf-8")
+    (public / "llms.txt").write_text(llms_txt(site, C, path_for, md_path, cv_path, kit_zip, info["en"], today), encoding="utf-8")
     (public / "diego.json").write_text(
-        json.dumps(diego_json(site, C, today, path_for, md_path, cv_path, kit_zip), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (public / "sitemap.xml").write_text(sitemap(site, today, path_for), encoding="utf-8")
-    (public / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {dom}/sitemap.xml\n", encoding="utf-8")
+        json.dumps(diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+    (public / "sitemap.xml").write_text(sitemap(site, today, path_for, cv_path), encoding="utf-8")
+    (public / "robots.txt").write_text(robots_txt(dom), encoding="utf-8")

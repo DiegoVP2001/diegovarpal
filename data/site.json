@@ -1,6 +1,7 @@
 {
   "_note": "Site-wide settings. The domain below is the ONLY place the domain is written.",
-  "domain": "https://diegovarpal.vercel.app",
+  "domain": "https://diegovarpal.com",
+  "old_hosts": ["www.diegovarpal.com", "diegovarpal.vercel.app"],
   "name": "Diego Vargas Palominos",
   "email": "diego010427@gmail.com",
   "linkedin": "https://www.linkedin.com/in/diegovarpal/",

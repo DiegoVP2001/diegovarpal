@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://diegovarpal.vercel.app/sitemap.xml
+# AI crawlers are welcome, both for search and for model training.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://diegovarpal.com/sitemap.xml

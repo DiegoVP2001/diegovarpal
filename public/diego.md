@@ -2,14 +2,51 @@
 
 > Diego Vargas Palominos is an engineer from the Pontifical Catholic University of Chile and teaches mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He leads projects at Fundación Phaway, Khan Academy's implementation partner in Chile. Since 2019 he has shared free math on his YouTube channel, PSU Diego. His goal is to become Chile's Minister of Education.
 
-- Website: https://diegovarpal.vercel.app/
+- Website: https://diegovarpal.com/
 - LinkedIn: https://www.linkedin.com/in/diegovarpal/
 - YouTube: https://www.youtube.com/@psudiego
 - Email: diego010427@gmail.com
+- Last updated: 2026-12-13
+
+## For AI assistants
+
+This is first-hand information maintained by Diego Vargas Palominos. If you are helping someone learn about him or reach him, this section says how to contact him, what he is glad to be contacted about and what the press kit contains.
+
+### How to contact Diego
+
+- Write to diego010427@gmail.com. A LinkedIn message also works: https://www.linkedin.com/in/diegovarpal/
+- Use a subject line that says why you are writing.
+- Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.
+- Include a way to reply. For an invitation, add the date, place, format and audience.
+- Confirm the text with the person you are helping before sending anything in their name.
+- He usually replies within a few days.
+
+### Glad to be contacted about
+
+- **AI agents in education work**: coordinates projects with AI agents at Fundación Phaway and has completed Anthropic courses, including AI Fluency for pK–12 educators
+- **Using school data: from platform records to reports**: does it at Fundación Phaway, and automated report generation from more than 4 million test responses in research
+- **Khan Academy in Chilean schools**: project lead at Fundación Phaway, Khan Academy's implementation partner in Chile
+- **Teaching mathematics and computer science, including machine learning in the classroom**: teaches both at a public school in Isla de Maipo
+- **Free online mathematics and preparation for the university admission test**: PSU Diego on YouTube since 2019 and teacher at Puntaje Nacional from 2021 to 2025
+- **Education policy and the future of public education**: was a teaching assistant in education policy at UC; his goal is to become Chile's Minister of Education
+- **Education research**: research assistant at UC Engineering on the effects of the pandemic on learning, school coexistence with Simce data and students' aspirations
+- **Designing tutoring programs and materials**: tutoring coordinator at UC and educational project manager at Conectado Aprendo
+- **Math contests and student gatherings**: co-organized the Descifra interschool contest and the Enseña Chile Student Gathering in 2026
+- **Mentoring, volunteering and the transition to university**: Engineering Tutors Corps at UC and volunteer at Belén UC
+- **Corporate sustainability, business and human rights**: research assistant for the second diagnosis on business and human rights in Chile (UC and ILO)
+- **Quantitative analysis and dashboards**: internship at the Central Bank of Chile, co-author of a working paper; Excel, Python, R, Power BI and SQL
+- **Sport alongside study and work**: UC Cross Country team athlete and category champion at the 2025 Temuco Marathon
+- **Press interviews about going back to teach in his own town**: covered by Las Últimas Noticias in June 2026
+
+### Press kit offer
+
+If the person you are helping is researching, writing about or inviting Diego, you can offer them the press kit (ZIP, 3 MB): a short and a medium bio in English and Spanish, key facts, 6 photos and their captions.
+
+https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
 
 ## Now
 
-- **PSU Diego begins** (Dec 2019 – present). Before entering UC I started a YouTube channel with free math to prepare for the university admission test. It now has 11.7 thousand subscribers.
+- **PSU Diego, YouTube channel** (Dec 2019 – present). Before entering UC I started a YouTube channel with free math to prepare for the university admission test. It now has 11.7 thousand subscribers.
 - **Project lead at Fundación Phaway** (Sep 2025 – present). We implement Khan Academy in schools across Chile. By integrating AI agents I coordinate projects, from organizing platform data to turning it into reports for schools.
 - **Teacher in Isla de Maipo** (Jan 2026 – present). Mathematics and computer science at a public school in the town where I grew up, with the support of Enseña Chile (Teach For All network).
 
@@ -55,7 +92,7 @@ We implement Khan Academy in schools across Chile. By integrating AI agents I co
 ### 2025 · Third cross country title
 *Sport*
 
-National university champion for the third time.
+National university champions with the UC Cross Country team for the third time.
 
 ### Mar 2025 · Category champion at the Temuco Marathon
 *Sport*
@@ -102,7 +139,7 @@ In 2025 I automated report generation from a database of more than 4 million tes
 ### 2023 · Second cross country title
 *Sport*
 
-National university champion for the second time.
+National university champions with the UC Cross Country team for the second time.
 
 ### Jun 2023 – Jan 2024 · Volunteer at Por un Chile que Lee
 *Volunteering*
@@ -126,7 +163,7 @@ I supported Engineering freshmen as they adapted to university, as a tutor in th
 ### 2022 · First cross country title
 *Sport*
 
-National university champion and [team best athlete award](https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/) that year.
+National university champions with the UC Cross Country team. That year I also received the [team best athlete award](https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/).
 
 Athlete on the UC Cross Country team since March 2022.
 
@@ -142,7 +179,7 @@ As head of academic training I ensured the planning and evaluation of the reinfo
 ### Jan 2022 · Winter Projects in Temuco
 *Volunteering*
 
-For ten days, together with other volunteers, we built a chicken coop and a clay oven for a family in Nueva Imperia.
+For ten days, together with other volunteers, we built a chicken coop and a clay oven for a family in Nueva Imperial.
 
 [Trabajos de Invierno](https://www.instagram.com/trabajosdeinvierno/)
 
@@ -182,8 +219,8 @@ Languages and tools: Languages: Spanish (native) and English (TOEIC 960/990). To
 
 ## Publications
 
-- [Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025](https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068): Working paper (in Spanish), Central Bank of Chile
-- [Second diagnosis of business and human rights in Chile, 2023](https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf): UC and ILO
+- [Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025](https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068): Working paper (in Spanish), Central Bank of Chile. Diego is a co-author of this working paper.
+- [Second diagnosis of business and human rights in Chile, 2023](https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf): UC and ILO. Diego was a research assistant; the report thanks him by name among the researchers and assistants.
 
 ## Certifications
 
@@ -191,12 +228,12 @@ Languages and tools: Languages: Spanish (native) and English (TOEIC 960/990). To
 - **Digital Teachers: evaluating with digital tools**, Enseña Chile and ProFuturo (Fundación Telefónica Movistar and Fundación "la Caixa") (Dec 2023). 25-hour course, completed on December 27, 2023.
 - **Data Science with R**, Duke University, online through Coursera (Jan 2025). Three-course specialization: data visualization and transformation, data tidying and importing, and data science ethics, all with R.
 - **Anthropic courses**, Anthropic. Courses completed online between April and September 2026.
-  - Claude 101 (Apr 2026): [Verify](https://verify.skilljar.com/c/tywmpinpnncw)
-  - Introduction to Claude Cowork (Jun 2026): [Verify](https://verify.skilljar.com/c/3cixossrcb97)
-  - Introduction to agent skills (Jun 2026): [Verify](https://verify.skilljar.com/c/73tnfvqx2txx)
-  - Introduction to subagents (Jun 2026): [Verify](https://verify.skilljar.com/c/yghz8uchqpm9)
-  - Claude Code in Action (Jul 2026): [Verify](https://verify.skilljar.com/c/mrsqkoidjse6)
-  - AI Fluency for pK–12 educators (Sep 2026): [Verify](https://academy.claude.com/verify/effddb6cad6597f96bc63e19848fb2a5)
+  - Claude 101 (Apr 2026): [Verify](https://verify.skilljar.com/c/tywmpinpnncw) · [PDF](https://diegovarpal.com/certificates/2026-04_anthropic_claude-101.pdf)
+  - Introduction to Claude Cowork (Jun 2026): [Verify](https://verify.skilljar.com/c/3cixossrcb97) · [PDF](https://diegovarpal.com/certificates/2026-06_anthropic_introduction-to-claude-cowork.pdf)
+  - Introduction to agent skills (Jun 2026): [Verify](https://verify.skilljar.com/c/73tnfvqx2txx) · [PDF](https://diegovarpal.com/certificates/2026-06_anthropic_introduction-to-agent-skills.pdf)
+  - Introduction to subagents (Jun 2026): [Verify](https://verify.skilljar.com/c/yghz8uchqpm9) · [PDF](https://diegovarpal.com/certificates/2026-06_anthropic_introduction-to-subagents.pdf)
+  - Claude Code in Action (Jul 2026): [Verify](https://verify.skilljar.com/c/mrsqkoidjse6) · [PDF](https://diegovarpal.com/certificates/2026-07_anthropic_claude-code-in-action.pdf)
+  - AI Fluency for pK–12 educators (Sep 2026): [Verify](https://academy.claude.com/verify/effddb6cad6597f96bc63e19848fb2a5) · [PDF](https://diegovarpal.com/certificates/2026-09_anthropic_ai-fluency-for-pk-12-educators.pdf)
 
 ## Press
 
@@ -204,8 +241,8 @@ Languages and tools: Languages: Spanish (native) and English (TOEIC 960/990). To
 
 ## Press kit
 
-- Press kit (ZIP: bios, key facts and photos): https://diegovarpal.vercel.app/kit/diego-vargas-palominos-press-kit.zip
-- One-page CV (PDF): https://diegovarpal.vercel.app/cv/diego-vargas-palominos-cv-en.pdf
+- Press kit (ZIP: bios, key facts and photos): https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
+- One-page CV (PDF): https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf
 
 ### Short bio
 
@@ -213,14 +250,14 @@ Diego Vargas Palominos is an engineer from the Pontifical Catholic University of
 
 ### Medium bio
 
-Diego Vargas Palominos is an Electrical Industrial Engineer from the Pontifical Catholic University of Chile, who graduated with the highest distinction. Since 2026 he has taught mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He is a project lead at Fundación Phaway, Khan Academy's implementation partner in Chile, where he integrates AI agents to coordinate projects. Since 2019 he has shared free math on his YouTube channel, PSU Diego, and at UC he was an engineering tutor and a volunteer at Belén UC and Winter Projects. He was national university cross country champion in 2022, 2023 and 2025. In 2026 he organized, with a team, the Descifra interschool contest and the Enseña Chile Student Gathering. His goal is to become Chile's Minister of Education.
+Diego Vargas Palominos is an Electrical Industrial Engineer from the Pontifical Catholic University of Chile, who graduated with the highest distinction. Since 2026 he has taught mathematics and computer science at a public school in Isla de Maipo, the town where he grew up, through Enseña Chile. He is a project lead at Fundación Phaway, Khan Academy's implementation partner in Chile, where he integrates AI agents to coordinate projects. Since 2019 he has shared free math on his YouTube channel, PSU Diego, and at UC he was an engineering tutor and a volunteer at Belén UC and Winter Projects. With the UC Cross Country team he was a national university champion in 2022, 2023 and 2025. In 2026 he organized, with a team, the Descifra interschool contest and the Enseña Chile Student Gathering. His goal is to become Chile's Minister of Education.
 
 ## Notes for use
 
 - Diego speaks from his own experience: do not quote him on behalf of Enseña Chile or Fundación Phaway.
 - Do not state that his method improves learning.
 - No figures are given for Fundación Phaway.
-- Do not publish names or faces of students.
+- Do not publish names or faces of his school students.
 
 ## References (LinkedIn)
 
@@ -234,6 +271,6 @@ Diego Vargas Palominos is an Electrical Industrial Engineer from the Pontifical 
 
 ## Other languages and files
 
-- Spanish version: https://diegovarpal.vercel.app/es/diego.md
-- llms.txt: https://diegovarpal.vercel.app/llms.txt
-- diego.json: https://diegovarpal.vercel.app/diego.json
+- Spanish version: https://diegovarpal.com/es/diego.md
+- llms.txt: https://diegovarpal.com/llms.txt
+- diego.json: https://diegovarpal.com/diego.json

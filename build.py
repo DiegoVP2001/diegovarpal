@@ -5,6 +5,7 @@ Run (after tools/fetch_fonts.py and tools/optimize_images.py have run once):
 
 Outputs: public/index.html (EN), public/es/index.html (ES), public/404.html, styles.css, site.js, fonts,
 llms.txt, diego.md (EN), es/diego.md (ES), diego.json, sitemap.xml, robots.txt.
+It also writes vercel.json and data/lastmod.json (the date of the last change in the data).
 The CV PDFs, press kit, OG image and favicons are produced by the other tools in tools/.
 """
 import datetime
@@ -33,7 +34,23 @@ STUDENT_IDS = set() if STUDENTS["include"] else set(STUDENTS["ids"])
 LOGO_SOLID = {"psu", "ka"}  # keep their own colors; all other logos are shown as white silhouettes
 SECTIONS = ["trayectoria", "publicaciones", "certificaciones", "prensa", "contacto"]
 KIT_ZIP = "/kit/diego-vargas-palominos-press-kit.zip"
-TODAY = datetime.date.today().isoformat()
+UC = {"@type": "CollegeOrUniversity", "name": "Pontificia Universidad Católica de Chile", "url": "https://www.uc.cl"}
+
+
+def content_date() -> str:
+    """Date of the last change in the data, not of the last build, so lastmod and dateModified stay honest."""
+    digest = hashlib.sha256()
+    for name in ("content.json", "site.json"):
+        digest.update((ROOT / "data" / name).read_text(encoding="utf-8").encode("utf-8"))
+    store = ROOT / "data" / "lastmod.json"
+    saved = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
+    if saved.get("hash") != digest.hexdigest()[:16]:
+        saved = {"hash": digest.hexdigest()[:16], "date": datetime.date.today().isoformat()}
+        store.write_text(json.dumps(saved) + "\n", encoding="utf-8")
+    return saved["date"]
+
+
+UPDATED = content_date()
 
 
 def path_for(lang: str) -> str:
@@ -337,21 +354,91 @@ def footer_html(lang: str) -> str:
             f'<span class="small">{esc(u["agents_label"])} <a href="/llms.txt">llms.txt</a> · <a href="{md_path(lang)}">diego.md</a></span></p>')
 
 
+def org(name: str, url: str = "") -> dict:
+    return {"@type": "Organization", "name": name, **({"url": url} if url else {})}
+
+
+def credential(category: str, name: str, date: str, issuer: dict, url: str = "") -> dict:
+    return {"@type": "EducationalOccupationalCredential", "credentialCategory": category, "name": name,
+            "dateCreated": date, "recognizedBy": issuer, **({"url": url} if url else {})}
+
+
 def json_ld(lang: str) -> str:
-    u = C["ui"][lang]
+    """Every statement here must also be readable on the page or in diego.md."""
+    u, a = C["ui"][lang], C["agents"][lang]
+    me = {"@id": DOMAIN + "/#diego"}
+    events = {e["id"]: e for e in C["events"]}
+    credentials = [credential("degree", events["titulo"][lang]["title"], "2025-12-31", UC)]
+    credentials += [credential("certificate", c[lang]["title"], c["start"], org(c[lang]["issuer"])) for c in C["certifications"]]
+    credentials += [credential("certificate", c["title"], c["date"], org("Anthropic"), c["url"]) for c in C["anthropic"]["items"]]
+    given, family = SITE["name"].split(" ", 1)
     person = {
-        "@type": "Person", "@id": DOMAIN + "/#diego", "name": SITE["name"], "url": DOMAIN + "/",
-        "image": DOMAIN + large_url("retrato"), "jobTitle": u["job_title"], "description": u["description"],
-        "email": SITE["email"], "sameAs": [SITE["linkedin"], SITE["youtube"]],
-        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Pontificia Universidad Católica de Chile", "url": "https://www.uc.cl"},
-        "worksFor": {"@type": "Organization", "name": "Fundación Phaway", "url": "https://phaway.cl"},
-        "knowsLanguage": ["es", "en"],
+        "@type": "Person", **me, "name": SITE["name"], "givenName": given, "familyName": family,
+        "alternateName": "diegovarpal", "url": DOMAIN + "/", "image": DOMAIN + large_url("retrato"),
+        "jobTitle": u["job_title"].split(" · "), "description": u["description"], "email": "mailto:" + SITE["email"],
+        "sameAs": [SITE["linkedin"], SITE["youtube"], *SITE.get("same_as", [])],
+        "alumniOf": UC, "worksFor": org("Fundación Phaway", "https://phaway.cl"),
+        "affiliation": org("Enseña Chile", "https://ensenachile.cl"),
+        "workLocation": {"@type": "Place", "name": "Isla de Maipo, Chile"},
+        "knowsLanguage": ["es", "en"], "knowsAbout": a["knows_about"], "award": a["awards"],
+        "hasCredential": credentials,
+        "subjectOf": {"@type": "NewsArticle", "name": u["press_title"], "description": plain(u["press_text"]),
+                      "url": events["lun"]["url"], "datePublished": "2026-06-04", "inLanguage": "es-CL",
+                      "publisher": org("Las Últimas Noticias")},
     }
+    works = []
+    for p in C["publications"][lang]:
+        bank = "bcentral.cl" in p["url"]
+        works.append({"@type": "ScholarlyArticle" if bank else "Report", "name": p["title"], "url": p["url"],
+                      "datePublished": "2025" if bank else "2023-12",
+                      "publisher": org("Banco Central de Chile" if bank else "Programa de Sostenibilidad Corporativa UC"),
+                      "author" if bank else "contributor": me})
     graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "ProfilePage", "@id": DOMAIN + path_for(lang) + "#page", "url": DOMAIN + path_for(lang), "name": u["page_title"],
-         "inLanguage": "en" if lang == "en" else "es-CL", "mainEntity": {"@id": DOMAIN + "/#diego"}, "dateModified": TODAY},
-        person]}
+         "inLanguage": "en" if lang == "en" else "es-CL", "mainEntity": me, "dateModified": UPDATED},
+        person, *works]}
     return json.dumps(graph, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
+# ---------------------------------------------------------------- hosting
+def vercel_config() -> dict:
+    """vercel.json is generated so that the domain stays written in one place only (data/site.json)."""
+    def header(key: str, value: str) -> dict:
+        return {"key": key, "value": value}
+
+    def rule(source: str, *headers: dict) -> dict:
+        return {"source": source, "headers": list(headers)}
+
+    def page(lang: str) -> dict:
+        return rule(path_for(lang), header("Cache-Control", "public, max-age=0, must-revalidate"), header("Vary", "Accept"),
+                    header("Link", f'<{md_path(lang)}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="alternate"; type="text/plain"'))
+
+    def markdown(lang: str) -> dict:
+        return rule(md_path(lang), header("Content-Type", "text/markdown; charset=utf-8"),
+                    header("Link", f'<{DOMAIN}{path_for(lang)}>; rel="canonical"'))
+
+    forever = header("Cache-Control", "public, max-age=31536000, immutable")
+    redirects = [{"source": "/:path*", "has": [{"type": "host", "value": host}], "destination": DOMAIN + "/:path*", "permanent": True}
+                 for host in SITE["old_hosts"]]
+    redirects += [{"source": s, "destination": "/", "permanent": True} for s in ("/en", "/en/")]
+    return {
+        "$schema": "https://openapi.vercel.sh/vercel.json",
+        "framework": None, "buildCommand": None, "installCommand": None,
+        "outputDirectory": "public", "cleanUrls": True, "trailingSlash": True,
+        "redirects": redirects,
+        "headers": [
+            rule("/(.*)", header("X-Content-Type-Options", "nosniff"), header("Referrer-Policy", "strict-origin-when-cross-origin"),
+                 header("X-Frame-Options", "DENY"), header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")),
+            *[page(lang) for lang in LANGS],
+            rule("/fonts/(.*)", forever),
+            rule("/(styles\\.css|site\\.js)", forever),
+            rule("/(img|cv|kit|certificates)/(.*)", header("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400")),
+            *[markdown(lang) for lang in LANGS],
+            rule("/llms.txt", header("Content-Type", "text/plain; charset=utf-8")),
+            rule("/robots.txt", header("Content-Type", "text/plain; charset=utf-8")),
+            rule("/diego.json", header("Content-Type", "application/json; charset=utf-8")),
+        ],
+    }
 
 
 # ---------------------------------------------------------------- assets
@@ -491,7 +578,8 @@ def main() -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page_html(lang, v), encoding="utf-8")
     (PUBLIC / "404.html").write_text(not_found_html(v), encoding="utf-8")
-    agent_files.write_all(PUBLIC, SITE, C, TODAY, path_for, md_path, cv_path, KIT_ZIP, STUDENT_IDS)
+    agent_files.write_all(PUBLIC, SITE, C, UPDATED, path_for, md_path, cv_path, KIT_ZIP, STUDENT_IDS)
+    (ROOT / "vercel.json").write_text(json.dumps(vercel_config(), indent=2) + "\n", encoding="utf-8")
     print("built:", ", ".join(sorted(p.name for p in PUBLIC.iterdir() if p.is_file())))
 
 
