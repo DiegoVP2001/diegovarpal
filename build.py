@@ -418,7 +418,7 @@ def vercel_config() -> dict:
                     header("Link", f'<{DOMAIN}{path_for(lang)}>; rel="canonical"'))
 
     forever = header("Cache-Control", "public, max-age=31536000, immutable")
-    redirects = [{"source": "/:path*", "has": [{"type": "host", "value": host}], "destination": DOMAIN + "/:path*", "permanent": True}
+    redirects = [{"source": "/(.*)", "has": [{"type": "host", "value": host}], "destination": DOMAIN + "/$1", "permanent": True}
                  for host in SITE["old_hosts"]]
     redirects += [{"source": s, "destination": "/", "permanent": True} for s in ("/en", "/en/")]
     return {

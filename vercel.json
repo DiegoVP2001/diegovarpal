@@ -8,25 +8,25 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.diegovarpal.com"
         }
       ],
-      "destination": "https://diegovarpal.com/:path*",
+      "destination": "https://diegovarpal.com/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "diegovarpal.vercel.app"
         }
       ],
-      "destination": "https://diegovarpal.com/:path*",
+      "destination": "https://diegovarpal.com/$1",
       "permanent": true
     },
     {
