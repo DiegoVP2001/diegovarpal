@@ -2,7 +2,13 @@
 //   1. Any client that asks for Markdown (browsers never send "text/markdown").
 //   2. Known AI assistants, recognised by the name in their User-Agent.
 // Add "?form" to the address to get the normal page, so an agent with a browser can use the contact form.
-export const config = { matcher: ['/', '/es/'] };
+// It also notes visits from agents and search engines (see "record"). People's browsers are never noted.
+import site from './data/site.json' with { type: 'json' };
+
+// The two home pages, the files for agents and the downloads. Photos inside /kit/ are not included.
+export const config = {
+  matcher: ['/', '/es/', '/llms.txt', '/diego.md', '/es/diego.md', '/diego.json', '/cv/:file', '/kit/:file'],
+};
 
 // Search-engine indexers (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot...)
 // are left out on purpose: they decide how the site looks in search results.
@@ -13,11 +19,21 @@ export const ASSISTANTS = [
   'NotebookLM', 'DuckAssistBot', 'PhindBot', 'Amzn-User', 'amazon-QBusiness', 'YiyanBot',
   // vendors with no known on-demand name: only their declared collectors
   'GrokBot', 'xAI-Grok', 'DeepSeekBot', 'ChatGLM-Spider', 'DoubaoBot',
-].map((name) => name.toLowerCase());
+];
+
+// Collectors and search engines: noted, but they get the normal page.
+export const CRAWLERS = [
+  'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'meta-externalagent',
+  'CCBot', 'Bytespider', 'Amazonbot', 'Applebot', 'Googlebot', 'GoogleOther', 'bingbot', 'DuckDuckBot',
+];
+
+const findName = (names, userAgent) => {
+  const ua = userAgent.toLowerCase();
+  return names.find((name) => ua.includes(name.toLowerCase()));
+};
 
 export function isAssistant(userAgent) {
-  const ua = userAgent.toLowerCase();
-  return ASSISTANTS.some((name) => ua.includes(name));
+  return findName(ASSISTANTS, userAgent) !== undefined;
 }
 
 function quality(accept, type) {
@@ -28,15 +44,33 @@ function quality(accept, type) {
   return q ? Number(q.slice(2)) || 0 : 1;
 }
 
-export default function middleware(request) {
+// Sends one visit to the mailbox Worker, which adds the time and keeps: agent name, path, country.
+// No IP address. Does nothing without VISIT_KEY, and a failure never touches the response.
+function record(context, visit) {
+  const key = process.env.VISIT_KEY;
+  if (!key) return;
+  const sent = fetch(`${site.contact.api}/visit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+    body: JSON.stringify(visit),
+    signal: AbortSignal.timeout(3000),
+  }).catch(() => {});
+  context?.waitUntil?.(sent);
+}
+
+export default function middleware(request, context) {
   const url = new URL(request.url);
   const accept = request.headers.get('accept') || '';
   const markdown = quality(accept, 'text/markdown');
   const asksMarkdown = markdown > 0 && markdown >= quality(accept, 'text/html');
-  const assistant = isAssistant(request.headers.get('user-agent') || '');
+  const userAgent = request.headers.get('user-agent') || '';
+  const assistant = isAssistant(userAgent);
+  const agent = findName(ASSISTANTS, userAgent) || findName(CRAWLERS, userAgent) || (asksMarkdown ? 'asked-for-markdown' : null);
+  if (agent) record(context, { agent, path: url.pathname, country: request.headers.get('x-vercel-ip-country') || '' });
+  const home = url.pathname === '/' || url.pathname === '/es/';
 
   // Same as next() from @vercel/functions, without adding a package: serve the page as usual.
-  if (url.searchParams.has('form') || !(asksMarkdown || assistant)) {
+  if (!home || url.searchParams.has('form') || !(asksMarkdown || assistant)) {
     return new Response(null, { headers: { 'x-middleware-next': '1' } });
   }
 

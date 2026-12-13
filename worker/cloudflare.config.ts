@@ -15,6 +15,8 @@ export default {
       },
       DB: { type: "d1", name: "diegovarpal-contact", id: "d3db561b-530f-4b76-8440-9fb97d1b6d68" },
       TURNSTILE_SECRET: { type: "secret" },
+      // Shared with the site (Vercel variable of the same name), so only the site can note visits.
+      VISIT_KEY: { type: "secret" },
       TO_EMAIL: { type: "text", value: "diego010427@gmail.com" },
       FROM_EMAIL: { type: "text", value: "contacto@diegovarpal.com" },
       // Agents without the page: change to "false" and deploy again to close it.

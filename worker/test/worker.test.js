@@ -1,6 +1,7 @@
 // node --test   (no packages: the bindings are replaced by small fakes)
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/index.js';
 
 function setup(extra = {}) {
@@ -103,4 +104,33 @@ test('other sites get no CORS permission, and GET explains the mailbox', async (
   const info = await worker.fetch(new Request('https://contact.test/agent'), env);
   assert.equal(info.status, 200);
   assert.match((await info.json()).limit, /^8 /);
+});
+
+// A small D1 look-alike over a real SQLite in memory, so the SQL of the visit log really runs.
+function sqliteD1() {
+  const db = new DatabaseSync(':memory:');
+  const query = (sql, args = []) => ({
+    run: async () => db.prepare(sql.replace(/\?(\d)/g, ':p$1')).run(...(args.length ? [Object.fromEntries(args.map((v, i) => [`p${i + 1}`, v]))] : [])),
+    bind: (...values) => query(sql, values),
+  });
+  return { db, d1: { prepare: (sql) => query(sql) } };
+}
+
+test('a visit is kept with the key, without it the door does not exist, and old rows go', async () => {
+  const { db, d1 } = sqliteD1();
+  const { env, sent } = setup({ DB: d1, VISIT_KEY: 'secret' });
+  const visit = { agent: 'ClaudeBot', path: '/llms.txt', country: 'US', ip: '1.2.3.4' };
+  const auth = { authorization: 'Bearer secret' };
+
+  assert.equal((await worker.fetch(post('/visit', visit), env)).status, 404);
+  assert.equal((await worker.fetch(post('/visit', visit, { authorization: 'Bearer no' }), env)).status, 404);
+  assert.equal((await worker.fetch(post('/visit', visit, auth), { ...env, VISIT_KEY: undefined })).status, 404);
+  assert.equal((await worker.fetch(post('/visit', 'not json', auth), env)).status, 400);
+  assert.equal((await worker.fetch(post('/visit', visit, auth), env)).status, 204);
+
+  db.prepare("INSERT INTO visits VALUES (datetime('now', '-13 months'), 'old', '/', '')").run();
+  assert.equal((await worker.fetch(post('/visit', visit, auth), env)).status, 204);
+  const rows = db.prepare('SELECT agent, path, country FROM visits').all().map((r) => ({ ...r }));
+  assert.deepEqual(rows, [1, 2].map(() => ({ agent: 'ClaudeBot', path: '/llms.txt', country: 'US' })));
+  assert.equal(sent.length, 0);
 });

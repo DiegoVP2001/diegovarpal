@@ -2,6 +2,7 @@
 //   POST /message  the form on the site; needs a Turnstile token.
 //   POST /agent    AI agents, without the page; no captcha, so it is capped per day.
 //   GET  /agent    how to use it.
+//   POST /visit    the site notes a visit from an agent; needs the shared VISIT_KEY.
 // Every message goes to one verified address (env.TO_EMAIL) with Reply-To set to the sender.
 
 const LIMITS = { name: 80, email: 120, reason: 120, message: 4000 };
@@ -82,6 +83,22 @@ function send(env, f, fromAgent) {
   });
 }
 
+// One row per visit of an agent to the site. Rows older than a year are removed.
+async function saveVisit(env, request) {
+  if (!env.VISIT_KEY || request.headers.get('authorization') !== `Bearer ${env.VISIT_KEY}`) return 404;
+  let data;
+  try { data = JSON.parse((await request.text()).slice(0, 1000)); } catch { return 400; }
+  const agent = oneLine(data?.agent).slice(0, 40);
+  const path = oneLine(data?.path).slice(0, 200);
+  if (!agent || !path) return 400;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (at TEXT NOT NULL, agent TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL)').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS visits_at ON visits (at)').run();
+  await env.DB.prepare("INSERT INTO visits (at, agent, path, country) VALUES (datetime('now'), ?1, ?2, ?3)")
+    .bind(agent, path, oneLine(data.country).slice(0, 2)).run();
+  await env.DB.prepare("DELETE FROM visits WHERE at < datetime('now', '-12 months')").run();
+  return 204;
+}
+
 function help(env) {
   return {
     what: 'Send a message to Diego Vargas Palominos. It reaches his inbox and he replies to the email you give.',
@@ -103,6 +120,9 @@ export default {
 
     if (request.method === 'OPTIONS') return reply(env, origin, 204);
     if (request.method === 'GET' && (pathname === '/agent' || pathname === '/')) return reply(env, origin, 200, help(env));
+    if (pathname === '/visit' && request.method === 'POST') {
+      return new Response(null, { status: await saveVisit(env, request) });
+    }
     if (pathname !== '/message' && pathname !== '/agent') return reply(env, origin, 404, { ok: false, error: 'Not found.' });
     if (request.method !== 'POST') return reply(env, origin, 405, { ok: false, error: 'Use POST.' });
 
