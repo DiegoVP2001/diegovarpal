@@ -3,6 +3,7 @@
 //   POST /agent    AI agents, without the page; no captcha, so it is capped per day.
 //   GET  /agent    how to use it.
 //   POST /visit    the site notes a visit from an agent; needs the shared VISIT_KEY.
+//   GET  /visits   the visit log as CSV, read only; needs VISIT_READ_KEY.
 // Every message goes to one verified address (env.TO_EMAIL) with Reply-To set to the sender.
 
 const LIMITS = { name: 80, email: 120, reason: 120, message: 4000 };
@@ -99,6 +100,23 @@ async function saveVisit(env, request) {
   return 204;
 }
 
+const chileTime = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Santiago', dateStyle: 'short', timeStyle: 'medium' });
+const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
+
+// The whole log, oldest first. This key can only read it.
+async function exportVisits(env, request) {
+  if (!env.VISIT_READ_KEY || request.headers.get('authorization') !== `Bearer ${env.VISIT_READ_KEY}`) {
+    return new Response(null, { status: 404 });
+  }
+  // The table appears with the first visit; until then the file has only its header.
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (at TEXT NOT NULL, agent TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL)').run();
+  const { results } = await env.DB.prepare('SELECT at, agent, path, country FROM visits ORDER BY at').all();
+  const rows = results.map((r) => [chileTime.format(new Date(`${r.at.replace(' ', 'T')}Z`)), r.agent, r.path, r.country].map(cell).join(','));
+  return new Response(['fecha_chile,agente,ruta,pais', ...rows, ''].join('\n'), {
+    headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
 function help(env) {
   return {
     what: 'Send a message to Diego Vargas Palominos. It reaches his inbox and he replies to the email you give.',
@@ -120,6 +138,7 @@ export default {
 
     if (request.method === 'OPTIONS') return reply(env, origin, 204);
     if (request.method === 'GET' && (pathname === '/agent' || pathname === '/')) return reply(env, origin, 200, help(env));
+    if (pathname === '/visits' && request.method === 'GET') return exportVisits(env, request);
     if (pathname === '/visit' && request.method === 'POST') {
       return new Response(null, { status: await saveVisit(env, request) });
     }

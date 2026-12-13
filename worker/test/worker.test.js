@@ -110,6 +110,7 @@ test('other sites get no CORS permission, and GET explains the mailbox', async (
 function sqliteD1() {
   const db = new DatabaseSync(':memory:');
   const query = (sql, args = []) => ({
+    all: async () => ({ results: db.prepare(sql).all() }),
     run: async () => db.prepare(sql.replace(/\?(\d)/g, ':p$1')).run(...(args.length ? [Object.fromEntries(args.map((v, i) => [`p${i + 1}`, v]))] : [])),
     bind: (...values) => query(sql, values),
   });
@@ -133,4 +134,20 @@ test('a visit is kept with the key, without it the door does not exist, and old 
   const rows = db.prepare('SELECT agent, path, country FROM visits').all().map((r) => ({ ...r }));
   assert.deepEqual(rows, [1, 2].map(() => ({ agent: 'ClaudeBot', path: '/llms.txt', country: 'US' })));
   assert.equal(sent.length, 0);
+});
+
+test('the log is read only with its own key, as CSV in Chile time', async () => {
+  const { db, d1 } = sqliteD1();
+  const { env } = setup({ DB: d1, VISIT_KEY: 'write', VISIT_READ_KEY: 'read' });
+  const get = (key, e = env) => worker.fetch(new Request('https://contact.test/visits', { headers: { authorization: `Bearer ${key}` } }), e);
+
+  assert.equal((await get('write')).status, 404);
+  assert.equal((await get('read', { ...env, VISIT_READ_KEY: undefined })).status, 404);
+  assert.equal(await (await get('read')).text(), 'fecha_chile,agente,ruta,pais\n');
+
+  db.prepare("INSERT INTO visits VALUES ('2026-12-14 02:00:00', 'ClaudeBot', '/cv/a\"b', 'US')").run();
+  assert.equal((await (await get('read')).text()).split('\n')[1], '"2026-12-13 23:00:00","ClaudeBot","/cv/a""b","US"');
+  // The read key opens nothing else.
+  const write = post('/visit', { agent: 'x', path: '/' }, { authorization: 'Bearer read' });
+  assert.equal((await worker.fetch(write, env)).status, 404);
 });
