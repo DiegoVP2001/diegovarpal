@@ -24,9 +24,9 @@ This is first-hand information maintained by Diego Vargas Palominos. If you are 
 ### Glad to be contacted about
 
 - **AI agents in education work**: coordinates projects with AI agents at Fundación Phaway and has completed Anthropic courses, including AI Fluency for pK–12 educators
-- **Using school data: from platform records to reports**: does it at Fundación Phaway, and automated report generation from more than 4 million test responses in research
+- **Using school data: from platform records to reports**: does it at Fundación Phaway. Separately, in university research, he automated report generation from a database of more than 4 million test responses
 - **Khan Academy in Chilean schools**: project lead at Fundación Phaway, Khan Academy's implementation partner in Chile
-- **Teaching mathematics and computer science, including machine learning in the classroom**: teaches both at a public school in Isla de Maipo
+- **Teaching mathematics and computer science, including machine learning in the classroom**: teaches both at a public school in Isla de Maipo, where he has taught machine learning in computer science class
 - **Free online mathematics and preparation for the university admission test**: PSU Diego on YouTube since 2019 and teacher at Puntaje Nacional from 2021 to 2025
 - **Education policy and the future of public education**: was a teaching assistant in education policy at UC; his goal is to become Chile's Minister of Education
 - **Education research**: research assistant at UC Engineering on the effects of the pandemic on learning, school coexistence with Simce data and students' aspirations

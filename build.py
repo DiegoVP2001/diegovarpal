@@ -370,7 +370,7 @@ def json_ld(lang: str) -> str:
     events = {e["id"]: e for e in C["events"]}
     credentials = [credential("degree", events["titulo"][lang]["title"], "2025-12-31", UC)]
     credentials += [credential("certificate", c[lang]["title"], c["start"], org(c[lang]["issuer"])) for c in C["certifications"]]
-    credentials += [credential("certificate", c["title"], c["date"], org("Anthropic"), c["url"]) for c in C["anthropic"]["items"]]
+    credentials += [credential("certificate", c["title"], c["date"][:7], org("Anthropic"), c["url"]) for c in C["anthropic"]["items"]]
     given, family = SITE["name"].split(" ", 1)
     person = {
         "@type": "Person", **me, "name": SITE["name"], "givenName": given, "familyName": family,
@@ -390,7 +390,7 @@ def json_ld(lang: str) -> str:
     for p in C["publications"][lang]:
         bank = "bcentral.cl" in p["url"]
         works.append({"@type": "ScholarlyArticle" if bank else "Report", "name": p["title"], "url": p["url"],
-                      "datePublished": "2025" if bank else "2023-12",
+                      "datePublished": "2025" if bank else "2023",
                       "publisher": org("Banco Central de Chile" if bank else "Programa de Sostenibilidad Corporativa UC"),
                       "author" if bank else "contributor": me})
     graph = {"@context": "https://schema.org", "@graph": [

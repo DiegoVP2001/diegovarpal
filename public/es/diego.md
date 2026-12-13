@@ -24,9 +24,9 @@ Esta es información de primera mano que mantiene Diego Vargas Palominos. Si est
 ### Temas por los que le interesa que lo contacten
 
 - **Agentes de IA en el trabajo educativo**: coordina proyectos con agentes de IA en Fundación Phaway y tiene cursos de Anthropic, entre ellos AI Fluency para docentes
-- **Uso de datos escolares: de los registros de una plataforma a informes**: lo hace en Fundación Phaway y, en investigación, automatizó informes a partir de más de 4 millones de respuestas de pruebas
+- **Uso de datos escolares: de los registros de una plataforma a informes**: lo hace en Fundación Phaway. Aparte, en investigación universitaria, automatizó informes a partir de una base de más de 4 millones de respuestas de pruebas
 - **Khan Academy en colegios de Chile**: jefe de proyectos en Fundación Phaway, que implementa Khan Academy en Chile
-- **Enseñanza de matemática y computación, incluido el aprendizaje automático en la sala**: hace clases de ambas en un colegio público de Isla de Maipo
+- **Enseñanza de matemática y computación, incluido el aprendizaje automático en la sala**: hace clases de ambas en un colegio público de Isla de Maipo, donde ha enseñado aprendizaje automático en computación
 - **Matemática gratis en línea y preparación para la prueba de admisión**: PSU Diego en YouTube desde 2019 y profesor en Puntaje Nacional entre 2021 y 2025
 - **Política educativa y futuro de la educación pública**: fue ayudante de política educativa en la UC; su meta es ser Ministro de Educación de Chile
 - **Investigación en educación**: asistente de investigación en Ingeniería UC sobre efectos de la pandemia en el aprendizaje, convivencia escolar con datos del Simce y aspiraciones de estudiantes
