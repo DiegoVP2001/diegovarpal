@@ -269,8 +269,8 @@ def anthropic_html(lang: str) -> str:
            f'<span class="mc-n" aria-live="polite">1 / {len(items)}</span>'
            f'<button type="button" class="btn quiet" data-mc="1" aria-label="{esc(u["next"])}">→</button></div>')
     return (f'<div class="yr"><h3 class="year fixed">{esc(ym(items[-1]["date"][:7])[0])}</h3><div class="items">'
-            f'<article class="ev reveal anth"><div class="what"><h4>{esc(x["title"])}</h4><p>{esc(x["issuer"])}</p>'
-            f'<p class="x">{esc(x["detail"])}</p><ul class="courses">{"".join(rows)}</ul></div>'
+            f'<article class="ev reveal anth"><div class="what"><h4>{esc(x["title"])}</h4>'
+            f'<ul class="courses">{"".join(rows)}</ul></div>'
             f'<div class="mc"><div class="mc-view">{"".join(slides)}</div>{nav}</div></article></div></div>')
 
 
