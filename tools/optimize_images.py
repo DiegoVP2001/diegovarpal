@@ -20,7 +20,7 @@ BUILD = ROOT / ".build"
 SMALL_W = 800
 LARGE_MAX_W = 1920
 QUALITY = 80
-MAX_BYTES = 380 * 1024
+MAX_BYTES = 560 * 1024
 
 # Logos that come with a white background have a transparent version made in the design session.
 LOGO_TRANSPARENT = {
