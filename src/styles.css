@@ -252,7 +252,7 @@ html:not(.js) .mc-view { aspect-ratio: auto; }
 .mc-nav { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin-top: 6px; }
 .mc-nav .btn.quiet { min-width: 34px; }
 .mc-n { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-@media (min-width: 761px) and (max-width: 1040px) { .certs .ev.anth { grid-template-columns: minmax(0, 1fr) 200px; } .courses li { grid-template-columns: minmax(0, 1fr) auto; } .courses .course { grid-column: 1 / -1; } }
+@media (min-width: 761px) and (max-width: 1040px) { .certs .ev.anth { grid-template-columns: minmax(0, 1fr) 200px; } .courses li { column-gap: var(--s1); } .courses .cl { gap: var(--s1); } }
 @media (prefers-reduced-motion: reduce) { html.js .mc-slide, html.js .mc-slide.is-on { transition: none; } }
 @media (max-width: 760px) {
   .certs .ev.anth { grid-template-columns: minmax(0, 1fr); }
