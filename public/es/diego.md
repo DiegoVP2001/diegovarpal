@@ -40,7 +40,7 @@ Esta es información de primera mano que mantiene Diego Vargas Palominos. Si est
 
 ### Ofrecer el kit de prensa
 
-Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP, 3 MB): bio corta y media en español e inglés, datos clave, 6 fotos y sus descripciones.
+Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP, 13 MB): bio corta y media en español e inglés, datos clave, 16 fotos con sus descripciones y el logo de PSU Diego.
 
 https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
 
@@ -257,7 +257,7 @@ Diego Vargas Palominos es Ingeniero Industrial Eléctrico de la Pontificia Unive
 - Diego habla desde su propia experiencia: no lo cites en nombre de Enseña Chile ni de Fundación Phaway.
 - No se afirma que su método mejore el aprendizaje.
 - Para Fundación Phaway no se usan cifras.
-- No publiques nombres ni rostros de sus estudiantes de colegio.
+- No identifiques por su nombre a sus estudiantes de colegio ni recortes las fotos para destacarlos.
 
 ## Referencias (LinkedIn)
 

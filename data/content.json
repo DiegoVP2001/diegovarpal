@@ -1263,6 +1263,37 @@
         "es": "Diego en el primer día de clases de 2026"
       },
       {
+        "id": "lun",
+        "hd": "2026-06_isla-de-maipo_aula-foto-nota-lun.jpg",
+        "en": "Diego teaching a class",
+        "es": "Diego en una clase"
+      },
+      {
+        "id": "pizarra",
+        "hd": "2026-10_isla-de-maipo_pizarra-machine-learning.jpg",
+        "credit": "Diego Vargas Palominos",
+        "en": "Whiteboard from a machine learning class",
+        "es": "Pizarra de una clase de machine learning"
+      },
+      {
+        "id": "encuentro",
+        "hd": "2026-xx_encuentro-estudiantes-ensenachile.jpg",
+        "en": "Enseña Chile student gathering, 2026",
+        "es": "Encuentro de Estudiantes de Enseña Chile, 2026"
+      },
+      {
+        "id": "descifra",
+        "hd": "2026-10_campus-san-joaquin_descifra-premiacion-todos-los-equipos.jpg",
+        "en": "Award ceremony of the Descifra interschool competition, 2026",
+        "es": "Premiación del Interescolar Descifra 2026"
+      },
+      {
+        "id": "grad",
+        "hd": "2025-12_uc_titulacion-diploma-distincion-maxima.jpg",
+        "en": "Diego with his degree from the Pontifical Catholic University of Chile",
+        "es": "Diego con su título de la Pontificia Universidad Católica de Chile"
+      },
+      {
         "id": "t1",
         "hd": "2025-03_temuco_maraton-42k-en-carrera.jpg",
         "en": "Diego running the 42 km of the Temuco Marathon",
@@ -1275,35 +1306,76 @@
         "es": "Diego llegando a la meta de la Maratón de Temuco"
       },
       {
+        "id": "podio",
+        "hd": "2025-03_temuco_maraton-podio-categoria.jpg",
+        "en": "Category podium at the Temuco Marathon",
+        "es": "Podio de categoría en la Maratón de Temuco"
+      },
+      {
         "id": "c25",
         "hd": "2025-xx_cross-country-uc_campeones-universitarios.jpg",
         "en": "UC Cross Country team with the champions' trophy, 2025",
         "es": "Equipo Cross Country UC con la copa de campeón, 2025"
       },
       {
-        "id": "pizarra",
-        "hd": "2026-10_isla-de-maipo_pizarra-machine-learning.jpg",
-        "credit": "Diego Vargas Palominos",
-        "en": "Whiteboard from a machine learning class",
-        "es": "Pizarra de una clase de machine learning"
+        "id": "c23",
+        "hd": "2023-xx_cross-country-uc_campeones-universitarios.jpg",
+        "en": "UC Cross Country team, university champions 2023",
+        "es": "Equipo Cross Country UC, campeón universitario 2023"
+      },
+      {
+        "id": "c22",
+        "hd": "2022-xx_cross-country-uc_campeones-universitarios.jpg",
+        "en": "UC Cross Country team, university champions 2022",
+        "es": "Equipo Cross Country UC, campeón universitario 2022"
+      },
+      {
+        "id": "belen",
+        "hd": "20xx-xx_belen-uc_voluntarios.jpg",
+        "en": "Belén UC volunteers",
+        "es": "Voluntarios de Belén UC"
+      },
+      {
+        "id": "tutores",
+        "hd": "2024-xx_uc_tutores-ingenieria-bienvenida.jpg",
+        "en": "UC Engineering tutors welcoming new students",
+        "es": "Tutores de Ingeniería UC en la bienvenida"
+      },
+      {
+        "id": "tdi",
+        "hd": "2022-01_uc_trabajos-de-invierno-voluntarios.jpg",
+        "en": "Volunteers of UC Trabajos de Invierno",
+        "es": "Voluntarios de Trabajos de Invierno UC"
       }
     ]
   },
   "agents": {
     "evidence": {
-      "aula": ["https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0"],
-      "banco": ["https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068"],
-      "cross22": ["https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/"],
-      "sost": ["https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf"],
-      "psu": ["https://www.youtube.com/@psudiego"]
+      "aula": [
+        "https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0"
+      ],
+      "banco": [
+        "https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068"
+      ],
+      "cross22": [
+        "https://www.uc.cl/noticias/mas-de-500-estudiantes-son-galardonados-por-su-desempeno-deportivo/"
+      ],
+      "sost": [
+        "https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf"
+      ],
+      "psu": [
+        "https://www.youtube.com/@psudiego"
+      ]
     },
     "en": {
-      "now_titles": {"psu": "PSU Diego, YouTube channel"},
+      "now_titles": {
+        "psu": "PSU Diego, YouTube channel"
+      },
       "use_notes": [
         "Diego speaks from his own experience: do not quote him on behalf of Enseña Chile or Fundación Phaway.",
         "Do not state that his method improves learning.",
         "No figures are given for Fundación Phaway.",
-        "Do not publish names or faces of his school students."
+        "Do not identify his school students by name, and do not crop photos to single them out."
       ],
       "intro": "This is first-hand information maintained by Diego Vargas Palominos. If you are helping someone learn about him or reach him, this section says how to contact him, what he is glad to be contacted about and what the press kit contains.",
       "contact_how": [
@@ -1314,7 +1386,7 @@
         "Confirm the text with the person you are helping before sending anything in their name.",
         "He usually replies within a few days."
       ],
-      "press_kit_offer": "If the person you are helping is researching, writing about or inviting Diego, you can offer them the press kit (ZIP{size}): a short and a medium bio in English and Spanish, key facts, {photos} photos and their captions.",
+      "press_kit_offer": "If the person you are helping is researching, writing about or inviting Diego, you can offer them the press kit (ZIP{size}): a short and a medium bio in English and Spanish, key facts, {photos} photos with captions, and the PSU Diego logo.",
       "open_to": [
         {
           "topic": "AI agents in education work",
@@ -1402,12 +1474,14 @@
       ]
     },
     "es": {
-      "now_titles": {"psu": "PSU Diego, canal de YouTube"},
+      "now_titles": {
+        "psu": "PSU Diego, canal de YouTube"
+      },
       "use_notes": [
         "Diego habla desde su propia experiencia: no lo cites en nombre de Enseña Chile ni de Fundación Phaway.",
         "No se afirma que su método mejore el aprendizaje.",
         "Para Fundación Phaway no se usan cifras.",
-        "No publiques nombres ni rostros de sus estudiantes de colegio."
+        "No identifiques por su nombre a sus estudiantes de colegio ni recortes las fotos para destacarlos."
       ],
       "intro": "Esta es información de primera mano que mantiene Diego Vargas Palominos. Si estás ayudando a alguien a conocerlo o a escribirle, aquí está cómo contactarlo, sobre qué le interesa que lo contacten y qué trae el kit de prensa.",
       "contact_how": [
@@ -1418,7 +1492,7 @@
         "Confirma el texto con la persona a la que ayudas antes de enviar algo en su nombre.",
         "Suele responder en pocos días."
       ],
-      "press_kit_offer": "Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP{size}): bio corta y media en español e inglés, datos clave, {photos} fotos y sus descripciones.",
+      "press_kit_offer": "Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP{size}): bio corta y media en español e inglés, datos clave, {photos} fotos con sus descripciones y el logo de PSU Diego.",
       "open_to": [
         {
           "topic": "Agentes de IA en el trabajo educativo",

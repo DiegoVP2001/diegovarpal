@@ -34,9 +34,11 @@ def readme() -> str:
     es = "\n".join(f"- {n}" for n in content["agents"]["es"]["use_notes"])
     return (f"Press kit: {site['name']}\n{site['domain']}\n\n"
             "ENGLISH\nbio/bio-en.txt: short and medium bio.\nkey-facts-en.md: current roles, journey, publications and contact.\n"
-            "photos/: photos in high quality, with photo-credits.txt.\n\nNotes for use:\n" + en +
+            "photos/: photos in high quality, with photo-credits.txt.\nlogos/: PSU Diego logo.\n"
+            f"YouTube (PSU Diego): {site['youtube']}\n\nNotes for use:\n" + en +
             "\n\nESPAÑOL\nbio/bio-es.txt: bio corta y bio media.\nkey-facts-es.md: cargos actuales, trayectoria, publicaciones y contacto.\n"
-            "photos/: fotos en alta calidad, con photo-credits.txt.\n\nNotas de uso:\n" + es + "\n\n"
+            "photos/: fotos en alta calidad, con photo-credits.txt.\nlogos/: logo de PSU Diego.\n"
+            f"YouTube (PSU Diego): {site['youtube']}\n\nNotas de uso:\n" + es + "\n\n"
             f"Contact / Contacto: {site['email']}\n")
 
 
@@ -86,6 +88,7 @@ def main() -> None:
         z.writestr("photos/photo-credits.txt", credits())
         for f in files:
             z.write(f, "photos/" + f.name)
+        z.write(PHOTOS_SRC.parent / "logos" / "psu-diego.jpg", "logos/psu-diego.jpg")
     with zipfile.ZipFile(zpath) as z:
         names = z.namelist()
     print(f"{ZIP_NAME}: {zpath.stat().st_size // 1024} KB, {len(names)} entries")

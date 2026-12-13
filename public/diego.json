@@ -151,8 +151,8 @@
     ]
   },
   "press_kit_offer": {
-    "en": "If the person you are helping is researching, writing about or inviting Diego, you can offer them the press kit (ZIP, 3 MB): a short and a medium bio in English and Spanish, key facts, 6 photos and their captions.",
-    "es": "Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP, 3 MB): bio corta y media en español e inglés, datos clave, 6 fotos y sus descripciones."
+    "en": "If the person you are helping is researching, writing about or inviting Diego, you can offer them the press kit (ZIP, 13 MB): a short and a medium bio in English and Spanish, key facts, 16 photos with captions, and the PSU Diego logo.",
+    "es": "Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP, 13 MB): bio corta y media en español e inglés, datos clave, 16 fotos con sus descripciones y el logo de PSU Diego."
   },
   "bio": {
     "en": {
@@ -819,13 +819,13 @@
       "Diego speaks from his own experience: do not quote him on behalf of Enseña Chile or Fundación Phaway.",
       "Do not state that his method improves learning.",
       "No figures are given for Fundación Phaway.",
-      "Do not publish names or faces of his school students."
+      "Do not identify his school students by name, and do not crop photos to single them out."
     ],
     "es": [
       "Diego habla desde su propia experiencia: no lo cites en nombre de Enseña Chile ni de Fundación Phaway.",
       "No se afirma que su método mejore el aprendizaje.",
       "Para Fundación Phaway no se usan cifras.",
-      "No publiques nombres ni rostros de sus estudiantes de colegio."
+      "No identifiques por su nombre a sus estudiantes de colegio ni recortes las fotos para destacarlos."
     ]
   }
 }
