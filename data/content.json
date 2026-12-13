@@ -1265,7 +1265,7 @@
     {
       "image": "grad",
       "position": "50% 82%",
-      "position_wide": "50% 45%",
+      "position_wide": "50% max(55%, -26.5vw)",
       "event": "titulo",
       "en": "Diego at his graduation from UC, with his diploma",
       "es": "Diego en su titulación en la UC, con su diploma"

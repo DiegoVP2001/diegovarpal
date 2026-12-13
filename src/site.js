@@ -185,6 +185,18 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { spy(); ticking = false; }); } }, { passive: true });
   spy();
 
+  /* ---------- Phone and tablet menu ---------- */
+  (function menu() {
+    var b = $('menuBtn');
+    if (!b) return;
+    function set(open) { header.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    function isOpen() { return header.classList.contains('menu-open'); }
+    b.onclick = function () { set(!isOpen()); };
+    document.addEventListener('click', function (e) { if (isOpen() && (!header.contains(e.target) || e.target.closest('#nav a, .name'))) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { set(false); b.focus(); } });
+    header.addEventListener('focusout', function (e) { if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) set(false); });
+  })();
+
   /* ---------- Change of language: same milestone, same view, same draft ----------
      Both pages are built from the same data, so the n-th block in one is the n-th block in the other.
      The state lives in this tab only and is erased as soon as it is read. */

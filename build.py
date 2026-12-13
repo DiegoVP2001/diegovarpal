@@ -560,6 +560,7 @@ def page_html(lang: str, v: dict) -> str:
 <a class="name" href="#{ANCHORS[lang]["inicio"]}">{esc(SITE["name"])}</a>
 <nav aria-label="{esc(u["nav_label"])}" id="nav">{nav}</nav>
 <a class="lang" id="langBtn" href="{path_for(alt)}" hreflang="{"en" if alt == "en" else "es-CL"}" lang="{"en" if alt == "en" else "es"}" aria-label="{esc(u["switch_label"])}">{lang_btn}</a>
+<button type="button" class="menu-btn js-only" id="menuBtn" aria-expanded="false" aria-controls="nav">{"Menu" if lang == "en" else "Menú"}</button>
 </div></header>
 <main id="main">
 {hero}
