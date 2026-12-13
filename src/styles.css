@@ -191,7 +191,7 @@ h2 { font: var(--hw) clamp(2.6rem, 5.4vw, 4rem)/1 var(--f-head); }
 /* the divider spans the whole width, as in Journey and Certifications; the text stays on the content column */
 .rows .row { padding-left: calc(var(--rail) + var(--gap)); }
 .row a { font-weight: 600; }
-#prensa > .wrap > div { border-top: 1px solid var(--line); padding-top: var(--s3); }
+#press > .wrap > div, #prensa > .wrap > div { border-top: 1px solid var(--line); padding-top: var(--s3); }
 .row p { color: var(--muted); max-width: 40ch; }
 .certs { --rail: 136px; }
 .certs .year { font-size: clamp(2rem, 3.2vw, 2.4rem); }

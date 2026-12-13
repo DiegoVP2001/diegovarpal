@@ -107,13 +107,26 @@
   var navLinks = all('#nav a');
   var langBtn = $('langBtn');
   var langBase = langBtn ? langBtn.getAttribute('href').split('#')[0] : '';
-  var sections = ['trayectoria', 'publicaciones', 'certificaciones', 'prensa', 'contacto'];
+  /* section addresses follow the language of the page */
+  var anchors = {
+    en: ['journey', 'publications', 'certifications', 'press', 'contact'],
+    es: ['trayectoria', 'publicaciones', 'certificaciones', 'prensa', 'contacto']
+  };
+  var here = document.documentElement.lang === 'en' ? 'en' : 'es';
+  var there = here === 'en' ? 'es' : 'en';
+  var sections = anchors[here];
+  /* a link written with the other language's name (old links such as /#prensa) still arrives */
+  var other = anchors[there].indexOf(location.hash.slice(1));
+  if (other > -1) {
+    history.replaceState(null, '', '#' + sections[other]);
+    $(sections[other]).scrollIntoView();
+  }
   function spy() {
     if (header) header.classList.toggle('scrolled', window.scrollY > 40);
     var cur = '';
     sections.forEach(function (id) { var s = $(id); if (s && s.getBoundingClientRect().top <= (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 120) + 8) cur = id; });
     navLinks.forEach(function (a) { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    if (langBtn) langBtn.setAttribute('href', langBase + (cur ? '#' + cur : ''));
+    if (langBtn) langBtn.setAttribute('href', langBase + (cur ? '#' + anchors[there][sections.indexOf(cur)] : ''));
   }
   var ticking = false;
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { spy(); ticking = false; }); } }, { passive: true });

@@ -33,6 +33,11 @@ STUDENTS = SITE["student_photos"]
 STUDENT_IDS = set() if STUDENTS["include"] else set(STUDENTS["ids"])
 LOGO_SOLID = {"psu", "ka"}  # keep their own colors; all other logos are shown as white silhouettes
 SECTIONS = ["trayectoria", "publicaciones", "certificaciones", "prensa", "contacto"]
+# The address of each section is written in the language of the page (/#press, /es/#prensa).
+ANCHORS = {
+    "en": dict(zip(["inicio", *SECTIONS], ["home", "journey", "publications", "certifications", "press", "contact"])),
+    "es": {s: s for s in ["inicio", *SECTIONS]},
+}
 KIT_ZIP = "/kit/diego-vargas-palominos-press-kit.zip"
 UC = {"@type": "CollegeOrUniversity", "name": "Pontificia Universidad Católica de Chile", "url": "https://www.uc.cl"}
 
@@ -246,7 +251,7 @@ def hero_html(lang: str) -> tuple:
     def p_html(p):
         return f'<p{(" class=" + chr(34) + p["cls"] + chr(34)) if p["cls"] else ""}>{rich(p["text"])}</p>'
 
-    hero = ('<section id="inicio" class="hero hero-sangre">'
+    hero = ('<section id="{ANCHORS[lang]["inicio"]}" class="hero hero-sangre">'
             f'<div class="hs-bg" role="group" aria-roledescription="carousel" aria-label="{esc(u["carousel_label"])}">'
             + "".join(figs) +
             '<div class="ctl"><button type="button" class="btn js-only" data-a="pp"></button></div></div>'
@@ -542,21 +547,21 @@ def page_html(lang: str, v: dict) -> str:
 <body class="has-hero">
 <a class="skip" href="#main">{esc(u["skip"])}</a>
 <header class="top"><div class="wrap">
-<a class="name" href="#inicio">{esc(SITE["name"])}</a>
+<a class="name" href="#{ANCHORS[lang]["inicio"]}">{esc(SITE["name"])}</a>
 <nav aria-label="{esc(u["nav_label"])}" id="nav">{nav}</nav>
 <a class="lang" id="langBtn" href="{path_for(alt)}" hreflang="{"en" if alt == "en" else "es-CL"}" lang="{"en" if alt == "en" else "es"}" aria-label="{esc(u["switch_label"])}">{lang_btn}</a>
 </div></header>
 <main id="main">
 {hero}
 {more}
-<section id="trayectoria"><div class="wrap">
+<section id="{ANCHORS[lang]["trayectoria"]}"><div class="wrap">
 <div class="head reveal"><h2>{esc(u["journey"])}</h2><div class="bar"><button type="button" class="btn quiet js-only" id="toggleView">{esc(u["show_all"])}</button></div></div>
 <div id="tl" data-view="summary">{journey_html(lang)}<p class="small indent tools only-full">{esc(u["tools"])}</p></div>
 </div></section>
-<section id="publicaciones"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div><p class="small indent orcid"><a href="{esc(SITE["orcid"])}" target="_blank" rel="noopener">ORCID<span aria-hidden="true">&nbsp;↗</span></a></p></div></section>
-<section id="certificaciones"><div class="wrap"><h2 class="reveal">{esc(u["certifications"])}</h2><div class="certs">{certs_html(lang)}</div></div></section>
-<section id="prensa"><div class="wrap"><h2 class="reveal">{esc(u["press"])}</h2><div>{press_html(lang)}</div></div></section>
-<section id="contacto"><div class="wrap"><div class="ct reveal">{contact_html(lang)}</div></div></section>
+<section id="{ANCHORS[lang]["publicaciones"]}"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div><p class="small indent orcid"><a href="{esc(SITE["orcid"])}" target="_blank" rel="noopener">ORCID<span aria-hidden="true">&nbsp;↗</span></a></p></div></section>
+<section id="{ANCHORS[lang]["certificaciones"]}"><div class="wrap"><h2 class="reveal">{esc(u["certifications"])}</h2><div class="certs">{certs_html(lang)}</div></div></section>
+<section id="{ANCHORS[lang]["prensa"]}"><div class="wrap"><h2 class="reveal">{esc(u["press"])}</h2><div>{press_html(lang)}</div></div></section>
+<section id="{ANCHORS[lang]["contacto"]}"><div class="wrap"><div class="ct reveal">{contact_html(lang)}</div></div></section>
 </main>
 <footer><div class="wrap">{footer_html(lang)}</div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="{esc(u["photo_alt"])}"><div id="lbbox"></div><button class="btn" type="button" id="lbx">{esc(u["close_photo"])}</button></div>

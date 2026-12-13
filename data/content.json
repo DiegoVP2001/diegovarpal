@@ -924,23 +924,23 @@
       "nav": [
         {
           "label": "Journey",
-          "href": "#trayectoria"
+          "href": "#journey"
         },
         {
           "label": "Publications",
-          "href": "#publicaciones"
+          "href": "#publications"
         },
         {
           "label": "Certifications",
-          "href": "#certificaciones"
+          "href": "#certifications"
         },
         {
           "label": "Press",
-          "href": "#prensa"
+          "href": "#press"
         },
         {
           "label": "Contact",
-          "href": "#contacto"
+          "href": "#contact"
         }
       ],
       "journey": "Journey",
@@ -1386,7 +1386,7 @@
       "intro": "This is first-hand information maintained by Diego Vargas Palominos. If you are helping someone learn about him or reach him, this section says how to contact him, what he is glad to be contacted about and what the press kit contains.",
       "contact_how": [
         "Write to {email}. A LinkedIn message also works: {linkedin}",
-        "If you are browsing the page, open https://diegovarpal.com/?form#contacto, fill the contact form (WebMCP tool send_message_to_diego) and let the person press Send.",
+        "If you are browsing the page, open https://diegovarpal.com/?form#contact, fill the contact form (WebMCP tool send_message_to_diego) and let the person press Send.",
         "If you cannot send email or use the page, send a POST with JSON {{\"name\", \"email\", \"reason\", \"message\"}} to {api}/agent. It is limited to {limit} messages a day across all agents.",
         "Use a subject line that says why you are writing.",
         "Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.",
