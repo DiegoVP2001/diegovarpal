@@ -418,7 +418,7 @@ def page_html(lang: str, v: dict) -> str:
 {hero}
 {more}
 <section id="trayectoria"><div class="wrap">
-<div class="head reveal"><h2>{esc(u["journey"])}</h2><div class="bar"><span class="count" id="tlCount" aria-live="polite">{esc(u["showing"].format(n=summary_n, t=total_n))}</span><button type="button" class="btn js-only" id="toggleView">{esc(u["show_all"])}</button></div></div>
+<div class="head reveal"><h2>{esc(u["journey"])}</h2><div class="bar"><button type="button" class="btn quiet js-only" id="toggleView">{esc(u["show_all"])}</button></div></div>
 <div id="tl" data-view="summary">{journey_html(lang)}<p class="small indent tools only-full">{esc(u["tools"])}</p></div>
 </div></section>
 <section id="publicaciones"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows indent">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div></div></section>

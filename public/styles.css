@@ -105,7 +105,8 @@ section { padding: var(--s6) 0 var(--s3); }
 .head h2 { margin: 0; }
 h2 { font: var(--hw) clamp(2.6rem, 5.4vw, 4rem)/1 var(--f-head); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); }
-.bar .count { font-size: .875rem; color: var(--muted); }
+.btn.quiet { min-height: 34px; padding: 0 12px; border-width: 1px; border-color: var(--line); background: transparent; color: var(--muted); font-size: .8125rem; font-weight: 500; }
+.btn.quiet:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
 .indent { margin-left: calc(var(--rail) + var(--gap)); }
 
 /* ---------- Hero: full-bleed photo carousel ---------- */
@@ -130,7 +131,7 @@ h2 { font: var(--hw) clamp(2.6rem, 5.4vw, 4rem)/1 var(--f-head); }
 .hero-sangre p { color: #fff; }
 .hero-sangre .p1 { max-width: 44ch; text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
 /* the goal is highlighted: an accent block behind the text */
-.hero-sangre .meta { max-width: none; margin: var(--s2) 0 0; font-size: clamp(1.5rem, 3vw, 2.2rem); background: var(--accent); color: var(--on-accent); display: inline; padding: 2px 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.5; text-shadow: none; }
+.hero-sangre .meta { max-width: none; margin: var(--s2) 0 0; font-size: clamp(1.5rem, 2.5vw, 1.75rem); background: var(--accent); color: var(--on-accent); display: inline; padding: 2px 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.5; text-shadow: none; }
 .hs-rest { padding-top: var(--s5); }
 .hs-rest p { max-width: 60ch; margin-bottom: var(--s2); }
 .hs-rest .txt { max-width: 760px; }

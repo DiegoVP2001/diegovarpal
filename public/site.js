@@ -65,12 +65,11 @@
 
   /* ---------- Journey: summary <-> full CV ---------- */
   (function journey() {
-    var tl = $('tl'), btn = $('toggleView'), count = $('tlCount');
+    var tl = $('tl'), btn = $('toggleView');
     if (!tl || !btn) return;
     function render() {
       var full = tl.getAttribute('data-view') === 'full';
       btn.textContent = full ? I.show_summary : I.show_all;
-      count.textContent = I.showing.replace('{n}', full ? I.total : I.summary_total).replace('{t}', I.total);
     }
     btn.onclick = function () { tl.setAttribute('data-view', tl.getAttribute('data-view') === 'full' ? 'summary' : 'full'); render(); };
     render();
