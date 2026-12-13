@@ -192,7 +192,9 @@
     function set(open) { header.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
     function isOpen() { return header.classList.contains('menu-open'); }
     b.onclick = function () { set(!isOpen()); };
-    document.addEventListener('click', function (e) { if (isOpen() && (!header.contains(e.target) || e.target.closest('#nav a, .name'))) set(false); });
+    /* pointerdown for «outside»: Safari on iPhone does not always send a click from non-interactive areas */
+    document.addEventListener('pointerdown', function (e) { if (isOpen() && !header.contains(e.target)) set(false); });
+    header.addEventListener('click', function (e) { if (e.target.closest('#nav a, .name')) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { set(false); b.focus(); } });
     header.addEventListener('focusout', function (e) { if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) set(false); });
   })();
