@@ -241,7 +241,7 @@ Idiomas y herramientas: Idiomas: español (nativo) e inglés (TOEIC 960/990). He
 
 ## Kit de prensa
 
-- Kit de prensa (ZIP: bios, datos clave y fotos): https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
+- Kit de prensa (ZIP: bios, datos clave, fotos y el logo de PSU Diego): https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
 - CV de una página (PDF): https://diegovarpal.com/cv/diego-vargas-palominos-cv-es.pdf
 
 ### Bio corta

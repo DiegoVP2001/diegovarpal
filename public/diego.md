@@ -241,7 +241,7 @@ Languages and tools: Languages: Spanish (native) and English (TOEIC 960/990). To
 
 ## Press kit
 
-- Press kit (ZIP: bios, key facts and photos): https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
+- Press kit (ZIP: bios, key facts, photos and the PSU Diego logo): https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip
 - One-page CV (PDF): https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf
 
 ### Short bio
