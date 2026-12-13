@@ -517,6 +517,7 @@ def head_html(lang: str, v: dict, first_slide: dict | None) -> str:
 <meta property="og:locale:alternate" content="{"es_CL" if lang == "en" else "en_US"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/public-sans-latin.woff2" crossorigin>
@@ -582,6 +583,7 @@ def not_found_html(v: dict) -> str:
 <title>{esc(en["not_found_title"])} · {esc(SITE["name"])}</title>
 <meta name="theme-color" content="#0e1013">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css?v={v["css"]}">
 </head>
 <body>

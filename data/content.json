@@ -877,7 +877,7 @@
     "en": [
       {
         "cls": "p1 hi",
-        "text": "Hi :)"
+        "text": "Hi :D"
       },
       {
         "cls": "p1",
@@ -899,7 +899,7 @@
     "es": [
       {
         "cls": "p1 hi",
-        "text": "Hola :)"
+        "text": "Hola :D"
       },
       {
         "cls": "p1",
@@ -965,7 +965,7 @@
       "kit_zip": "Download kit (.zip)",
       "kit_folder": "Open shared folder",
       "contact_title": "Let's keep in touch",
-      "contact_text": "If you would like to talk about anything at all, please do not hesitate to write to me, I would be happy to chat.",
+      "contact_text": "If you would like to talk about anything at all, please do not hesitate to write to me, I would be happy to chat :)",
       "form_name": "Your name",
       "form_email": "Your email",
       "form_message": "Message",
@@ -1054,7 +1054,7 @@
       "kit_zip": "Descargar kit (.zip)",
       "kit_folder": "Abrir carpeta compartida",
       "contact_title": "Mantengamos contacto",
-      "contact_text": "Si te interesa conversar de lo que sea, por favor no dudes en escribirme, feliz de responderte.",
+      "contact_text": "Si te interesa conversar de lo que sea, por favor no dudes en escribirme, feliz de responderte :)",
       "form_name": "Tu nombre",
       "form_email": "Tu correo",
       "form_message": "Mensaje",
