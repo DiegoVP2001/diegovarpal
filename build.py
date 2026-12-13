@@ -332,7 +332,7 @@ def contact_html(lang: str) -> str:
     mailto = f'mailto:{SITE["email"]}?subject={url_quote(u["mail_subject"])}&body={url_quote(u["mail_default"])}'
     return (f'<h2>{esc(u["contact"])}</h2><p class="lead">{esc(u["contact_text"])}</p>'
             f'<div class="ct-links"><p><span class="lbl">{esc(u["email_label"])}</span><a href="mailto:{esc(SITE["email"])}">{esc(SITE["email"])}</a></p>'
-            f'<p><a class="btn primary" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true"> ↗</span></a></p>'
+            f'<p><a class="tap" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true"> ↗</span></a></p>'
             f'<p><a class="tap" href="{esc(SITE["orcid"])}" target="_blank" rel="noopener">ORCID<span aria-hidden="true"> ↗</span></a></p></div>'
             f'<form class="contact" id="cf" autocomplete="on" novalidate data-email="{esc(SITE["email"])}" data-subject="{esc(u["mail_subject"])}">'
             f'<div><label for="cn">{esc(u["form_name"])}</label><input type="text" id="cn" name="name" autocomplete="name"></div>'
@@ -534,7 +534,7 @@ def page_html(lang: str, v: dict) -> str:
 <div class="head reveal"><h2>{esc(u["journey"])}</h2><div class="bar"><button type="button" class="btn quiet js-only" id="toggleView">{esc(u["show_all"])}</button></div></div>
 <div id="tl" data-view="summary">{journey_html(lang)}<p class="small indent tools only-full">{esc(u["tools"])}</p></div>
 </div></section>
-<section id="publicaciones"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows indent">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div></div></section>
+<section id="publicaciones"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div></div></section>
 <section id="certificaciones"><div class="wrap"><h2 class="reveal">{esc(u["certifications"])}</h2><div class="certs">{certs_html(lang)}</div></div></section>
 <section id="prensa"><div class="wrap"><h2 class="reveal">{esc(u["press"])}</h2><div>{press_html(lang)}</div></div></section>
 <section id="contacto"><div class="wrap"><div class="ct reveal">{contact_html(lang)}</div></div></section>
