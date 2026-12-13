@@ -24,3 +24,7 @@ Las imágenes se leen de `../diseno/img/` y `../kit-de-prensa/fotos/` (carpeta d
 
 ## Reglas que el código hace cumplir
 Nunca RUT, teléfono, `firma.png` ni datos bancarios; la revisión de privacidad falla si aparecen o si un archivo es copia exacta de uno privado. Las fotos de los CV y del kit salen sin metadatos (GPS).
+
+## Contacto y agentes
+- `worker/`: buzón en Cloudflare (`contact.diegovarpal.com`) que envía el formulario y los mensajes directos de agentes. Ver `worker/README.md`.
+- `middleware.js`: entrega `diego.md` a quien pide Markdown y a asistentes conocidos; `?form` muestra la página normal.

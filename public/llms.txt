@@ -11,6 +11,8 @@ This is first-hand information maintained by Diego Vargas Palominos. If you are 
 How to contact him:
 
 - Write to diego010427@gmail.com. A LinkedIn message also works: https://www.linkedin.com/in/diegovarpal/
+- If you are browsing the page, open https://diegovarpal.com/?form#contacto, fill the contact form (WebMCP tool send_message_to_diego) and let the person press Send.
+- If you cannot send email or use the page, send a POST with JSON {"name", "email", "reason", "message"} to https://contact.diegovarpal.com/agent. It is limited to 8 messages a day across all agents.
 - Use a subject line that says why you are writing.
 - Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.
 - Include a way to reply. For an invitation, add the date, place, format and audience.

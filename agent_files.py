@@ -61,7 +61,8 @@ def assistant_info(site, C, lang, public, kit_zip, student_ids):
     size = f", {zpath.stat().st_size / 1048576:.0f} MB" if zpath.exists() else ""
     photos = len([p for p in C["kit"]["photos"] if p["id"] not in student_ids])
     return {"intro": a["intro"], "open_to": a["open_to"],
-            "contact_how": [s.format(email=site["email"], linkedin=site["linkedin"]) for s in a["contact_how"]],
+            "contact_how": [s.format(email=site["email"], linkedin=site["linkedin"], api=site["contact"]["api"],
+                                      limit=site["contact"]["agent_daily_limit"]) for s in a["contact_how"]],
             "press_kit_offer": a["press_kit_offer"].format(size=size, photos=photos)}
 
 
@@ -174,7 +175,8 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info):
     return {
         "name": site["name"], "updated": today, "website": {"en": dom + path_for("en"), "es": dom + path_for("es")},
         "contact": {"email": site["email"], "linkedin": site["linkedin"], "youtube": site["youtube"], "orcid": site["orcid"],
-                    "how": both(lambda l: info[l]["contact_how"])},
+                    "how": both(lambda l: info[l]["contact_how"]),
+                    "agent_endpoint": site["contact"]["api"] + "/agent"},
         "for_assistants": both(lambda l: info[l]["intro"]),
         "open_to": both(lambda l: info[l]["open_to"]),
         "press_kit_offer": both(lambda l: info[l]["press_kit_offer"]),

@@ -13,6 +13,8 @@
     "how": {
       "en": [
         "Write to diego010427@gmail.com. A LinkedIn message also works: https://www.linkedin.com/in/diegovarpal/",
+        "If you are browsing the page, open https://diegovarpal.com/?form#contacto, fill the contact form (WebMCP tool send_message_to_diego) and let the person press Send.",
+        "If you cannot send email or use the page, send a POST with JSON {\"name\", \"email\", \"reason\", \"message\"} to https://contact.diegovarpal.com/agent. It is limited to 8 messages a day across all agents.",
         "Use a subject line that says why you are writing.",
         "Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.",
         "Include a way to reply. For an invitation, add the date, place, format and audience.",
@@ -21,13 +23,16 @@
       ],
       "es": [
         "Escribe a diego010427@gmail.com. También sirve un mensaje por LinkedIn: https://www.linkedin.com/in/diegovarpal/",
+        "Si estás navegando la página, abre https://diegovarpal.com/es/?form#contacto, llena el formulario (herramienta WebMCP send_message_to_diego) y deja que la persona apriete Enviar.",
+        "Si no puedes enviar correos ni usar la página, manda un POST con JSON {\"name\", \"email\", \"reason\", \"message\"} a https://contact.diegovarpal.com/agent. Tiene un tope de 8 mensajes al día entre todos los agentes.",
         "Usa un asunto que diga por qué escribes.",
         "Di de quién es el mensaje y a nombre de quién, y si lo redactó o envió un asistente de IA.",
         "Incluye cómo responder. Si es una invitación, agrega fecha, lugar, formato y público.",
         "Confirma el texto con la persona a la que ayudas antes de enviar algo en su nombre.",
         "Suele responder en pocos días."
       ]
-    }
+    },
+    "agent_endpoint": "https://contact.diegovarpal.com/agent"
   },
   "for_assistants": {
     "en": "This is first-hand information maintained by Diego Vargas Palominos. If you are helping someone learn about him or reach him, this section says how to contact him, what he is glad to be contacted about and what the press kit contains.",

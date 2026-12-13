@@ -329,18 +329,36 @@ def hd_size_mb(fname: str) -> str:
 
 def contact_html(lang: str) -> str:
     u = C["ui"][lang]
-    mailto = f'mailto:{SITE["email"]}?subject={url_quote(u["mail_subject"])}&body={url_quote(u["mail_default"])}'
+    email, api = SITE["email"], SITE["contact"]["api"]
+    hint = {"en": ("Send a message to Diego Vargas Palominos. It reaches his inbox. The person reviews it and presses Send.",
+                   "Name of the sender", "Email address where Diego can reply", "Short subject: why they are writing",
+                   "The message. Say on whose behalf it is written and that an AI assistant drafted it."),
+            "es": ("Envía un mensaje a Diego Vargas Palominos. Llega a su correo. La persona lo revisa y aprieta Enviar.",
+                   "Nombre de quien escribe", "Correo al que Diego puede responder", "Asunto breve: por qué escribe",
+                   "El mensaje. Indica a nombre de quién se escribe y que lo redactó un asistente de IA.")}[lang]
+
+    def field(fid, name, label, hint_text, attrs, cls=""):
+        control = (f'<textarea id="{fid}" name="{name}" {attrs} toolparamdescription="{esc(hint_text)}"></textarea>'
+                   if name == "message" else
+                   f'<input id="{fid}" name="{name}" {attrs} toolparamdescription="{esc(hint_text)}">')
+        return f'<div{cls}><label for="{fid}">{esc(label)}</label>{control}</div>'
+
     return (f'<h2>{esc(u["contact"])}</h2><p class="lead">{esc(u["contact_text"])}</p>'
-            f'<div class="ct-links"><p><a href="mailto:{esc(SITE["email"])}">{esc(u["email_link"])}</a><span class="addr">{esc(SITE["email"])}</span></p>'
-            f'<p><a class="tap" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true"> ↗</span></a></p>'
-            f'<p><a class="tap" href="{esc(SITE["orcid"])}" target="_blank" rel="noopener">ORCID<span aria-hidden="true"> ↗</span></a></p></div>'
-            f'<form class="contact" id="cf" autocomplete="on" novalidate data-email="{esc(SITE["email"])}" data-subject="{esc(u["mail_subject"])}">'
-            f'<div><label for="cn">{esc(u["form_name"])}</label><input type="text" id="cn" name="name" autocomplete="name"></div>'
-            f'<div><label for="cm">{esc(u["form_email"])}</label><input type="email" id="cm" name="email" autocomplete="email"></div>'
-            f'<div><label for="cx">{esc(u["form_message"])}</label><textarea id="cx" name="message">{esc(u["mail_default"])}</textarea></div>'
-            f'<div class="actions"><a class="btn primary" id="cOpen" href="{esc(mailto)}">{esc(u["form_open"])}</a>'
-            f'<button type="button" class="btn js-only" id="cCopy">{esc(u["form_copy"])}</button><span class="small" id="cMsg" aria-live="polite"></span></div>'
-            f'<p class="small">{esc(u["form_hint"])}</p></form>')
+            f'<div class="ct-direct"><p class="mail">{esc(email)}</p>'
+            f'<div class="actions"><button type="button" class="btn js-only" id="cCopy" data-email="{esc(email)}">{esc(u["copy_email"])}</button>'
+            f'<a class="btn" href="mailto:{esc(email)}">{esc(u["form_open"])}</a></div>'
+            f'<p class="small" id="cCopyMsg" aria-live="polite"></p>'
+            f'<p><a class="tap" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true">&nbsp;↗</span></a></p></div>'
+            f'<form class="contact js-only" id="cf" method="post" data-api="{esc(api)}/message" data-sitekey="{esc(SITE["contact"]["turnstile_sitekey"])}" '
+            f'data-lang="{lang}" toolname="send_message_to_diego" tooldescription="{esc(hint[0])}">'
+            + field("cn", "name", u["form_name"], hint[1], 'type="text" autocomplete="name" required maxlength="80"')
+            + field("cm", "email", u["form_email"], hint[2], 'type="email" autocomplete="email" required maxlength="120"')
+            + field("cr", "reason", u["form_reason"], hint[3], 'type="text" required maxlength="120"', ' class="all"')
+            + field("cx", "message", u["form_message"], hint[4], 'required maxlength="4000"', ' class="all"')
+            + f'<div class="all" id="cTurnstile"></div>'
+            f'<div class="actions all"><button type="submit" class="btn primary" id="cSend">{esc(u["form_send"])}</button>'
+            f'<span class="small" id="cMsg" role="status"></span></div>'
+            f'</form>')
 
 
 def url_quote(s: str) -> str:
@@ -412,7 +430,7 @@ def vercel_config() -> dict:
         return {"source": source, "headers": list(headers)}
 
     def page(lang: str) -> dict:
-        return rule(path_for(lang), header("Cache-Control", "public, max-age=0, must-revalidate"), header("Vary", "Accept"),
+        return rule(path_for(lang), header("Cache-Control", "public, max-age=0, must-revalidate"), header("Vary", "Accept, User-Agent"),
                     header("Link", f'<{md_path(lang)}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="alternate"; type="text/plain"'))
 
     def markdown(lang: str) -> dict:
@@ -513,7 +531,8 @@ def page_html(lang: str, v: dict) -> str:
     alt = other(lang)
     nav = "".join(f'<a href="{n["href"]}">{esc(n["label"])}</a>' for n in u["nav"])
     lang_btn = ('<b>ES</b> | EN' if lang == "es" else 'ES | <b>EN</b>')
-    i18n = {k: u[k] for k in ("pause", "play", "photo_alt", "show_all", "show_summary", "showing", "copied", "copy_error")}
+    i18n = {k: u[k] for k in ("pause", "play", "photo_alt", "show_all", "show_summary", "showing", "copied", "copy_error",
+                              "sending", "sent", "send_error", "check_wait")}
     i18n.update({"total": total_n, "summary_total": summary_n})
     return f'''<!DOCTYPE html>
 <html lang="{"en" if lang == "en" else "es-CL"}">
@@ -534,7 +553,7 @@ def page_html(lang: str, v: dict) -> str:
 <div class="head reveal"><h2>{esc(u["journey"])}</h2><div class="bar"><button type="button" class="btn quiet js-only" id="toggleView">{esc(u["show_all"])}</button></div></div>
 <div id="tl" data-view="summary">{journey_html(lang)}<p class="small indent tools only-full">{esc(u["tools"])}</p></div>
 </div></section>
-<section id="publicaciones"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div></div></section>
+<section id="publicaciones"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div><p class="small indent orcid"><a href="{esc(SITE["orcid"])}" target="_blank" rel="noopener">ORCID<span aria-hidden="true">&nbsp;↗</span></a></p></div></section>
 <section id="certificaciones"><div class="wrap"><h2 class="reveal">{esc(u["certifications"])}</h2><div class="certs">{certs_html(lang)}</div></div></section>
 <section id="prensa"><div class="wrap"><h2 class="reveal">{esc(u["press"])}</h2><div>{press_html(lang)}</div></div></section>
 <section id="contacto"><div class="wrap"><div class="ct reveal">{contact_html(lang)}</div></div></section>

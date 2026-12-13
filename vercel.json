@@ -71,7 +71,7 @@
         },
         {
           "key": "Vary",
-          "value": "Accept"
+          "value": "Accept, User-Agent"
         },
         {
           "key": "Link",
@@ -88,7 +88,7 @@
         },
         {
           "key": "Vary",
-          "value": "Accept"
+          "value": "Accept, User-Agent"
         },
         {
           "key": "Link",

@@ -1,6 +1,6 @@
 /* Site behaviour. The content is already in the HTML; this file only adds interaction:
    hero carousel, photo viewer, journey summary/full toggle, reveal on scroll, header state,
-   language link that keeps the current section, contact mailto and copy buttons.
+   language link that keeps the current section, contact form and copy buttons.
    Strings come from <script type="application/json" id="i18n"> (built from data/content.json). */
 (function () {
   'use strict';
@@ -128,20 +128,80 @@
   var copyBio = $('copyBio');
   if (copyBio) copyBio.onclick = function () { copy($('bioTxt').textContent, $('bioMsg')); };
 
-  /* ---------- Contact: opens the email app with the message already written ---------- */
+  /* ---------- Contact: copy the address, and a form that sends through the mailbox Worker ---------- */
+  var cCopy = $('cCopy');
+  if (cCopy) cCopy.onclick = function () { copy(cCopy.getAttribute('data-email'), $('cCopyMsg')); };
+
   var cf = $('cf');
   if (cf) {
-    var email = cf.getAttribute('data-email'), subject = cf.getAttribute('data-subject');
-    var compose = function () {
-      var n = $('cn').value.trim(), m = $('cm').value.trim(), x = $('cx').value;
-      var body = x + (n || m ? '\n\n' + (n || '') + (m ? '\n' + m : '') : '');
-      $('cOpen').href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      return body;
+    var msg = $('cMsg'), btn = $('cSend'), widget = null, loading = null;
+    var mail = cCopy.getAttribute('data-email');
+    var token = '', waiting = null;
+
+    /* The anti-bot script is only requested once somebody starts using the form. */
+    var loadCheck = function () {
+      if (loading) return loading;
+      loading = new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        sc.onload = function () {
+          widget = window.turnstile.render('#cTurnstile', {
+            sitekey: cf.getAttribute('data-sitekey'), theme: 'dark', appearance: 'interaction-only',
+            language: cf.getAttribute('data-lang'),
+            callback: function (t) { token = t; if (waiting) waiting(t); },
+            'expired-callback': function () { token = ''; },
+            'error-callback': function () { if (waiting) waiting(''); }
+          });
+          resolve();
+        };
+        sc.onerror = function () { loading = null; reject(new Error('blocked')); };
+        document.head.appendChild(sc);
+      });
+      return loading;
     };
-    ['cn', 'cm', 'cx'].forEach(function (id) { $(id).oninput = compose; });
-    $('cCopy').onclick = function () { copy(email + '\n' + subject + '\n\n' + compose(), $('cMsg')); };
-    $('cOpen').onclick = compose;
-    cf.addEventListener('submit', function (e) { e.preventDefault(); });
-    compose();
+    var getToken = function () {
+      return loadCheck().then(function () {
+        if (token) return token;
+        return new Promise(function (resolve) {
+          var timer = setTimeout(function () { waiting = null; resolve(''); }, 60000);
+          waiting = function (t) { clearTimeout(timer); waiting = null; resolve(t); };
+        });
+      });
+    };
+    cf.addEventListener('focusin', function () { loadCheck().catch(function () {}); });
+
+    var deliver = function () {
+      var data = {};
+      ['name', 'email', 'reason', 'message'].forEach(function (k) { data[k] = cf.elements[k].value; });
+      btn.disabled = true;
+      msg.textContent = token ? I.sending : I.check_wait;
+      return getToken().then(function (t) {
+        if (!t) throw new Error('check');
+        data.token = t;
+        msg.textContent = I.sending;
+        return fetch(cf.getAttribute('data-api'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      }).then(function (res) {
+        if (!res.ok) throw new Error('status ' + res.status);
+        cf.reset();
+        msg.textContent = I.sent;
+        return I.sent;
+      }).catch(function () {
+        var fail = I.send_error + ' ' + mail + '.';
+        msg.textContent = fail;
+        return fail;
+      }).then(function (result) {
+        btn.disabled = false;
+        token = '';
+        if (widget !== null && window.turnstile) window.turnstile.reset(widget);
+        return result;
+      });
+    };
+    cf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      var result = deliver();
+      /* WebMCP: when an agent filled the form, hand it the outcome */
+      if (e.agentInvoked && e.respondWith) e.respondWith(result);
+    });
   }
 })();

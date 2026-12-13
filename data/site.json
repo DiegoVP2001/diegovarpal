@@ -10,6 +10,11 @@
   "default_language": "en",
   "languages": ["en", "es"],
   "kit_drive_url": "",
+  "contact": {
+    "api": "https://contact.diegovarpal.com",
+    "turnstile_sitekey": "0x4AAAAAAGt0GQsNDEL-TxrK",
+    "agent_daily_limit": 8
+  },
   "student_photos": {
     "ids": ["descifra", "encuentro", "lun"],
     "include": true,

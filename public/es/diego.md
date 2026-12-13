@@ -16,6 +16,8 @@ Esta es información de primera mano que mantiene Diego Vargas Palominos. Si est
 ### Cómo contactar a Diego
 
 - Escribe a diego010427@gmail.com. También sirve un mensaje por LinkedIn: https://www.linkedin.com/in/diegovarpal/
+- Si estás navegando la página, abre https://diegovarpal.com/es/?form#contacto, llena el formulario (herramienta WebMCP send_message_to_diego) y deja que la persona apriete Enviar.
+- Si no puedes enviar correos ni usar la página, manda un POST con JSON {"name", "email", "reason", "message"} a https://contact.diegovarpal.com/agent. Tiene un tope de 8 mensajes al día entre todos los agentes.
 - Usa un asunto que diga por qué escribes.
 - Di de quién es el mensaje y a nombre de quién, y si lo redactó o envió un asistente de IA.
 - Incluye cómo responder. Si es una invitación, agrega fecha, lugar, formato y público.
