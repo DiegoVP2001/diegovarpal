@@ -385,11 +385,13 @@ html:not(.js) .mc-view { aspect-ratio: auto; }
   html.js .name { min-width: 0; white-space: nowrap; }
   html.js .lang { flex: none; white-space: nowrap; padding: 0 8px; }
   html.js .menu-btn { display: inline-flex; flex: none; }
-  html.js header nav { display: none; }
-  html.js header.menu-open nav { display: flex; flex-direction: column; align-items: stretch; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 61px); overflow-y: auto; padding: var(--s1) var(--s2) var(--s2); background: var(--bg); border-bottom: 1px solid var(--line); }
-  html.js header.menu-open nav a { justify-content: flex-start; font-size: 1.1rem; }
+  /* closed: invisible and out of the tab order; it fades in and out */
+  html.js header nav { visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s linear .25s; display: flex; flex-direction: column; align-items: stretch; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 61px); overflow-y: auto; padding: var(--s1) var(--s2) var(--s2); background: var(--bg); border-bottom: 1px solid var(--line); }
+  html.js header.menu-open nav { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+  html.js header.top { transition: background-color .25s ease, border-color .25s ease; }
+  html.js header nav a { justify-content: flex-start; font-size: 1.1rem; }
   body.has-hero header.top.menu-open:not(.scrolled) { background: var(--bg); border-bottom-color: var(--line); }
-  body.has-hero header.top.menu-open:not(.scrolled) nav a { color: var(--ink); }
+  body.has-hero header.top:not(.scrolled) nav a { color: var(--ink); }
   body.has-hero header.top:not(.scrolled) .menu-btn { color: #fff; border-color: #fff; background: rgba(8, 10, 14, .35); }
   body.has-hero header.top.menu-open:not(.scrolled) .menu-btn { background: var(--bg); }
 }
@@ -402,6 +404,7 @@ html:not(.js) .mc-view { aspect-ratio: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.js header.top, html.js header nav, html.js header.menu-open nav { transition: none; }
   html { scroll-behavior: auto; }
 }
 
