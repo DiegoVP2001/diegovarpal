@@ -1178,7 +1178,7 @@
       "items": [
         "If you write through the form, I receive your name, email, reason and message. They reach my inbox and I use them only to reply. The site keeps no copy.",
         "To stop spam, Cloudflare checks that the form is not sent by a bot. AI agents can write to me directly, up to 8 messages a day.",
-        "I note visits from AI agents and search engines: date, agent name, page, country and the format it asked for. I do not keep the IP address, and I delete the record after 12 months. I do not note visits from people.",
+        "I note visits from AI agents and search engines: date, agent name, page, country and the format it asked for. I do not keep the IP address, and I do not note visits from people. The site's record is deleted after 12 months; I also keep a private copy to see how it changes over time.",
         "The site is hosted on Vercel, which keeps its own technical logs.",
         "If you want me to delete what you sent, write to diego010427@gmail.com."
       ]
@@ -1189,7 +1189,7 @@
       "items": [
         "Si me escribes por el formulario, recibo tu nombre, tu correo, el motivo y el mensaje. Me llegan a mi correo y los uso solo para responderte. El sitio no guarda una copia.",
         "Para frenar el spam, Cloudflare revisa que el formulario no lo envíe un bot. Los agentes de IA pueden escribirme directo, con un tope de 8 mensajes al día.",
-        "Anoto las visitas de agentes de IA y buscadores: fecha, nombre del agente, página, país y el formato que pidió. No guardo la IP y lo borro a los 12 meses. Las visitas de personas no las anoto.",
+        "Anoto las visitas de agentes de IA y buscadores: fecha, nombre del agente, página, país y el formato que pidió. No guardo la IP y las visitas de personas no las anoto. El registro del sitio se borra a los 12 meses; guardo además una copia privada para ver cómo evoluciona.",
         "El sitio está alojado en Vercel, que lleva sus propios registros técnicos.",
         "Si quieres que borre lo que me enviaste, escríbeme a diego010427@gmail.com."
       ]
