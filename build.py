@@ -331,7 +331,7 @@ def contact_html(lang: str) -> str:
     u = C["ui"][lang]
     mailto = f'mailto:{SITE["email"]}?subject={url_quote(u["mail_subject"])}&body={url_quote(u["mail_default"])}'
     return (f'<h2>{esc(u["contact"])}</h2><p class="lead">{esc(u["contact_text"])}</p>'
-            f'<div class="ct-links"><p><span class="lbl">{esc(u["email_label"])}</span><a href="mailto:{esc(SITE["email"])}">{esc(SITE["email"])}</a></p>'
+            f'<div class="ct-links"><p><a href="mailto:{esc(SITE["email"])}">{esc(u["email_link"])}</a><span class="addr">{esc(SITE["email"])}</span></p>'
             f'<p><a class="tap" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true"> ↗</span></a></p>'
             f'<p><a class="tap" href="{esc(SITE["orcid"])}" target="_blank" rel="noopener">ORCID<span aria-hidden="true"> ↗</span></a></p></div>'
             f'<form class="contact" id="cf" autocomplete="on" novalidate data-email="{esc(SITE["email"])}" data-subject="{esc(u["mail_subject"])}">'

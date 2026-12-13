@@ -261,15 +261,15 @@ details.box h3 { font: var(--hw) 1.05rem/1.3 var(--f-head); }
 
 /* ---------- Contact ---------- */
 .lead { max-width: 62ch; margin-bottom: var(--s3); }
-/* title and ways to reach him on the left rail, message form on the right */
-.ct { display: grid; grid-template-columns: minmax(var(--rail), max-content) minmax(0, 1fr); grid-template-areas: "title lead" "links form"; grid-template-rows: auto 1fr; column-gap: var(--gap); border-top: 4px solid var(--ink); padding-top: var(--s2); }
-.ct h2 { grid-area: title; margin-bottom: var(--s3); }
-.ct .lead { grid-area: lead; padding-top: var(--s1); }
-.ct-links { grid-area: links; align-self: start; padding-top: var(--s3); }
+/* title, then the invitation across the full width, then the ways to reach him beside the message form */
+.ct { display: grid; grid-template-columns: minmax(var(--rail), max-content) minmax(0, 1fr); grid-template-areas: "title title" "lead lead" "links form"; column-gap: var(--gap); border-top: 4px solid var(--ink); padding-top: var(--s2); }
+.ct h2 { grid-area: title; margin-bottom: var(--s4); }
+.ct .lead { grid-area: lead; max-width: none; margin-bottom: var(--s4); border-top: 1px solid var(--line); padding-top: var(--s3); }
+.ct-links { grid-area: links; align-self: start; }
 .ct-links p { margin-bottom: var(--s3); }
-.ct-links .lbl { display: block; font-weight: 600; }
-.ct-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
-.ct form.contact { grid-area: form; max-width: none; border-top: 2px solid var(--ink); padding-top: var(--s3); }
+.ct-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.ct-links .addr { display: block; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.ct form.contact { grid-area: form; max-width: none; }
 .tools { margin-top: var(--s3); }
 .bio-text { max-width: 68ch; margin: 8px 0 12px; }
 .gap-top { margin-top: var(--s3); }
@@ -332,8 +332,7 @@ html:not(.js) .mc-view { aspect-ratio: auto; }
   .hero-sangre { margin-top: -61px; min-height: 520px; }
   .hero h1 { font-size: clamp(2.8rem, 15vw, 5rem); }
   .indent { margin-left: 0; }
-  .ct { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "lead" "links" "form"; grid-template-rows: none; }
-  .ct-links { padding-top: 0; }
+  .ct { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "lead" "links" "form"; }
   .yr { grid-template-columns: minmax(0, 1fr); }
   .year { position: static; padding-top: var(--s3); padding-bottom: 0; font-size: clamp(2.8rem, 16vw, 4.2rem); }
   .ev, .ev.t-logo, .certs .ev { grid-template-columns: minmax(0, 1fr); }
