@@ -63,6 +63,23 @@
     });
   }
 
+  /* ---------- Certificate mini carousel: arrows only, it never moves by itself ---------- */
+  all('.mc').forEach(function (mc) {
+    var slides = all('.mc-slide', mc), out = mc.querySelector('.mc-n'), cur = 0;
+    function go(i) {
+      slides[cur].classList.remove('is-on');
+      cur = (i + slides.length) % slides.length;
+      slides[cur].classList.add('is-on');
+      slides[cur].querySelector('img').loading = 'eager';
+      if (out) out.textContent = (cur + 1) + ' / ' + slides.length;
+    }
+    all('[data-mc]', mc).forEach(function (b) { b.onclick = function () { go(cur + Number(b.getAttribute('data-mc'))); }; });
+    mc.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(cur - 1);
+      else if (e.key === 'ArrowRight') go(cur + 1);
+    });
+  });
+
   /* ---------- Journey: summary <-> full CV ---------- */
   (function journey() {
     var tl = $('tl'), btn = $('toggleView');

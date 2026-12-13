@@ -190,6 +190,13 @@ Languages and tools: Languages: Spanish (native) and English (TOEIC 960/990). To
 - **Corporate Sustainability: regulatory and practical elements for its effective integration in the company**, Continuing Education, Law School, Pontifical Catholic University of Chile (Oct 2023). 75-hour course, from July 25 to September 19, 2023, final grade 6.7 (out of 7.0) and 100% attendance.
 - **Digital Teachers: evaluating with digital tools**, Enseña Chile and ProFuturo (Fundación Telefónica Movistar and Fundación "la Caixa") (Dec 2023). 25-hour course, completed on December 27, 2023.
 - **Data Science with R**, Duke University, online through Coursera (Jan 2025). Three-course specialization: data visualization and transformation, data tidying and importing, and data science ethics, all with R.
+- **Anthropic courses**, Anthropic. Courses completed online between April and September 2026.
+  - Claude 101 (Apr 2026): [Verify](https://verify.skilljar.com/c/tywmpinpnncw)
+  - Introduction to Claude Cowork (Jun 2026): [Verify](https://verify.skilljar.com/c/3cixossrcb97)
+  - Introduction to agent skills (Jun 2026): [Verify](https://verify.skilljar.com/c/73tnfvqx2txx)
+  - Introduction to subagents (Jun 2026): [Verify](https://verify.skilljar.com/c/yghz8uchqpm9)
+  - Claude Code in Action (Jul 2026): [Verify](https://verify.skilljar.com/c/mrsqkoidjse6)
+  - AI Fluency for pK–12 educators (Sep 2026): [Verify](https://academy.claude.com/verify/effddb6cad6597f96bc63e19848fb2a5)
 
 ## Press
 

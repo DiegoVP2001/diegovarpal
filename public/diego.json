@@ -536,6 +536,50 @@
       }
     }
   ],
+  "courses": [
+    {
+      "date": "2026-04-12",
+      "title": "Claude 101",
+      "issuer": "Anthropic",
+      "verify_url": "https://verify.skilljar.com/c/tywmpinpnncw",
+      "pdf": "https://diegovarpal.vercel.app/certificates/2026-04_anthropic_claude-101.pdf"
+    },
+    {
+      "date": "2026-06-07",
+      "title": "Introduction to Claude Cowork",
+      "issuer": "Anthropic",
+      "verify_url": "https://verify.skilljar.com/c/3cixossrcb97",
+      "pdf": "https://diegovarpal.vercel.app/certificates/2026-06_anthropic_introduction-to-claude-cowork.pdf"
+    },
+    {
+      "date": "2026-06-07",
+      "title": "Introduction to agent skills",
+      "issuer": "Anthropic",
+      "verify_url": "https://verify.skilljar.com/c/73tnfvqx2txx",
+      "pdf": "https://diegovarpal.vercel.app/certificates/2026-06_anthropic_introduction-to-agent-skills.pdf"
+    },
+    {
+      "date": "2026-06-07",
+      "title": "Introduction to subagents",
+      "issuer": "Anthropic",
+      "verify_url": "https://verify.skilljar.com/c/yghz8uchqpm9",
+      "pdf": "https://diegovarpal.vercel.app/certificates/2026-06_anthropic_introduction-to-subagents.pdf"
+    },
+    {
+      "date": "2026-07-30",
+      "title": "Claude Code in Action",
+      "issuer": "Anthropic",
+      "verify_url": "https://verify.skilljar.com/c/mrsqkoidjse6",
+      "pdf": "https://diegovarpal.vercel.app/certificates/2026-07_anthropic_claude-code-in-action.pdf"
+    },
+    {
+      "date": "2026-09-27",
+      "title": "AI Fluency for pK–12 educators",
+      "issuer": "Anthropic",
+      "verify_url": "https://academy.claude.com/verify/effddb6cad6597f96bc63e19848fb2a5",
+      "pdf": "https://diegovarpal.vercel.app/certificates/2026-09_anthropic_ai-fluency-for-pk-12-educators.pdf"
+    }
+  ],
   "press": {
     "url": "https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0",
     "title": {

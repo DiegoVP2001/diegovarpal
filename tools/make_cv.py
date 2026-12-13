@@ -71,6 +71,9 @@ def cv_html(lang: str, size: float) -> str:
     pubs = "".join(f'<div class="it"><a href="{esc(p["url"])}">{esc(p["title"])}</a><span class="d">{esc(p["note"])}</span></div>' for p in C["publications"][lang])
     certs = "".join(f'<div class="it"><b>{esc(c[lang]["title"].split(":")[0])}</b><span class="d">{esc(c[lang]["issuer"].split(",")[0])} · {esc(month_year(c["start"], lang))}</span></div>'
                     for c in C["certifications"])
+    a = C["anthropic"]
+    certs += (f'<div class="it"><b>{esc(a[lang]["title"])}</b><span class="d">{len(a["items"])} · '
+              f'{esc(month_year(a["items"][0]["date"][:7], lang))} – {esc(month_year(a["items"][-1]["date"][:7], lang))}</span></div>')
     refs = "".join(f'<a href="{esc(r["url"])}">{esc(r["name"])}</a>' for r in C["references"])
     host = S["domain"].replace("https://", "")
     lk = S["linkedin"].replace("https://www.", "").rstrip("/")

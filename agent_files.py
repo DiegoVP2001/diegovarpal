@@ -86,6 +86,10 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip):
     for c in C["certifications"]:
         x = c[lang]
         out.append(f"- **{x['title']}**, {x['issuer']} ({_months(C, lang, c['start'])}). {x['detail']}")
+    a = C["anthropic"]
+    out.append(f"- **{a[lang]['title']}**, {a[lang]['issuer']}. {a[lang]['detail']}")
+    for c in a["items"]:
+        out.append(f"  - {c['title']} ({_months(C, lang, c['date'][:7])}): [{a[lang]['verify']}]({c['url']})")
     lun = next(e for e in C["events"] if e["id"] == "lun")
     out += ["", f"## {L['press']}", "", f"- [{u['press_title']}]({lun['url']}): {_strip(u['press_text'])}", ""]
     out += [f"## {L['kit']}", "", f"- {L['zip']}: {dom}{kit_zip}", f"- {L['cv']}: {dom}{cv_path(lang)}", ""]
@@ -145,6 +149,8 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip):
         "publications": both(lambda l: C["publications"][l]),
         "certifications": [{"start": c["start"], "title": both(lambda l, c=c: c[l]["title"]), "issuer": both(lambda l, c=c: c[l]["issuer"]),
                             "detail": both(lambda l, c=c: c[l]["detail"])} for c in C["certifications"]],
+        "courses": [{"date": c["date"], "title": c["title"], "issuer": "Anthropic", "verify_url": c["url"],
+                     "pdf": f"{dom}/certificates/{c['pdf']}"} for c in C["anthropic"]["items"]],
         "press": {"url": lun["url"], "title": both(lambda l: C["ui"][l]["press_title"]), "summary": both(lambda l: _strip(C["ui"][l]["press_text"]))},
         "references": C["references"],
         "files": {"llms_txt": dom + "/llms.txt", "markdown": {"en": dom + md_path("en"), "es": dom + md_path("es")},

@@ -250,7 +250,28 @@ def certs_html(lang: str) -> str:
                    f'<article class="ev reveal{"" if pic else " nopic"}"><div class="what">'
                    f'<div class="when">{esc(lbl(c["start"], lang))}</div><h4>{esc(x["title"])}</h4>'
                    f'<p>{esc(x["issuer"])}</p><p class="x">{esc(x["detail"])}</p></div>{pic}</article></div></div>')
-    return "".join(out)
+    return "".join(out) + anthropic_html(lang)
+
+
+def anthropic_html(lang: str) -> str:
+    """One compact item: the list of courses and a small carousel with their certificates."""
+    a, u = C["anthropic"], C["ui"][lang]
+    x, items = a[lang], a["items"]
+    rows, slides = [], []
+    for i, c in enumerate(items):
+        d = c["date"]
+        rows.append(f'<li><span class="course">{esc(c["title"])}</span><span class="cd">{esc(lbl(d[:7], lang))}</span>'
+                    f'<span class="cl">{ext_link(c["url"], x["verify"])}<a href="/certificates/{c["pdf"]}">PDF</a></span></li>')
+        on = " is-on" if i == 0 else ""
+        slides.append(f'<a class="mc-slide{on}" href="{large_url(c["image"])}" data-lb="{large_url(c["image"])}">'
+                      f'{img_tag(c["image"], c["title"], "(max-width: 760px) 92vw, 340px")}</a>')
+    nav = (f'<div class="mc-nav js-only"><button type="button" class="btn quiet" data-mc="-1" aria-label="{esc(u["prev"])}">←</button>'
+           f'<span class="mc-n" aria-live="polite">1 / {len(items)}</span>'
+           f'<button type="button" class="btn quiet" data-mc="1" aria-label="{esc(u["next"])}">→</button></div>')
+    return (f'<div class="yr"><h3 class="year fixed">{esc(ym(items[-1]["date"][:7])[0])}</h3><div class="items">'
+            f'<article class="ev reveal anth"><div class="what"><h4>{esc(x["title"])}</h4><p>{esc(x["issuer"])}</p>'
+            f'<p class="x">{esc(x["detail"])}</p><ul class="courses">{"".join(rows)}</ul></div>'
+            f'<div class="mc"><div class="mc-view">{"".join(slides)}</div>{nav}</div></article></div></div>')
 
 
 def press_html(lang: str) -> str:
@@ -343,6 +364,9 @@ def build_assets() -> dict:
     css = (SRC / "fonts" / "fonts.css").read_text(encoding="utf-8") + "\n" + (SRC / "styles.css").read_text(encoding="utf-8")
     (PUBLIC / "styles.css").write_text(css, encoding="utf-8")
     shutil.copyfile(SRC / "site.js", PUBLIC / "site.js")
+    (PUBLIC / "certificates").mkdir(exist_ok=True)
+    for c in C["anthropic"]["items"]:
+        shutil.copyfile(ROOT.parent / "diseno" / "certificados-anthropic" / c["pdf"], PUBLIC / "certificates" / c["pdf"])
     return {
         "css": hashlib.sha1(css.encode()).hexdigest()[:8],
         "js": hashlib.sha1((SRC / "site.js").read_bytes()).hexdigest()[:8],

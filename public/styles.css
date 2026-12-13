@@ -272,6 +272,27 @@ footer { border-top: 1px solid var(--line); margin-top: var(--s5); padding: var(
 footer p { margin-bottom: var(--s1); line-height: 2; }
 footer a.ref { display: inline-block; margin-right: var(--s2); white-space: nowrap; }
 
+/* Anthropic courses: compact list plus a small certificate carousel */
+.certs .ev.anth { grid-template-columns: minmax(0, 1fr) 340px; }
+.courses { list-style: none; margin: var(--s2) 0 0; padding: 0; }
+.courses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s2); padding: 8px 0; border-top: 1px solid var(--line); }
+.courses .course { font-weight: 600; }
+.courses .cd { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; text-align: right; }
+.courses .cl { grid-column: 1 / -1; display: flex; gap: var(--s2); font-size: .875rem; }
+.mc { align-self: start; min-width: 0; }
+.mc-view { aspect-ratio: 4 / 3; }
+.mc-slide { display: block; height: 100%; }
+.mc-slide img { width: 100%; height: 100%; object-fit: contain; }
+html.js .mc-slide { display: none; }
+html.js .mc-slide.is-on { display: block; }
+html:not(.js) .mc-view { aspect-ratio: auto; }
+.mc-nav { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin-top: var(--s1); }
+.mc-n { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .certs .ev.anth { grid-template-columns: minmax(0, 1fr); }
+  .mc { width: 100%; max-width: 440px; margin-top: var(--s2); }
+}
+
 /* ---------- Photo viewer ---------- */
 #lb { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: var(--s3); }
 #lb.open { display: flex; }

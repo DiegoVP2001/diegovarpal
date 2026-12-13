@@ -190,6 +190,13 @@ Idiomas y herramientas: Idiomas: español (nativo) e inglés (TOEIC 960/990). He
 - **Sostenibilidad Corporativa: elementos normativos y prácticos para su integración efectiva en la empresa**, Dirección de Educación Continua, Facultad de Derecho, Pontificia Universidad Católica de Chile (oct 2023). Curso de 75 horas, del 25 de julio al 19 de septiembre de 2023, con nota final 6,7 (sobre 7,0) y 100% de asistencia.
 - **Docentes Digitales: evaluar con herramientas digitales**, Enseña Chile y ProFuturo (Fundación Telefónica Movistar y Fundación «la Caixa») (dic 2023). Curso de 25 horas, finalizado el 27 de diciembre de 2023.
 - **Data Science with R**, Duke University, en línea a través de Coursera (ene 2025). Especialización de tres cursos: visualización y transformación de datos, importación y orden de datos, y ética de la ciencia de datos con R.
+- **Cursos de Anthropic**, Anthropic. Cursos en línea completados entre abril y septiembre de 2026.
+  - Claude 101 (abr 2026): [Verificar](https://verify.skilljar.com/c/tywmpinpnncw)
+  - Introduction to Claude Cowork (jun 2026): [Verificar](https://verify.skilljar.com/c/3cixossrcb97)
+  - Introduction to agent skills (jun 2026): [Verificar](https://verify.skilljar.com/c/73tnfvqx2txx)
+  - Introduction to subagents (jun 2026): [Verificar](https://verify.skilljar.com/c/yghz8uchqpm9)
+  - Claude Code in Action (jul 2026): [Verificar](https://verify.skilljar.com/c/mrsqkoidjse6)
+  - AI Fluency for pK–12 educators (sep 2026): [Verificar](https://academy.claude.com/verify/effddb6cad6597f96bc63e19848fb2a5)
 
 ## Prensa
 
