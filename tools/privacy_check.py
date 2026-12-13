@@ -1,7 +1,8 @@
 """Privacy gate for everything that would be published (public/).
 
 Run:  py tools/privacy_check.py            (local check: warnings do not fail)
-      py tools/privacy_check.py --publish  (strict: also fails while student-photo consent is unconfirmed)
+      py tools/privacy_check.py --publish  (strict: also fails while student-photo consent is
+                                             unconfirmed or a known private file is missing)
 
 Checks text files, the text inside PDFs and ZIPs, file names, byte-for-byte copies of known private
 files, GPS metadata in photos, local paths, and placeholder markers such as "to be confirmed".
@@ -49,16 +50,22 @@ def scan_text(label: str, text: str) -> None:
             fail(f"{label}: {name} -> {m.group(0)[:60]!r}")
 
 
+PRIVATE_DIR = PROJECT / "privado"
+# Private files that must exist on the author's machine. If one is moved or renamed, strict mode fails
+# instead of passing without protecting it. Anything else placed in privado/ is protected too.
+KNOWN_PRIVATE = [
+    PRIVATE_DIR / "firma.png",
+    PRIVATE_DIR / "CV - Diego Vargas Palominos (english).pdf",
+    PRIVATE_DIR / "CV eCh 2026 - Diego Vargas Palominos (english).docx",
+    PRIVATE_DIR / "CV eCh 2026 - Diego Vargas Palominos (esp).docx",
+    PRIVATE_DIR / "2023-10_uc-derecho_certificado-sostenibilidad-corporativa_con-rut.jpg",
+    PROJECT / "pagina_personal" / "CV - Diego Vargas Palominos (english).pdf",
+]
+
+
 def private_hashes() -> dict[str, str]:
-    cands = [PROJECT / "firma.png", PROJECT / "CV - Diego Vargas Palominos (english).pdf",
-             PROJECT / "CV eCh 2026 - Diego Vargas Palominos (english).docx", PROJECT / "CV eCh 2026 - Diego Vargas Palominos (esp).docx",
-             PROJECT / "pagina_personal" / "CV - Diego Vargas Palominos (english).pdf",
-             PROJECT / "certificados" / "certificado sustentaiblida ccorprotavbia clase ejecutiva.jpg"]
-    out = {}
-    for p in cands:
-        if p.exists():
-            out[hashlib.sha256(p.read_bytes()).hexdigest()] = p.name
-    return out
+    cands = KNOWN_PRIVATE + [p for p in sorted(PRIVATE_DIR.rglob("*")) if p.is_file()]
+    return {hashlib.sha256(p.read_bytes()).hexdigest(): p.name for p in cands if p.is_file()}
 
 
 PRIVATE = private_hashes()
@@ -137,6 +144,12 @@ def main() -> None:
                         "Do not publish until Diego confirms photo by photo. Photos: " + ", ".join(sp["ids"]))
         if STRICT:
             fail("student photos included without confirmed consent (strict mode)")
+    missing = [p.relative_to(PROJECT).as_posix() for p in KNOWN_PRIVATE if not p.is_file()]
+    if missing:
+        msg = "private files not found, so their copies cannot be detected: " + ", ".join(missing)
+        warnings.append(msg)
+        if STRICT:
+            fail(msg)
     sources = scan_sources()
     print(f"Checked {count} files in public/ and {sources} source files.")
     for w in warnings:

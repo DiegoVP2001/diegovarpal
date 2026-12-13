@@ -42,7 +42,7 @@ cd worker && npm test                     # mailbox tests
 
 ## Privacy
 
-The privacy check fails if it finds a national ID number, a phone number, bank data, a copy of a known private file or GPS metadata in photos.
+The privacy check fails if it finds a national ID number, a phone number, bank data, a copy of a known private file or GPS metadata in photos. With `--publish` it also fails if a known private file is not where it expects it, so it only passes on the author's machine.
 
 ## Rights
 
