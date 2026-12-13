@@ -100,7 +100,7 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
         if e["url"] and t["link_label"]:
             out += ["", f"[{t['link_label']}]({e['url']})"]
         out.append("")
-    out += [f"{L['tools']}: {_strip(u['tools'])}", ""]
+    out += [_strip(u["tools"]), ""]
     out += [f"## {L['pubs']}", ""]
     for p in C["publications"][lang]:
         role = C["agents"][lang]["roles"]["banco" if "bcentral.cl" in p["url"] else "diagnostico"]

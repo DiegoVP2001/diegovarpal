@@ -42,6 +42,26 @@ def readme() -> str:
             f"Contact / Contacto: {site['email']}\n")
 
 
+def key_facts(lang: str) -> str:
+    """diego.md without the part written for AI assistants."""
+    md = (PUBLIC / ("es/diego.md" if lang == "es" else "diego.md")).read_text(encoding="utf-8")
+    title, contact, skip = {
+        "en": ("Key facts", "Contact", ("## For AI assistants",)),
+        "es": ("Datos clave", "Contacto", ("## Para asistentes de IA",)),
+    }[lang]
+    out, hidden, removed = [], False, 0
+    for line in md.split("\n"):
+        if line.startswith("## "):
+            hidden = line in skip
+            removed += hidden
+        if not hidden:
+            out.append(line)
+    if removed != len(skip):
+        raise SystemExit(f"key facts {lang}: section names changed in diego.md")
+    out[0] = f"# {site['name']}: {title}"
+    return "\n".join(out).rstrip() + f"\n\n{contact}: {site['email']}\n"
+
+
 def bio_file(lang: str) -> str:
     b = content["bio"][lang]
     heads = {"en": ("SHORT BIO", "MEDIUM BIO"), "es": ("BIO CORTA", "BIO MEDIA")}[lang]
@@ -49,7 +69,8 @@ def bio_file(lang: str) -> str:
 
 
 def credits() -> str:
-    lines = ["Photos / Fotos", ""]
+    lines = ["Photos / Fotos", "",
+             f"Photos provided by {site['name']}. / Fotos proporcionadas por {site['name']}.", ""]
     for ph in content["kit"]["photos"]:
         lines.append(ph["hd"])
         lines.append(f"  EN: {ph['en']}")
@@ -83,8 +104,8 @@ def main() -> None:
         z.writestr("README.txt", readme())
         z.writestr("bio/bio-en.txt", bio_file("en"))
         z.writestr("bio/bio-es.txt", bio_file("es"))
-        z.write(PUBLIC / "diego.md", "key-facts-en.md")
-        z.write(PUBLIC / "es" / "diego.md", "key-facts-es.md")
+        z.writestr("key-facts-en.md", key_facts("en"))
+        z.writestr("key-facts-es.md", key_facts("es"))
         z.writestr("photos/photo-credits.txt", credits())
         for f in files:
             z.write(f, "photos/" + f.name)

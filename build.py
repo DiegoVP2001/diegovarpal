@@ -147,6 +147,10 @@ def logo_html(key: str, alt: str) -> str:
 
 
 # ---------------------------------------------------------------- journey
+def logo_alt(key: str, lang: str, t: dict) -> str:
+    return C["ui"][lang]["ka_logo_alt"] if key == "ka" else t["link_label"] or t["title"]
+
+
 def visible_photos(ev: dict) -> list:
     return [p for p in ev["photos"] if p not in STUDENT_IDS]
 
@@ -173,7 +177,7 @@ def event_html(ev: dict, lang: str, extra_cls: str) -> str:
     # text column
     h = f'<div class="when">{esc(date_range(ev, lang))} · {esc(C["categories"][ev["category"]][lang])}</div>'
     if logos and photos:
-        h += '<div class="lgs in-lado">' + "".join(logo_html(k, t["link_label"] or t["title"]) for k in logos) + "</div>"
+        h += '<div class="lgs in-lado">' + "".join(logo_html(k, logo_alt(k, lang, t)) for k in logos) + "</div>"
     h += f'<h4>{rich(t["title"])}</h4>'
     if not ci:
         h += f'<p>{rich(t["text"])}</p>'
@@ -197,7 +201,7 @@ def event_html(ev: dict, lang: str, extra_cls: str) -> str:
                          f'{img_tag(pid, t["title"], "(max-width: 760px) 92vw, 520px")}{cap}</a>')
         pics = f'<div class="pics n{len(photos)}">' + "".join(items) + "</div>"
     elif logos:
-        pics = '<div class="pics"><div class="logobox">' + "".join(logo_html(k, t["link_label"] or t["title"]) for k in logos) + "</div></div>"
+        pics = '<div class="pics"><div class="logobox">' + "".join(logo_html(k, logo_alt(k, lang, t)) for k in logos) + "</div></div>"
     cls = f"ev reveal t-{tier}" + ("" if pics else " nopic") + (" gal" if len(photos) >= 3 else "") + extra_cls
     return f'<article class="{cls}"><div class="what">{h}</div>{pics}</article>'
 
@@ -309,7 +313,7 @@ def press_html(lang: str) -> str:
     img = ""
     if has_img:
         img = (f'<figure><a href="{large_url("lun")}" data-lb="{large_url("lun")}">'
-               f'{img_tag("lun", lun[lang]["title"], "(max-width: 760px) 92vw, 340px")}</a>'
+               f'{img_tag("lun", u["press_photo_alt"], "(max-width: 760px) 92vw, 340px")}</a>'
                f'<figcaption>{esc(u["press_photo_caption"])}</figcaption></figure>')
     h = (f'<div class="indent"><div class="press reveal{"" if has_img else " no-img"}">{img}<div>'
          f'<h3>{esc(u["press_title"])}</h3><p>{rich(u["press_text"])}</p><p>{ext_link(lun["url"], u["press_link"])}</p></div></div>')
@@ -321,7 +325,7 @@ def press_html(lang: str) -> str:
            '<span class="small" id="bioMsg" aria-live="polite"></span></div>'
            f'<h3 class="gap-top">{esc(u["photos_title"])}</h3><div class="thumbs">')
     for ph in C["kit"]["photos"]:
-        size = hd_size_mb(ph["hd"])
+        size = hd_size_mb(ph["hd"], lang)
         kit += (f'<figure>{img_tag(ph["id"], ph[lang], "150px")}<figcaption>{esc(ph[lang])}<br>'
                 f'<a href="/kit/photos/{esc(ph["hd"])}" download>{esc(u["download_hd"])} ({size})</a></figcaption></figure>')
     kit += '</div><div class="actions gap-top">'
@@ -332,10 +336,10 @@ def press_html(lang: str) -> str:
     return h + kit
 
 
-def hd_size_mb(fname: str) -> str:
+def hd_size_mb(fname: str, lang: str) -> str:
     p = ROOT.parent / "kit-de-prensa" / "fotos" / fname
     mb = p.stat().st_size / 1048576 if p.exists() else 0
-    return f"{mb:.1f} MB"
+    return f"{mb:.1f} MB".replace(".", "," if lang == "es" else ".")
 
 
 def contact_html(lang: str) -> str:
@@ -643,7 +647,7 @@ def not_found_html(v: dict) -> str:
 <p>{esc(en["not_found_text"])} <a href="/">{esc(en["back_home"])}</a></p>
 <p lang="es-CL">{esc(es["not_found_title"])}. {esc(es["not_found_text"])} <a href="/es/">{esc(es["back_home"])}</a></p>
 </div></main>
-<footer><div class="wrap">{footer_html("en")}</div></footer>
+<footer><div class="wrap">{footer_html("en").replace(esc(en["references"]) + "<", esc(en["references"] + " · " + es["references"]) + "<", 1)}<p class="small" lang="es-CL"><a href="{cv_path("es")}">{esc(es["cv_label"])}</a> · <a href="{C["privacy"]["es"]["path"]}">{esc(C["privacy"]["es"]["title"])}</a></p></div></footer>
 </body>
 </html>
 '''

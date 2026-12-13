@@ -79,11 +79,11 @@
   function setInert(on) {
     all('.skip, header.top, main, footer').forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
   }
-  function openLb(src) {
+  function openLb(src, alt) {
     if (!lb) return;
     lastFocus = document.activeElement;
     var img = document.createElement('img');
-    img.src = src; img.alt = I.photo_alt || '';
+    img.src = src; img.alt = alt || I.photo_alt || '';
     lbBox.innerHTML = ''; lbBox.appendChild(img);
     lb.classList.add('open'); setInert(true); root.classList.add('lb-open'); lbX.focus({ preventScroll: true });
     /* one history entry, so that "back" closes the photo instead of leaving the page */
@@ -107,7 +107,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-lb]') : null;
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault(); openLb(a.getAttribute('data-lb'));
+      var thumb = a.querySelector('img');
+      e.preventDefault(); openLb(a.getAttribute('data-lb'), thumb && thumb.alt);
     });
   }
 
@@ -359,7 +360,10 @@
               if (typeof value === 'string' && value.trim()) field.value = value.trim().slice(0, field.maxLength);
             });
             var missing = names.filter(function (k) { var f = cf.elements[k]; return !f.value.trim() || !f.checkValidity(); });
-            var outcome = missing.length ? I.agent_missing + ' ' + missing.join(', ') + '.' : I.agent_filled;
+            var outcome = missing.length ? I.agent_missing + ' ' + missing.map(function (k) {
+              var l = cf.elements[k].labels;
+              return l && l[0] ? l[0].textContent.trim().toLowerCase().replace(/^(tu|your) /, '') : k;
+            }).join(', ') + '.' : I.agent_filled;
             loadCheck().catch(function () {});
             cf.scrollIntoView();
             msg.textContent = outcome;

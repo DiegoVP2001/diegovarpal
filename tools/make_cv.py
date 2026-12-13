@@ -62,18 +62,23 @@ def font_face() -> str:
 def cv_html(lang: str, size: float) -> str:
     u = C["ui"][lang]
     events = sorted([e for e in C["events"] if e["in_summary"] and e["id"] not in EXCLUDE], key=sort_key, reverse=True)
-    exp = "".join(
-        f'<div class="it"><div class="top"><b>{esc(e[lang]["title"])}</b><span>{esc(span(e, lang))}</span></div>'
-        f'<p>{esc(first_sentence(e[lang]["text"]))}</p></div>' for e in events)
+    def entries(chosen: list) -> str:
+        return "".join(
+            f'<div class="it"><div class="top"><b>{esc(e[lang]["title"])}</b><span>{esc(span(e, lang))}</span></div>'
+            f'<p>{esc(e[lang].get("cv") or first_sentence(e[lang]["text"]))}</p></div>' for e in chosen)
+
+    outside = ("voluntariado", "deporte")
+    exp = entries([e for e in events if e["category"] not in outside])
+    vol = entries([e for e in events if e["category"] in outside])
     titulo = next(e for e in C["events"] if e["id"] == "titulo")
     edu = (f'<div class="it"><b>{esc(titulo[lang]["title"])}</b><span class="d">{esc(month_year(titulo["start"], lang))}</span>'
            f'<p>{esc(plain(titulo[lang]["text"]))}</p></div>')
     pubs = "".join(f'<div class="it"><a href="{esc(p["url"])}">{esc(p["title"])}</a><span class="d">{esc(p["note"])}</span></div>' for p in C["publications"][lang])
-    certs = "".join(f'<div class="it"><b>{esc(c[lang]["title"].split(":")[0])}</b><span class="d">{esc(c[lang]["issuer"].split(",")[0])} · {esc(month_year(c["start"], lang))}</span></div>'
+    certs = "".join(f'<div class="it"><b>{esc(c[lang]["title"].split(":")[0])}</b><span class="d">{esc(c[lang].get("cv_issuer") or c[lang]["issuer"].split(",")[0])} · {esc(month_year(c["start"], lang))}</span></div>'
                     for c in C["certifications"])
     a = C["anthropic"]
-    certs += (f'<div class="it"><b>{esc(a[lang]["title"])}</b><span class="d">{len(a["items"])} · '
-              f'{esc(month_year(a["items"][0]["date"][:7], lang))} – {esc(month_year(a["items"][-1]["date"][:7], lang))}</span></div>')
+    certs += (f'<div class="it"><b>{esc(a[lang]["title"])}</b><span class="d">{len(a["items"])} '
+              f'{esc(u["cv_courses"])} · {esc(month_year(a["items"][0]["date"][:7], lang))} – {esc(month_year(a["items"][-1]["date"][:7], lang))}</span></div>')
     refs = "".join(f'<a href="{esc(r["url"])}">{esc(r["name"])}</a>' for r in C["references"])
     host = S["domain"].replace("https://", "")
     lk = S["linkedin"].replace("https://www.", "").rstrip("/")
@@ -105,7 +110,8 @@ h2 {{ font: 700 {size + 2.2}pt/1.1 'Bricolage Grotesque', sans-serif; margin: 0 
 </style></head><body>
 <header><h1>{esc(S["name"])}</h1><p class="role">{esc(u["job_title"])}</p><p class="goal">{esc(u["cv_goal"])}</p>
 <div class="contact"><a href="mailto:{esc(S["email"])}">{esc(S["email"])}</a><a href="{esc(S["linkedin"])}">{esc(lk)}</a><a href="{esc(S["domain"])}">{esc(host)}</a><a href="{esc(S["youtube"])}">{esc(yt)}</a></div></header>
-<div class="cols"><main><div class="sec"><h2>{esc(u["cv_experience"])}</h2>{exp}</div></main>
+<div class="cols"><main><div class="sec"><h2>{esc(u["cv_experience"])}</h2>{exp}</div>
+<div class="sec"><h2>{esc(u["cv_volunteering"])}</h2>{vol}</div></main>
 <aside class="side"><div class="sec"><h2>{esc(u["cv_education"])}</h2>{edu}</div>
 <div class="sec"><h2>{esc(u["publications"])}</h2>{pubs}</div>
 <div class="sec"><h2>{esc(u["certifications"])}</h2>{certs}</div>

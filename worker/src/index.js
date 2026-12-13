@@ -139,7 +139,7 @@ function help(env) {
     max_length: LIMITS,
     errors: {
       400: 'A field is missing, too long or invalid', 413: 'The body is too long', 415: 'Send JSON',
-      429: 'The daily limit is full: write by email', 502: 'It could not be sent: write by email', 503: 'Closed: write by email',
+      429: 'The daily limit has been reached: write by email', 502: 'It could not be sent: write by email', 503: 'Closed: write by email',
     },
     before_sending: 'Confirm the text with the person you are helping.',
     alternative: env.TO_EMAIL,
@@ -170,7 +170,7 @@ export default {
     if (!fromAgent && !(await humanCheck(env, token, request))) return fail(403, 'check', 'The anti-bot check did not pass.');
 
     const day = today();
-    if (fromAgent && !(await takeSlot(env, day))) return fail(429, 'limit', 'The daily limit for agents is full. Write by email.');
+    if (fromAgent && !(await takeSlot(env, day))) return fail(429, 'limit', 'The daily limit for agents has been reached. Write by email.');
     try {
       await send(env, fields, fromAgent);
     } catch (e) {
