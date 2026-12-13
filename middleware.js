@@ -7,7 +7,7 @@ import site from './data/site.json' with { type: 'json' };
 
 // The two home pages, the files for agents and the downloads. Photos inside /kit/ are not included.
 export const config = {
-  matcher: ['/', '/es/', '/llms.txt', '/diego.md', '/es/diego.md', '/diego.json', '/cv/:file', '/kit/:file'],
+  matcher: ['/', '/es/', '/index.md', '/es/index.md', '/llms.txt', '/es/llms.txt', '/diego.md', '/es/diego.md', '/diego.json', '/cv/:file', '/kit/:file'],
 };
 
 // Search-engine indexers (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot...)
@@ -23,7 +23,7 @@ export const ASSISTANTS = [
 
 // Collectors and search engines: noted, but they get the normal page.
 export const CRAWLERS = [
-  'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'meta-externalagent',
+  'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'meta-externalagent', 'meta-webindexer',
   'CCBot', 'Bytespider', 'Amazonbot', 'Applebot', 'Googlebot', 'GoogleOther', 'bingbot', 'DuckDuckBot',
 ];
 
@@ -44,7 +44,8 @@ function quality(accept, type) {
   return q ? Number(q.slice(2)) || 0 : 1;
 }
 
-// Sends one visit to the mailbox Worker, which adds the time and keeps: agent name, path, country.
+// Sends one visit to the mailbox Worker, which adds the time and keeps: agent name, path, country
+// and which formats it asked for (the Accept header, cut to 100 characters).
 // No IP address. Does nothing without VISIT_KEY, and a failure never touches the response.
 function record(context, visit) {
   const key = process.env.VISIT_KEY;
@@ -66,7 +67,7 @@ export default function middleware(request, context) {
   const userAgent = request.headers.get('user-agent') || '';
   const assistant = isAssistant(userAgent);
   const agent = findName(ASSISTANTS, userAgent) || findName(CRAWLERS, userAgent) || (asksMarkdown ? 'asked-for-markdown' : null);
-  if (agent) record(context, { agent, path: url.pathname, country: request.headers.get('x-vercel-ip-country') || '' });
+  if (agent) record(context, { agent, path: url.pathname, country: request.headers.get('x-vercel-ip-country') || '', accept: accept.slice(0, 100) });
   const home = url.pathname === '/' || url.pathname === '/es/';
 
   // Same as next() from @vercel/functions, without adding a package: serve the page as usual.

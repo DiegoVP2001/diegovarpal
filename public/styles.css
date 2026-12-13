@@ -328,6 +328,9 @@ html:not(.js) .mc-view { aspect-ratio: auto; }
 #lb img { max-width: 100%; max-height: 80vh; width: auto; height: auto; object-fit: contain; }
 
 /* ---------- 404 ---------- */
+.legal h1 { font: var(--hw) clamp(2.6rem, 5.4vw, 4rem)/1 var(--f-head); margin-bottom: var(--s4); }
+.legal ul { max-width: 65ch; padding-left: 1.2em; }
+.legal li { margin-bottom: var(--s2); }
 .notfound { min-height: 70vh; display: flex; align-items: center; }
 .notfound h1 { font: var(--hw) clamp(2.4rem, 7vw, 4.5rem)/1 var(--f-head); margin-bottom: var(--s2); }
 .notfound p { margin-bottom: var(--s3); }

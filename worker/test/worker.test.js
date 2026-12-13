@@ -129,11 +129,22 @@ test('a visit is kept with the key, without it the door does not exist, and old 
   assert.equal((await worker.fetch(post('/visit', 'not json', auth), env)).status, 400);
   assert.equal((await worker.fetch(post('/visit', visit, auth), env)).status, 204);
 
-  db.prepare("INSERT INTO visits VALUES (datetime('now', '-13 months'), 'old', '/', '')").run();
+  db.prepare("INSERT INTO visits VALUES (datetime('now', '-13 months'), 'old', '/', '', '')").run();
   assert.equal((await worker.fetch(post('/visit', visit, auth), env)).status, 204);
   const rows = db.prepare('SELECT agent, path, country FROM visits').all().map((r) => ({ ...r }));
   assert.deepEqual(rows, [1, 2].map(() => ({ agent: 'ClaudeBot', path: '/llms.txt', country: 'US' })));
   assert.equal(sent.length, 0);
+});
+
+test('a log from before the Accept column gets it, and keeps its rows', async () => {
+  const { db, d1 } = sqliteD1();
+  const { env } = setup({ DB: d1, VISIT_KEY: 'write', VISIT_READ_KEY: 'read' });
+  db.exec("CREATE TABLE visits (at TEXT NOT NULL, agent TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL); INSERT INTO visits VALUES (datetime('now'), 'before', '/', 'CL')");
+  const auth = { authorization: 'Bearer write' };
+  const res = await worker.fetch(post('/visit', { agent: 'Claude-User', path: '/', accept: 'text/html' }, auth), env);
+  assert.equal(res.status, 204);
+  const rows = db.prepare('SELECT agent, accept FROM visits ORDER BY rowid').all().map((r) => ({ ...r }));
+  assert.deepEqual(rows, [{ agent: 'before', accept: '' }, { agent: 'Claude-User', accept: 'text/html' }]);
 });
 
 test('the log is read only with its own key, as CSV in Chile time', async () => {
@@ -143,10 +154,10 @@ test('the log is read only with its own key, as CSV in Chile time', async () => 
 
   assert.equal((await get('write')).status, 404);
   assert.equal((await get('read', { ...env, VISIT_READ_KEY: undefined })).status, 404);
-  assert.equal(await (await get('read')).text(), 'fecha_chile,agente,ruta,pais\n');
+  assert.equal(await (await get('read')).text(), 'fecha_chile,agente,ruta,pais,accept\n');
 
-  db.prepare("INSERT INTO visits VALUES ('2026-12-14 02:00:00', 'ClaudeBot', '/cv/a\"b', 'US')").run();
-  assert.equal((await (await get('read')).text()).split('\n')[1], '"2026-12-13 23:00:00","ClaudeBot","/cv/a""b","US"');
+  db.prepare("INSERT INTO visits VALUES ('2026-12-14 02:00:00', 'ClaudeBot', '/cv/a\"b', 'US', 'text/html')").run();
+  assert.equal((await (await get('read')).text()).split('\n')[1], '"2026-12-13 23:00:00","ClaudeBot","/cv/a""b","US","text/html"');
   // The read key opens nothing else.
   const write = post('/visit', { agent: 'x', path: '/' }, { authorization: 'Bearer read' });
   assert.equal((await worker.fetch(write, env)).status, 404);

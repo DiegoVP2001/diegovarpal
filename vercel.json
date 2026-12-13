@@ -40,6 +40,16 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/index.md",
+      "destination": "/diego.md"
+    },
+    {
+      "source": "/es/index.md",
+      "destination": "/es/diego.md"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -137,6 +147,19 @@
       ]
     },
     {
+      "source": "/index.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Link",
+          "value": "<https://diegovarpal.com/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/es/diego.md",
       "headers": [
         {
@@ -150,7 +173,20 @@
       ]
     },
     {
-      "source": "/llms.txt",
+      "source": "/es/index.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Link",
+          "value": "<https://diegovarpal.com/es/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/(es/)?llms.txt",
       "headers": [
         {
           "key": "Content-Type",

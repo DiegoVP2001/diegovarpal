@@ -15,6 +15,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://diegovarpal.com/"/>
   </url>
   <url>
+    <loc>https://diegovarpal.com/privacy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diegovarpal.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://diegovarpal.com/es/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://diegovarpal.com/es/privacidad/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diegovarpal.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://diegovarpal.com/es/privacidad/"/>
+  </url>
+  <url>
     <loc>https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf</loc>
     <lastmod>2026-12-13</lastmod>
   </url>

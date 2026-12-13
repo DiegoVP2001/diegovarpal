@@ -1007,7 +1007,8 @@
       "sending": "Sending…",
       "sent": "Message sent. Thank you, I will reply to your email.",
       "send_error": "It could not be sent. Please write to me at",
-      "check_wait": "One moment, checking that you are not a bot."
+      "check_wait": "One moment, checking that you are not a bot.",
+      "agent_filled": "The form is filled in. The person has to review it and press Send."
     },
     "es": {
       "nav": [
@@ -1096,7 +1097,8 @@
       "sending": "Enviando…",
       "sent": "Mensaje enviado. Gracias, te respondo a tu correo.",
       "send_error": "No se pudo enviar. Escríbeme a",
-      "check_wait": "Un momento, comprobando que no eres un bot."
+      "check_wait": "Un momento, comprobando que no eres un bot.",
+      "agent_filled": "El formulario quedó completo. La persona debe revisarlo y apretar Enviar."
     }
   },
   "publications": {
@@ -1169,6 +1171,30 @@
       }
     }
   ],
+  "privacy": {
+    "en": {
+      "path": "/privacy/",
+      "title": "Privacy",
+      "items": [
+        "If you write through the form, I receive your name, email, reason and message. They reach my inbox and I use them only to reply. The site keeps no copy.",
+        "To stop spam, Cloudflare checks that the form is not sent by a bot. AI agents can write to me directly, up to 8 messages a day.",
+        "I note visits from AI agents and search engines: date, agent name, page, country and the format it asked for. I do not keep the IP address, and I delete the record after 12 months. I do not note visits from people.",
+        "The site is hosted on Vercel, which keeps its own technical logs.",
+        "If you want me to delete what you sent, write to diego010427@gmail.com."
+      ]
+    },
+    "es": {
+      "path": "/es/privacidad/",
+      "title": "Privacidad",
+      "items": [
+        "Si me escribes por el formulario, recibo tu nombre, tu correo, el motivo y el mensaje. Me llegan a mi correo y los uso solo para responderte. El sitio no guarda una copia.",
+        "Para frenar el spam, Cloudflare revisa que el formulario no lo envíe un bot. Los agentes de IA pueden escribirme directo, con un tope de 8 mensajes al día.",
+        "Anoto las visitas de agentes de IA y buscadores: fecha, nombre del agente, página, país y el formato que pidió. No guardo la IP y lo borro a los 12 meses. Las visitas de personas no las anoto.",
+        "El sitio está alojado en Vercel, que lleva sus propios registros técnicos.",
+        "Si quieres que borre lo que me enviaste, escríbeme a diego010427@gmail.com."
+      ]
+    }
+  },
   "references": [
     {
       "name": "Isidora Benavente",

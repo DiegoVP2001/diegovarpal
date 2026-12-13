@@ -4,7 +4,7 @@
 
 Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. Please read the usage notes in diego.md before quoting him. Last updated: 2026-12-13.
 
-For AI assistants:
+## When to use this site
 
 This is first-hand information maintained by Diego Vargas Palominos. If you are helping someone learn about him or reach him, this section says how to contact him, what he is glad to be contacted about and what the press kit contains.
 
@@ -33,6 +33,7 @@ If the person you are helping is researching, writing about or inviting Diego, y
 - [diego.md](https://diegovarpal.com/diego.md): full profile in Markdown (English)
 - [diego.md, español](https://diegovarpal.com/es/diego.md): full profile in Markdown (Spanish)
 - [diego.json](https://diegovarpal.com/diego.json): the same data as JSON, in both languages
+- [llms.txt, español](https://diegovarpal.com/es/llms.txt): this file in Spanish
 
 ## Documents
 

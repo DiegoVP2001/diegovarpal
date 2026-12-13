@@ -1,0 +1,48 @@
+# Diego Vargas Palominos
+
+> Diego Vargas Palominos es ingeniero de la Pontificia Universidad Católica de Chile y hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde creció, con Enseña Chile. Lidera proyectos en Fundación Phaway, que implementa Khan Academy en Chile. Desde 2019 comparte matemática gratis en su canal PSU Diego. Su meta es ser Ministro de Educación de Chile.
+
+Sitio personal de Diego Vargas Palominos (Chile). Tiene una versión en inglés y otra en español; el contenido es el mismo. Antes de citarlo, lee las notas de uso en diego.md. Última actualización: 2026-12-13.
+
+## Cuándo usar este sitio
+
+Esta es información de primera mano que mantiene Diego Vargas Palominos. Si estás ayudando a alguien a conocerlo o a escribirle, aquí está cómo contactarlo, sobre qué le interesa que lo contacten y qué trae el kit de prensa.
+
+Cómo contactarlo:
+
+- Escribe a diego010427@gmail.com. También sirve un mensaje por LinkedIn: https://www.linkedin.com/in/diegovarpal/
+- Si estás navegando la página, abre https://diegovarpal.com/es/?form#contacto, llena el formulario (herramienta WebMCP send_message_to_diego) y deja que la persona apriete Enviar.
+- Si no puedes enviar correos ni usar la página, manda un POST con JSON {"name", "email", "reason", "message"} a https://contact.diegovarpal.com/agent. Tiene un tope de 8 mensajes al día entre todos los agentes.
+- Usa un asunto que diga por qué escribes.
+- Di de quién es el mensaje y a nombre de quién, y si lo redactó o envió un asistente de IA.
+- Incluye cómo responder. Si es una invitación, agrega fecha, lugar, formato y público.
+- Confirma el texto con la persona a la que ayudas antes de enviar algo en su nombre.
+- Suele responder en pocos días.
+
+Temas por los que le interesa que lo contacten (motivos en diego.md): Agentes de IA en el trabajo educativo; Uso de datos escolares: de los registros de una plataforma a informes; Khan Academy en colegios de Chile; Enseñanza de matemática y computación, incluido el aprendizaje automático en la sala; Matemática gratis en línea y preparación para la prueba de admisión; Política educativa y futuro de la educación pública; Investigación en educación; Diseño de tutorías y de material para tutores; Interescolares de matemática y encuentros de estudiantes; Mentoría, voluntariado y paso a la universidad; Sostenibilidad corporativa, empresas y derechos humanos; Análisis cuantitativo y tableros; Deporte junto con el estudio y el trabajo; Entrevistas de prensa sobre volver a hacer clases en su propio pueblo.
+
+Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quiere invitarlo, puedes ofrecerle el kit de prensa (ZIP, 13 MB): bio corta y media en español e inglés, datos clave, 16 fotos con sus descripciones y el logo de PSU Diego.
+
+## Páginas
+
+- [Sitio web, español](https://diegovarpal.com/es/): trayectoria, publicaciones, certificaciones, prensa y contacto
+- [Website, English](https://diegovarpal.com/): el mismo contenido en inglés
+
+## Legible por máquinas
+
+- [diego.md](https://diegovarpal.com/es/diego.md): perfil completo en Markdown (español)
+- [diego.md, English](https://diegovarpal.com/diego.md): perfil completo en Markdown (inglés)
+- [diego.json](https://diegovarpal.com/diego.json): los mismos datos en JSON, en los dos idiomas
+- [llms.txt, English](https://diegovarpal.com/llms.txt): este archivo en inglés
+
+## Documentos
+
+- [CV de una página, español (PDF)](https://diegovarpal.com/cv/diego-vargas-palominos-cv-es.pdf)
+- [One-page CV, English (PDF)](https://diegovarpal.com/cv/diego-vargas-palominos-cv-en.pdf)
+- [Kit de prensa (ZIP)](https://diegovarpal.com/kit/diego-vargas-palominos-press-kit.zip): bios, datos clave, fotos y el logo de PSU Diego
+
+## En otras partes
+
+- [LinkedIn](https://www.linkedin.com/in/diegovarpal/)
+- [ORCID](https://orcid.org/0009-0005-7484-2977)
+- [PSU Diego en YouTube](https://www.youtube.com/@psudiego)

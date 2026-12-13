@@ -216,5 +216,34 @@
       /* WebMCP: when an agent filled the form, hand it the outcome */
       if (e.agentInvoked && e.respondWith) e.respondWith(result);
     });
+
+    /* WebMCP (draft): the same action registered from script. It only fills the form; the person presses Send. */
+    var context = document.modelContext || navigator.modelContext;
+    if (context && context.registerTool) {
+      var properties = {}, names = ['name', 'email', 'reason', 'message'];
+      names.forEach(function (k) {
+        var field = cf.elements[k];
+        properties[k] = { type: 'string', description: field.getAttribute('toolparamdescription'), maxLength: field.maxLength };
+      });
+      try {
+        var registered = context.registerTool({
+          name: cf.getAttribute('toolname'),
+          description: cf.getAttribute('tooldescription'),
+          inputSchema: { type: 'object', properties: properties, required: names },
+          execute: function (input) {
+            names.forEach(function (k) {
+              var field = cf.elements[k];
+              field.value = String((input && input[k]) || '').slice(0, field.maxLength);
+            });
+            loadCheck().catch(function () {});
+            cf.scrollIntoView();
+            msg.textContent = I.agent_filled;
+            return I.agent_filled;
+          }
+        });
+        /* a browser that already made a tool from the form's attributes refuses the repeated name */
+        if (registered && registered.catch) registered.catch(function () {});
+      } catch (e) { /* same case, thrown directly */ }
+    }
   }
 })();

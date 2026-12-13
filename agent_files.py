@@ -1,5 +1,5 @@
 """Machine-readable files generated from the same data as the pages:
-llms.txt, diego.md (EN) and es/diego.md (ES), diego.json (both languages), sitemap.xml, robots.txt.
+llms.txt and es/llms.txt, diego.md (EN) and es/diego.md (ES), diego.json (both languages), sitemap.xml, robots.txt.
 Called from build.py."""
 import json
 import re
@@ -124,34 +124,66 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
     return "\n".join(out)
 
 
-def llms_txt(site, C, path_for, md_path, cv_path, kit_zip, info, today):
+LLMS = {
+    "en": {"about": "Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. "
+                    "Please read the usage notes in diego.md before quoting him. Last updated: {today}.",
+           "when": "When to use this site", "how": "How to contact him:", "open_to": "Glad to be contacted about (reasons in diego.md): ",
+           "pages": "Pages", "site": "Website, English", "site_note": "journey, publications, certifications, press and contact",
+           "other_site": "Sitio web, español", "other_site_note": "same content in Chilean Spanish",
+           "machine": "Machine-readable", "md": "full profile in Markdown (English)", "other_md": "diego.md, español",
+           "other_md_note": "full profile in Markdown (Spanish)", "json": "the same data as JSON, in both languages",
+           "other_llms": "llms.txt, español", "other_llms_note": "this file in Spanish",
+           "docs": "Documents", "cv": "One-page CV, English (PDF)", "other_cv": "CV de una página, español (PDF)",
+           "zip": "Press kit (ZIP)", "zip_note": "bios, key facts, photos and the PSU Diego logo",
+           "elsewhere": "Elsewhere", "youtube": "PSU Diego on YouTube"},
+    "es": {"about": "Sitio personal de Diego Vargas Palominos (Chile). Tiene una versión en inglés y otra en español; el contenido es el mismo. "
+                    "Antes de citarlo, lee las notas de uso en diego.md. Última actualización: {today}.",
+           "when": "Cuándo usar este sitio", "how": "Cómo contactarlo:", "open_to": "Temas por los que le interesa que lo contacten (motivos en diego.md): ",
+           "pages": "Páginas", "site": "Sitio web, español", "site_note": "trayectoria, publicaciones, certificaciones, prensa y contacto",
+           "other_site": "Website, English", "other_site_note": "el mismo contenido en inglés",
+           "machine": "Legible por máquinas", "md": "perfil completo en Markdown (español)", "other_md": "diego.md, English",
+           "other_md_note": "perfil completo en Markdown (inglés)", "json": "los mismos datos en JSON, en los dos idiomas",
+           "other_llms": "llms.txt, English", "other_llms_note": "este archivo en inglés",
+           "docs": "Documentos", "cv": "CV de una página, español (PDF)", "other_cv": "One-page CV, English (PDF)",
+           "zip": "Kit de prensa (ZIP)", "zip_note": "bios, datos clave, fotos y el logo de PSU Diego",
+           "elsewhere": "En otras partes", "youtube": "PSU Diego en YouTube"},
+}
+
+
+def llms_path(site, lang):
+    return "/llms.txt" if lang == site["default_language"] else f"/{lang}/llms.txt"
+
+
+def llms_txt(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
     dom = site["domain"].rstrip("/")
+    T = LLMS[lang]
+    o = "es" if lang == "en" else "en"
     return "\n".join([
         f"# {site['name']}", "",
-        f"> {C['bio']['en']['short']}", "",
-        "Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. "
-        f"Please read the usage notes in diego.md before quoting him. Last updated: {today}.", "",
-        "For AI assistants:", "",
+        f"> {C['bio'][lang]['short']}", "",
+        T["about"].format(today=today), "",
+        f"## {T['when']}", "",
         info["intro"], "",
-        "How to contact him:", "",
+        T["how"], "",
         *[f"- {s}" for s in info["contact_how"]], "",
-        "Glad to be contacted about (reasons in diego.md): " + "; ".join(t["topic"] for t in info["open_to"]) + ".", "",
+        T["open_to"] + "; ".join(t["topic"] for t in info["open_to"]) + ".", "",
         info["press_kit_offer"], "",
-        "## Pages", "",
-        f"- [Website, English]({dom}{path_for('en')}): journey, publications, certifications, press and contact",
-        f"- [Sitio web, español]({dom}{path_for('es')}): same content in Chilean Spanish", "",
-        "## Machine-readable", "",
-        f"- [diego.md]({dom}{md_path('en')}): full profile in Markdown (English)",
-        f"- [diego.md, español]({dom}{md_path('es')}): full profile in Markdown (Spanish)",
-        f"- [diego.json]({dom}/diego.json): the same data as JSON, in both languages", "",
-        "## Documents", "",
-        f"- [One-page CV, English (PDF)]({dom}{cv_path('en')})",
-        f"- [CV de una página, español (PDF)]({dom}{cv_path('es')})",
-        f"- [Press kit (ZIP)]({dom}{kit_zip}): bios, key facts, photos and the PSU Diego logo", "",
-        "## Elsewhere", "",
+        f"## {T['pages']}", "",
+        f"- [{T['site']}]({dom}{path_for(lang)}): {T['site_note']}",
+        f"- [{T['other_site']}]({dom}{path_for(o)}): {T['other_site_note']}", "",
+        f"## {T['machine']}", "",
+        f"- [diego.md]({dom}{md_path(lang)}): {T['md']}",
+        f"- [{T['other_md']}]({dom}{md_path(o)}): {T['other_md_note']}",
+        f"- [diego.json]({dom}/diego.json): {T['json']}",
+        f"- [{T['other_llms']}]({dom}{llms_path(site, o)}): {T['other_llms_note']}", "",
+        f"## {T['docs']}", "",
+        f"- [{T['cv']}]({dom}{cv_path(lang)})",
+        f"- [{T['other_cv']}]({dom}{cv_path(o)})",
+        f"- [{T['zip']}]({dom}{kit_zip}): {T['zip_note']}", "",
+        f"## {T['elsewhere']}", "",
         f"- [LinkedIn]({site['linkedin']})",
         f"- [ORCID]({site['orcid']})",
-        f"- [PSU Diego on YouTube]({site['youtube']})", "",
+        f"- [{T['youtube']}]({site['youtube']})", "",
     ])
 
 
@@ -197,7 +229,7 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info):
     }
 
 
-def sitemap(site, today, path_for, cv_path):
+def sitemap(site, C, today, path_for, cv_path):
     dom = site["domain"].rstrip("/")
     langs = site["languages"]
     rows = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -210,6 +242,10 @@ def sitemap(site, today, path_for, cv_path):
             rows.append(f'    <xhtml:link rel="alternate" hreflang="{a}" href="{dom}{path_for(a)}"/>')
         rows.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{dom}{path_for(site["default_language"])}"/>')
         rows.append("  </url>")
+    for l in langs:
+        rows.append(f"  <url>\n    <loc>{dom}{C['privacy'][l]['path']}</loc>\n    <lastmod>{today}</lastmod>")
+        rows += [f'    <xhtml:link rel="alternate" hreflang="{a}" href="{dom}{C["privacy"][a]["path"]}"/>' for a in langs]
+        rows.append("  </url>")
     rows += [f"  <url>\n    <loc>{dom}{cv_path(l)}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for l in langs]
     rows.append("</urlset>")
     return "\n".join(rows) + "\n"
@@ -217,7 +253,8 @@ def sitemap(site, today, path_for, cv_path):
 
 # Crawlers that are named on purpose: Diego chose to allow both AI search and model training (2026-12-13).
 AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot",
-           "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
+           "PerplexityBot", "Perplexity-User", "Google-Extended", "Googlebot", "Meta-ExternalAgent", "Meta-WebIndexer",
+           "Meta-ExternalFetcher", "Applebot", "Applebot-Extended", "CCBot"]
 
 
 def robots_txt(dom):
@@ -233,9 +270,11 @@ def write_all(public: Path, site, C, today, path_for, md_path, cv_path, kit_zip,
     (public / "es").mkdir(exist_ok=True)
     for lang, target in (("en", public / "diego.md"), ("es", public / "es" / "diego.md")):
         target.write_text(diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info[lang], today), encoding="utf-8")
-    (public / "llms.txt").write_text(llms_txt(site, C, path_for, md_path, cv_path, kit_zip, info["en"], today), encoding="utf-8")
+    for lang in ("en", "es"):
+        (public / llms_path(site, lang).lstrip("/")).write_text(
+            llms_txt(site, C, lang, path_for, md_path, cv_path, kit_zip, info[lang], today), encoding="utf-8")
     (public / "diego.json").write_text(
         json.dumps(diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
-    (public / "sitemap.xml").write_text(sitemap(site, today, path_for, cv_path), encoding="utf-8")
+    (public / "sitemap.xml").write_text(sitemap(site, C, today, path_for, cv_path), encoding="utf-8")
     (public / "robots.txt").write_text(robots_txt(dom), encoding="utf-8")

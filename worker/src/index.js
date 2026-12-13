@@ -84,6 +84,16 @@ function send(env, f, fromAgent) {
   });
 }
 
+// The log table, created on first use. The "accept" column came later, so an existing table gets it added.
+async function visitTable(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS visits (at TEXT NOT NULL, agent TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL, accept TEXT NOT NULL DEFAULT '')").run();
+  try {
+    await env.DB.prepare("ALTER TABLE visits ADD COLUMN accept TEXT NOT NULL DEFAULT ''").run();
+  } catch (e) {
+    if (!/duplicate column/i.test(e.message)) throw e;
+  }
+}
+
 // One row per visit of an agent to the site. Rows older than a year are removed.
 async function saveVisit(env, request) {
   if (!env.VISIT_KEY || request.headers.get('authorization') !== `Bearer ${env.VISIT_KEY}`) return 404;
@@ -92,10 +102,10 @@ async function saveVisit(env, request) {
   const agent = oneLine(data?.agent).slice(0, 40);
   const path = oneLine(data?.path).slice(0, 200);
   if (!agent || !path) return 400;
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (at TEXT NOT NULL, agent TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL)').run();
+  await visitTable(env);
   await env.DB.prepare('CREATE INDEX IF NOT EXISTS visits_at ON visits (at)').run();
-  await env.DB.prepare("INSERT INTO visits (at, agent, path, country) VALUES (datetime('now'), ?1, ?2, ?3)")
-    .bind(agent, path, oneLine(data.country).slice(0, 2)).run();
+  await env.DB.prepare("INSERT INTO visits (at, agent, path, country, accept) VALUES (datetime('now'), ?1, ?2, ?3, ?4)")
+    .bind(agent, path, oneLine(data.country).slice(0, 2), oneLine(data.accept).slice(0, 100)).run();
   await env.DB.prepare("DELETE FROM visits WHERE at < datetime('now', '-12 months')").run();
   return 204;
 }
@@ -109,10 +119,10 @@ async function exportVisits(env, request) {
     return new Response(null, { status: 404 });
   }
   // The table appears with the first visit; until then the file has only its header.
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (at TEXT NOT NULL, agent TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL)').run();
-  const { results } = await env.DB.prepare('SELECT at, agent, path, country FROM visits ORDER BY at').all();
-  const rows = results.map((r) => [chileTime.format(new Date(`${r.at.replace(' ', 'T')}Z`)), r.agent, r.path, r.country].map(cell).join(','));
-  return new Response(['fecha_chile,agente,ruta,pais', ...rows, ''].join('\n'), {
+  await visitTable(env);
+  const { results } = await env.DB.prepare('SELECT at, agent, path, country, accept FROM visits ORDER BY at').all();
+  const rows = results.map((r) => [chileTime.format(new Date(`${r.at.replace(' ', 'T')}Z`)), r.agent, r.path, r.country, r.accept].map(cell).join(','));
+  return new Response(['fecha_chile,agente,ruta,pais,accept', ...rows, ''].join('\n'), {
     headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' },
   });
 }

@@ -372,11 +372,12 @@ def url_quote(s: str) -> str:
 
 
 def footer_html(lang: str) -> str:
-    u = C["ui"][lang]
+    u, pv = C["ui"][lang], C["privacy"][lang]
     refs = "".join(f'<a class="ref" href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["name"])}</a>' for r in C["references"])
     return (f'<p><span class="small">{esc(u["references"])}</span> {refs}</p>'
             f'<p><a href="{cv_path(lang)}">{esc(u["cv_label"])}</a> &nbsp; '
-            f'<span class="small">{esc(u["agents_label"])} <a href="/llms.txt">llms.txt</a> · <a href="{md_path(lang)}">diego.md</a></span></p>')
+            f'<span class="small">{esc(u["agents_label"])} <a href="/llms.txt">llms.txt</a> · <a href="{md_path(lang)}">diego.md</a></span></p>'
+            f'<p class="small"><a href="{pv["path"]}">{esc(pv["title"])}</a></p>')
 
 
 def org(name: str, url: str = "") -> dict:
@@ -438,8 +439,8 @@ def vercel_config() -> dict:
         return rule(path_for(lang), header("Cache-Control", "public, max-age=0, must-revalidate"), header("Vary", "Accept, User-Agent"),
                     header("Link", f'<{md_path(lang)}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="alternate"; type="text/plain"'))
 
-    def markdown(lang: str) -> dict:
-        return rule(md_path(lang), header("Content-Type", "text/markdown; charset=utf-8"),
+    def markdown(lang: str, source: str) -> dict:
+        return rule(source, header("Content-Type", "text/markdown; charset=utf-8"),
                     header("Link", f'<{DOMAIN}{path_for(lang)}>; rel="canonical"'))
 
     forever = header("Cache-Control", "public, max-age=31536000, immutable")
@@ -451,6 +452,8 @@ def vercel_config() -> dict:
         "framework": None, "buildCommand": None, "installCommand": None,
         "outputDirectory": "public", "cleanUrls": True, "trailingSlash": True,
         "redirects": redirects,
+        # The home pages also answer to the ".md" suffix with the Markdown profile.
+        "rewrites": [{"source": path_for(lang) + "index.md", "destination": md_path(lang)} for lang in LANGS],
         "headers": [
             rule("/(.*)", header("X-Content-Type-Options", "nosniff"), header("Referrer-Policy", "strict-origin-when-cross-origin"),
                  header("X-Frame-Options", "DENY"), header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")),
@@ -458,8 +461,8 @@ def vercel_config() -> dict:
             rule("/fonts/(.*)", forever),
             rule("/(styles\\.css|site\\.js)", forever),
             rule("/(img|cv|kit|certificates)/(.*)", header("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400")),
-            *[markdown(lang) for lang in LANGS],
-            rule("/llms.txt", header("Content-Type", "text/plain; charset=utf-8")),
+            *[markdown(lang, source) for lang in LANGS for source in (md_path(lang), path_for(lang) + "index.md")],
+            rule("/(es/)?llms.txt", header("Content-Type", "text/plain; charset=utf-8")),
             rule("/robots.txt", header("Content-Type", "text/plain; charset=utf-8")),
             rule("/diego.json", header("Content-Type", "application/json; charset=utf-8")),
         ],
@@ -538,7 +541,7 @@ def page_html(lang: str, v: dict) -> str:
     nav = "".join(f'<a href="{n["href"]}">{esc(n["label"])}</a>' for n in u["nav"])
     lang_btn = ('<b>ES</b> | EN' if lang == "es" else 'ES | <b>EN</b>')
     i18n = {k: u[k] for k in ("pause", "play", "photo_alt", "show_all", "show_summary", "showing", "copied", "copy_error",
-                              "sending", "sent", "send_error", "check_wait")}
+                              "sending", "sent", "send_error", "check_wait", "agent_filled")}
     i18n.update({"total": total_n, "summary_total": summary_n})
     return f'''<!DOCTYPE html>
 <html lang="{"en" if lang == "en" else "es-CL"}">
@@ -568,6 +571,41 @@ def page_html(lang: str, v: dict) -> str:
 <div id="lb" role="dialog" aria-modal="true" aria-label="{esc(u["photo_alt"])}"><div id="lbbox"></div><button class="btn" type="button" id="lbx">{esc(u["close_photo"])}</button></div>
 <script type="application/json" id="i18n">{json.dumps(i18n, ensure_ascii=False)}</script>
 <script src="/site.js?v={v["js"]}" defer></script>
+</body>
+</html>
+'''
+
+
+def privacy_html(lang: str, v: dict) -> str:
+    """A short text page: what the form and the visit log keep."""
+    u, pv = C["ui"][lang], C["privacy"][lang]
+    alt = other(lang)
+    email = SITE["email"]
+    mail = f'<a href="mailto:{esc(email)}">{esc(email)}</a>'
+    items = "".join(f"<li>{esc(t).replace(esc(email), mail)}</li>" for t in pv["items"])
+    links = "".join(f'<link rel="alternate" hreflang="{x}" href="{DOMAIN}{C["privacy"][x]["path"]}">\n' for x in LANGS)
+    lang_btn = '<b>ES</b> | EN' if lang == "es" else 'ES | <b>EN</b>'
+    return f'''<!DOCTYPE html>
+<html lang="{"en" if lang == "en" else "es-CL"}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(pv["title"])} · {esc(SITE["name"])}</title>
+<meta name="description" content="{esc(pv["items"][0])}">
+<meta name="theme-color" content="#0e1013">
+<link rel="canonical" href="{DOMAIN}{pv["path"]}">
+{links}<link rel="alternate" hreflang="x-default" href="{DOMAIN}{C["privacy"][SITE["default_language"]]["path"]}">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css?v={v["css"]}">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="name" href="{path_for(lang)}">{esc(SITE["name"])}</a>
+<a class="lang" href="{C["privacy"][alt]["path"]}" hreflang="{"en" if alt == "en" else "es-CL"}" lang="{"en" if alt == "en" else "es"}" aria-label="{esc(u["switch_label"])}">{lang_btn}</a>
+</div></header>
+<main><section class="legal"><div class="wrap"><h1>{esc(pv["title"])}</h1><ul>{items}</ul></div></section></main>
+<footer><div class="wrap">{footer_html(lang)}</div></footer>
 </body>
 </html>
 '''
@@ -605,6 +643,9 @@ def main() -> None:
         target = PUBLIC / path_for(lang).strip("/") / "index.html" if lang != SITE["default_language"] else PUBLIC / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page_html(lang, v), encoding="utf-8")
+        legal = PUBLIC / C["privacy"][lang]["path"].strip("/") / "index.html"
+        legal.parent.mkdir(parents=True, exist_ok=True)
+        legal.write_text(privacy_html(lang, v), encoding="utf-8")
     (PUBLIC / "404.html").write_text(not_found_html(v), encoding="utf-8")
     agent_files.write_all(PUBLIC, SITE, C, UPDATED, path_for, md_path, cv_path, KIT_ZIP, STUDENT_IDS)
     (ROOT / "vercel.json").write_text(json.dumps(vercel_config(), indent=2) + "\n", encoding="utf-8")

@@ -22,12 +22,12 @@ const ua = (name, extra = {}) => ({ 'user-agent': `Mozilla/5.0 (compatible; ${na
 test('an assistant gets Markdown on the home pages and is noted', async () => {
   const r = await visit('/es/', ua('ChatGPT-User', { 'x-vercel-ip-country': 'BR' }));
   assert.equal(r.rewrite, 'https://site.test/es/diego.md');
-  assert.deepEqual(JSON.parse(r.calls[0].body), { agent: 'ChatGPT-User', path: '/es/', country: 'BR' });
+  assert.deepEqual(JSON.parse(r.calls[0].body), { agent: 'ChatGPT-User', path: '/es/', country: 'BR', accept: '' });
   assert.match(r.calls[0].url, /\/visit$/);
 });
 
 test('files are served as asked, never swapped for the profile', async () => {
-  for (const path of ['/llms.txt', '/diego.json', '/cv/a.pdf', '/kit/a.zip', '/es/diego.md']) {
+  for (const path of ['/llms.txt', '/es/llms.txt', '/index.md', '/es/index.md', '/diego.json', '/cv/a.pdf', '/kit/a.zip', '/es/diego.md']) {
     const r = await visit(path, ua('Claude-User'));
     assert.equal(r.next, '1', path);
     assert.equal(r.rewrite, null, path);
@@ -36,11 +36,18 @@ test('files are served as asked, never swapped for the profile', async () => {
 });
 
 test('collectors and search engines are noted and get the normal page', async () => {
-  for (const name of ['ClaudeBot', 'GPTBot', 'Googlebot', 'bingbot']) {
+  for (const name of ['ClaudeBot', 'GPTBot', 'Googlebot', 'bingbot', 'meta-webindexer']) {
     const r = await visit('/', ua(name));
     assert.equal(r.next, '1', name);
     assert.equal(r.calls.length, 1, name);
   }
+});
+
+test('the Accept header is noted, cut to 100 characters, and nothing else from the request', async () => {
+  const r = await visit('/', ua('Claude-User', { accept: 'text/html,' + 'x'.repeat(200), cookie: 'a=1', 'x-forwarded-for': '1.2.3.4' }));
+  const body = JSON.parse(r.calls[0].body);
+  assert.deepEqual(Object.keys(body), ['agent', 'path', 'country', 'accept']);
+  assert.equal(body.accept.length, 100);
 });
 
 test('a person with a browser is never noted', async () => {
