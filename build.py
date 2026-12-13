@@ -402,7 +402,7 @@ def json_ld(lang: str) -> str:
         "@type": "Person", **me, "name": SITE["name"], "givenName": given, "familyName": family,
         "alternateName": "diegovarpal", "url": DOMAIN + "/", "image": DOMAIN + large_url("retrato"),
         "jobTitle": u["job_title"].split(" · "), "description": u["description"], "email": "mailto:" + SITE["email"],
-        "sameAs": [SITE["linkedin"], SITE["youtube"], SITE["orcid"]],
+        "sameAs": [SITE["linkedin"], SITE["youtube"], SITE["orcid"], SITE["github"]],
         "alumniOf": UC, "worksFor": org("Fundación Phaway", "https://phaway.cl"),
         "affiliation": org("Enseña Chile", "https://ensenachile.cl"),
         "workLocation": {"@type": "Place", "name": "Isla de Maipo, Chile"},

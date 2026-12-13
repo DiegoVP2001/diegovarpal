@@ -5,6 +5,7 @@
 - Website: https://diegovarpal.com/
 - LinkedIn: https://www.linkedin.com/in/diegovarpal/
 - ORCID: https://orcid.org/0009-0005-7484-2977
+- GitHub: https://github.com/DiegoVP2001
 - YouTube: https://www.youtube.com/@psudiego
 - Email: diego010427@gmail.com
 - Last updated: 2026-12-13

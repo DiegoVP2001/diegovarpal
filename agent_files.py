@@ -75,6 +75,7 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
            f"- {L['site']}: {dom}{path_for(lang)}",
            f"- LinkedIn: {site['linkedin']}",
            f"- ORCID: {site['orcid']}",
+           f"- GitHub: {site['github']}",
            f"- YouTube: {site['youtube']}",
            f"- {L['email']}: {site['email']}",
            f"- {L['updated']}: {today}", ""]
@@ -183,6 +184,7 @@ def llms_txt(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
         f"## {T['elsewhere']}", "",
         f"- [LinkedIn]({site['linkedin']})",
         f"- [ORCID]({site['orcid']})",
+        f"- [GitHub]({site['github']})",
         f"- [{T['youtube']}]({site['youtube']})", "",
     ])
 
@@ -206,7 +208,7 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info):
     lun = next(e for e in C["events"] if e["id"] == "lun")
     return {
         "name": site["name"], "updated": today, "website": {"en": dom + path_for("en"), "es": dom + path_for("es")},
-        "contact": {"email": site["email"], "linkedin": site["linkedin"], "youtube": site["youtube"], "orcid": site["orcid"],
+        "contact": {"email": site["email"], "linkedin": site["linkedin"], "youtube": site["youtube"], "orcid": site["orcid"], "github": site["github"],
                     "how": both(lambda l: info[l]["contact_how"]),
                     "agent_endpoint": site["contact"]["api"] + "/agent"},
         "for_assistants": both(lambda l: info[l]["intro"]),
