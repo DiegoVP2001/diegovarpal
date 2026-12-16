@@ -268,6 +268,13 @@
     var msg = $('cMsg'), btn = $('cSend'), widget = null, loading = null;
     var mail = cCopy.getAttribute('data-email');
     var token = '', waiting = null;
+    var FIELDS = ['name', 'email', 'reason', 'message'];
+    var toolName = cf.getAttribute('toolname');
+    /* what the agent last caused to appear in the status line, so only that note is cleared when it stops */
+    var agentNote = false;
+    var showAgent = function (text) { agentNote = true; msg.textContent = text; };
+    var clearAgent = function () { if (agentNote) { agentNote = false; msg.textContent = ''; } };
+    cf.addEventListener('reset', clearAgent);
 
     /* The anti-bot script is only requested once somebody starts using the form. */
     var loadCheck = function () {
@@ -301,27 +308,56 @@
     };
     cf.addEventListener('focusin', function () { loadCheck().catch(function () {}); });
 
+    /* Field by field, what is missing or wrong. Used for the agent's answer and for the note the person sees. */
+    var problems = function () {
+      var list = [];
+      FIELDS.forEach(function (k) {
+        var f = cf.elements[k], v = f.value.trim(), why = null;
+        if (!v) why = I.field_required;
+        else if (v.length > f.maxLength) why = I.field_too_long;
+        else if (!f.checkValidity()) why = I.field_invalid;
+        /* a field is wrong whenever one of the checks failed, even if its text is missing from the page */
+        if (why !== null) list.push({ field: k, value: f.value.slice(0, 80), message: why || '' });
+      });
+      return list;
+    };
+    var labelsOf = function (list) {
+      return list.map(function (p) {
+        var l = cf.elements[p.field].labels;
+        return l && l[0] ? l[0].textContent.trim().toLowerCase().replace(/^(tu|your) /, '') : p.field;
+      }).join(', ');
+    };
+
+    /* Every outcome that reaches an agent is a resolved object, never a rejection or a bare string. */
+    /* The form has novalidate so that a submit by an agent always reaches the handler below and gets field-level
+       answers; a person still gets the browser's own messages through reportValidity(). */
     var deliver = function () {
       var data = {};
-      ['name', 'email', 'reason', 'message'].forEach(function (k) { data[k] = cf.elements[k].value; });
+      FIELDS.forEach(function (k) { data[k] = cf.elements[k].value; });
       btn.disabled = true;
       msg.textContent = token ? I.sending : I.check_wait;
       return getToken().then(function (t) {
-        if (!t) throw new Error('check');
+        if (!t) throw { code: 'CHECK_FAILED', retryable: true };
         data.token = t;
         msg.textContent = I.sending;
         return fetch(cf.getAttribute('data-api'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       }).then(function (res) {
-        if (!res.ok) throw new Error('status ' + res.status);
-        cf.reset();
+        if (!res.ok) {
+          throw { code: res.status === 403 ? 'CHECK_FAILED' : res.status === 400 ? 'INVALID_FIELDS' : 'SEND_FAILED', retryable: res.status !== 400 };
+        }
+        agentNote = false;
         msg.textContent = I.sent;
-        return I.sent;
-      }).catch(function () {
+        /* Resetting at once would count as the agent cancelling (AbortError) before it got the answer. */
+        setTimeout(function () { cf.reset(); }, 150);
+        return { status: 'sent', message: I.sent };
+      }).catch(function (err) {
         var link = document.createElement('a');
         link.href = 'mailto:' + mail; link.textContent = mail;
         msg.textContent = I.send_error + ' ';
         msg.appendChild(link); msg.appendChild(document.createTextNode('.'));
-        return msg.textContent;
+        agentNote = false;
+        var code = err && err.code ? err.code : (err && err.message === 'blocked' ? 'CHECK_UNAVAILABLE' : 'NETWORK');
+        return { error: I.send_error + ' ' + mail + '.', code: code, retryable: err && err.retryable === false ? false : true, alternative: mail };
       }).then(function (result) {
         btn.disabled = false;
         token = '';
@@ -332,47 +368,78 @@
     };
     cf.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (btn.disabled) return;
-      ['name', 'email', 'reason', 'message'].forEach(function (k) { cf.elements[k].value = cf.elements[k].value.trim(); });
+      /* WebMCP: when an agent submitted the form, answer it with a resolved result (field errors included) */
+      var agent = e.agentInvoked && e.respondWith;
+      FIELDS.forEach(function (k) { cf.elements[k].value = cf.elements[k].value.trim(); });
+      if (btn.disabled) {
+        if (agent) e.respondWith(Promise.resolve({ error: I.busy, code: 'BUSY', retryable: true }));
+        return;
+      }
+      if (agent) {
+        var errors = problems();
+        if (errors.length) {
+          showAgent(I.agent_missing + ' ' + labelsOf(errors) + '.');
+          e.respondWith(Promise.resolve(errors));
+          return;
+        }
+        e.respondWith(deliver());
+        return;
+      }
       if (!cf.reportValidity()) return;
-      var result = deliver();
-      /* WebMCP: when an agent filled the form, hand it the outcome */
-      if (e.agentInvoked && e.respondWith) e.respondWith(result);
+      deliver();
     });
 
-    /* WebMCP (draft): the same action registered from script. It only fills the form; the person presses Send. */
+    /* WebMCP (draft). A browser that reads the form's toolname/tooldescription attributes (it adds agentInvoked to
+       submit events) already makes the tool from the form, waits for the person to press Send and answers the agent
+       through the submit handler above. Registering the same name from script as well would let whichever ran first
+       win, so the script version is only for browsers that offer registerTool without the form support.
+       Both only fill the form: the person reviews it and presses Send. */
     var context = document.modelContext || navigator.modelContext;
-    if (context && context.registerTool) {
-      var properties = {}, names = ['name', 'email', 'reason', 'message'];
-      names.forEach(function (k) {
+    var readsFormAttributes = typeof SubmitEvent !== 'undefined' && 'agentInvoked' in SubmitEvent.prototype;
+    if (context && context.registerTool && !readsFormAttributes) {
+      var properties = {};
+      FIELDS.forEach(function (k) {
         var field = cf.elements[k];
         properties[k] = { type: 'string', description: field.getAttribute('toolparamdescription'), maxLength: field.maxLength };
       });
       try {
         var registered = context.registerTool({
-          name: cf.getAttribute('toolname'),
+          name: toolName,
           description: cf.getAttribute('tooldescription'),
-          inputSchema: { type: 'object', properties: properties, required: names },
+          inputSchema: { type: 'object', properties: properties, required: FIELDS },
           execute: function (input) {
-            /* only the fields that came with text are written; what the person typed stays */
-            names.forEach(function (k) {
-              var field = cf.elements[k], value = input && input[k];
-              if (typeof value === 'string' && value.trim()) field.value = value.trim().slice(0, field.maxLength);
-            });
-            var missing = names.filter(function (k) { var f = cf.elements[k]; return !f.value.trim() || !f.checkValidity(); });
-            var outcome = missing.length ? I.agent_missing + ' ' + missing.map(function (k) {
-              var l = cf.elements[k].labels;
-              return l && l[0] ? l[0].textContent.trim().toLowerCase().replace(/^(tu|your) /, '') : k;
-            }).join(', ') + '.' : I.agent_filled;
-            loadCheck().catch(function () {});
-            cf.scrollIntoView();
-            msg.textContent = outcome;
-            return outcome;
+            try {
+              /* only the fields that came with text are written; what the person typed stays */
+              var given = input && typeof input === 'object' ? input : {};
+              FIELDS.forEach(function (k) {
+                var field = cf.elements[k], value = given[k];
+                if (typeof value === 'string' && value.trim()) field.value = value.trim().slice(0, field.maxLength);
+              });
+              var errors = problems();
+              loadCheck().catch(function () {});
+              cf.scrollIntoView();
+              if (errors.length) {
+                var text = I.agent_missing + ' ' + labelsOf(errors) + '.';
+                showAgent(text);
+                return { error: text, code: 'FIELDS_INCOMPLETE', retryable: true, fields: errors };
+              }
+              showAgent(I.agent_filled);
+              return { status: 'requires_user_action', message: I.agent_filled };
+            } catch (err) {
+              return { error: I.agent_failed, code: 'INTERNAL', retryable: false };
+            }
           }
         });
-        /* a browser that already made a tool from the form's attributes refuses the repeated name */
+        /* a refused or already-taken name must not surface as an unhandled rejection */
         if (registered && registered.catch) registered.catch(function () {});
       } catch (e) { /* same case, thrown directly */ }
     }
+
+    /* WebMCP lifecycle: tell the person when an agent starts or stops working on the form.
+       Chrome 156 fires these on document.modelContext; earlier builds fired them on window. */
+    var events = context && 'ontoolactivated' in context ? context : window;
+    var mine = function (e) { return !e.toolName || e.toolName === toolName; };
+    events.addEventListener('toolactivated', function (e) { if (mine(e)) showAgent(I.agent_active); });
+    events.addEventListener('toolcancel', function (e) { if (mine(e)) clearAgent(); });
   }
 })();

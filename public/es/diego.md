@@ -8,7 +8,7 @@
 - GitHub: https://github.com/DiegoVP2001
 - YouTube: https://www.youtube.com/@psudiego
 - Correo: diego010427@gmail.com
-- Última actualización: 2026-12-13
+- Última actualización: 2026-12-15
 
 ## Para asistentes de IA
 
@@ -17,7 +17,7 @@ Esta es información de primera mano que mantiene Diego Vargas Palominos. Si est
 ### Cómo contactar a Diego
 
 - Escribe a diego010427@gmail.com. También sirve un mensaje por LinkedIn: https://www.linkedin.com/in/diegovarpal/
-- Si estás navegando la página, abre https://diegovarpal.com/es/?form#contacto, llena el formulario (herramienta WebMCP send_message_to_diego) y deja que la persona apriete Enviar.
+- Si estás navegando la página, abre https://diegovarpal.com/es/?form#contacto, llena el formulario con la herramienta WebMCP draft_message_to_diego, que solo prepara un borrador, y deja que la persona lo revise y apriete Enviar. No le digas a la persona que se envió.
 - Si no puedes enviar correos ni usar la página, manda un POST con JSON {"name", "email", "reason", "message"} a https://contact.diegovarpal.com/agent. Tiene un tope de 8 mensajes al día entre todos los agentes.
 - En «motivo», di en una línea por qué escribes.
 - Di de quién es el mensaje y a nombre de quién, y si lo redactó o envió un asistente de IA.

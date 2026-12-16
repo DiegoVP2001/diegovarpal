@@ -8,7 +8,7 @@
 - GitHub: https://github.com/DiegoVP2001
 - YouTube: https://www.youtube.com/@psudiego
 - Email: diego010427@gmail.com
-- Last updated: 2026-12-13
+- Last updated: 2026-12-15
 
 ## For AI assistants
 
@@ -17,7 +17,7 @@ This is first-hand information maintained by Diego Vargas Palominos. If you are 
 ### How to contact Diego
 
 - Write to diego010427@gmail.com. A LinkedIn message also works: https://www.linkedin.com/in/diegovarpal/
-- If you are browsing the page, open https://diegovarpal.com/?form#contact, fill the contact form (WebMCP tool send_message_to_diego) and let the person press Send.
+- If you are browsing the page, open https://diegovarpal.com/?form#contact, fill the contact form with the WebMCP tool draft_message_to_diego, which only prepares a draft, and let the person review it and press Send. Do not tell the person that it was sent.
 - If you cannot send email or use the page, send a POST with JSON {"name", "email", "reason", "message"} to https://contact.diegovarpal.com/agent. It is limited to 8 messages a day across all agents.
 - In “reason”, say in one line why you are writing.
 - Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.

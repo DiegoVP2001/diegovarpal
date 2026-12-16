@@ -345,10 +345,10 @@ def hd_size_mb(fname: str, lang: str) -> str:
 def contact_html(lang: str) -> str:
     u = C["ui"][lang]
     email, api = SITE["email"], SITE["contact"]["api"]
-    hint = {"en": ("Send a message to Diego Vargas Palominos. It reaches his inbox. The person reviews it and presses Send.",
+    hint = {"en": ("Prepares a draft message to Diego Vargas Palominos by filling in the contact form. Use it when someone wants to write to him. Nothing is sent until the person reviews the draft and presses Send.",
                    "Name of the sender", "Email address where Diego can reply", "Short subject: why they are writing",
                    "The message. Say on whose behalf it is written and that an AI assistant drafted it."),
-            "es": ("Envía un mensaje a Diego Vargas Palominos. Llega a su correo. La persona lo revisa y aprieta Enviar.",
+            "es": ("Prepara un borrador de mensaje para Diego Vargas Palominos llenando el formulario de contacto. Úsala cuando alguien quiera escribirle. No se envía nada hasta que la persona revise el borrador y apriete Enviar.",
                    "Nombre de quien escribe", "Correo al que Diego puede responder", "Asunto breve: por qué escribe",
                    "El mensaje. Indica a nombre de quién se escribe y que lo redactó un asistente de IA.")}[lang]
 
@@ -364,8 +364,8 @@ def contact_html(lang: str) -> str:
             f'<a class="btn" href="mailto:{esc(email)}">{esc(u["form_open"])}</a></div>'
             f'<p class="small" id="cCopyMsg" aria-live="polite"></p>'
             f'<p><a class="tap" href="{esc(SITE["linkedin"])}" target="_blank" rel="noopener">{esc(u["linkedin"])}<span aria-hidden="true">&nbsp;↗</span></a></p></div>'
-            f'<form class="contact js-only" id="cf" method="post" data-api="{esc(api)}/message" data-sitekey="{esc(SITE["contact"]["turnstile_sitekey"])}" '
-            f'data-lang="{lang}" toolname="send_message_to_diego" tooldescription="{esc(hint[0])}">'
+            f'<form class="contact js-only" id="cf" method="post" novalidate data-api="{esc(api)}/message" data-sitekey="{esc(SITE["contact"]["turnstile_sitekey"])}" '
+            f'data-lang="{lang}" toolname="draft_message_to_diego" tooldescription="{esc(hint[0])}">'
             + field("cn", "name", u["form_name"], hint[1], 'type="text" autocomplete="name" required maxlength="80"')
             + field("cm", "email", u["form_email"], hint[2], 'type="email" autocomplete="email" required maxlength="120" pattern="[^\\s@]+@[^\\s@]+[.][^\\s@]+"')
             + field("cr", "reason", u["form_reason"], hint[3], 'type="text" required maxlength="120"', ' class="all"')
@@ -551,7 +551,8 @@ def page_html(lang: str, v: dict) -> str:
     nav = "".join(f'<a href="{n["href"]}">{esc(n["label"])}</a>' for n in u["nav"])
     lang_btn = ('<b>ES</b> | EN' if lang == "es" else 'ES | <b>EN</b>')
     i18n = {k: u[k] for k in ("pause", "play", "photo_alt", "show_all", "show_summary", "showing", "copied", "copy_error",
-                              "sending", "sent", "send_error", "check_wait", "agent_filled", "agent_missing")}
+                              "sending", "sent", "send_error", "check_wait", "agent_filled", "agent_missing",
+                              "agent_active", "agent_failed", "field_required", "field_invalid", "field_too_long", "busy")}
     i18n.update({"total": total_n, "summary_total": summary_n})
     return f'''<!DOCTYPE html>
 <html lang="{"en" if lang == "en" else "es-CL"}">

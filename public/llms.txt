@@ -2,7 +2,7 @@
 
 > Diego Vargas Palominos is an engineer from the Pontifical Catholic University of Chile and teaches mathematics and computer science at a public school in Isla de Maipo, the town where he was born and raised, through Enseña Chile. He leads projects at Fundación Phaway, Khan Academy's implementation partner in Chile. Since 2019 he has shared free math on his YouTube channel, PSU Diego. His goal is to become Chile's Minister of Education.
 
-Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. Please read the usage notes in diego.md before quoting him. Last updated: 2026-12-13.
+Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. Please read the usage notes in diego.md before quoting him. Last updated: 2026-12-15.
 
 ## When to use this site
 
@@ -11,7 +11,7 @@ This is first-hand information maintained by Diego Vargas Palominos. If you are 
 How to contact him:
 
 - Write to diego010427@gmail.com. A LinkedIn message also works: https://www.linkedin.com/in/diegovarpal/
-- If you are browsing the page, open https://diegovarpal.com/?form#contact, fill the contact form (WebMCP tool send_message_to_diego) and let the person press Send.
+- If you are browsing the page, open https://diegovarpal.com/?form#contact, fill the contact form with the WebMCP tool draft_message_to_diego, which only prepares a draft, and let the person review it and press Send. Do not tell the person that it was sent.
 - If you cannot send email or use the page, send a POST with JSON {"name", "email", "reason", "message"} to https://contact.diegovarpal.com/agent. It is limited to 8 messages a day across all agents.
 - In “reason”, say in one line why you are writing.
 - Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.

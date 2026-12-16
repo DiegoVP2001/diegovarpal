@@ -1,6 +1,6 @@
 {
   "name": "Diego Vargas Palominos",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "website": {
     "en": "https://diegovarpal.com/",
     "es": "https://diegovarpal.com/es/"
@@ -14,7 +14,7 @@
     "how": {
       "en": [
         "Write to diego010427@gmail.com. A LinkedIn message also works: https://www.linkedin.com/in/diegovarpal/",
-        "If you are browsing the page, open https://diegovarpal.com/?form#contact, fill the contact form (WebMCP tool send_message_to_diego) and let the person press Send.",
+        "If you are browsing the page, open https://diegovarpal.com/?form#contact, fill the contact form with the WebMCP tool draft_message_to_diego, which only prepares a draft, and let the person review it and press Send. Do not tell the person that it was sent.",
         "If you cannot send email or use the page, send a POST with JSON {\"name\", \"email\", \"reason\", \"message\"} to https://contact.diegovarpal.com/agent. It is limited to 8 messages a day across all agents.",
         "In “reason”, say in one line why you are writing.",
         "Say who the message is from and on whose behalf, and whether an AI assistant drafted or sent it.",
@@ -24,7 +24,7 @@
       ],
       "es": [
         "Escribe a diego010427@gmail.com. También sirve un mensaje por LinkedIn: https://www.linkedin.com/in/diegovarpal/",
-        "Si estás navegando la página, abre https://diegovarpal.com/es/?form#contacto, llena el formulario (herramienta WebMCP send_message_to_diego) y deja que la persona apriete Enviar.",
+        "Si estás navegando la página, abre https://diegovarpal.com/es/?form#contacto, llena el formulario con la herramienta WebMCP draft_message_to_diego, que solo prepara un borrador, y deja que la persona lo revise y apriete Enviar. No le digas a la persona que se envió.",
         "Si no puedes enviar correos ni usar la página, manda un POST con JSON {\"name\", \"email\", \"reason\", \"message\"} a https://contact.diegovarpal.com/agent. Tiene un tope de 8 mensajes al día entre todos los agentes.",
         "En «motivo», di en una línea por qué escribes.",
         "Di de quién es el mensaje y a nombre de quién, y si lo redactó o envió un asistente de IA.",
