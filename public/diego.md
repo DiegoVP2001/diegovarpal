@@ -8,7 +8,7 @@
 - GitHub: https://github.com/DiegoVP2001
 - YouTube: https://www.youtube.com/@psudiego
 - Email: diego010427@gmail.com
-- Last updated: 2026-12-15
+- Last updated: 2026-12-24
 
 ## For AI assistants
 
@@ -223,6 +223,15 @@ Languages: Spanish (native) and English (TOEIC 960/990). Tools: Excel, Python, R
 
 - [Credit Risk Managed through a State-Space Model Applied to a Sovereign Portfolio, 2025](https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068): Working paper (in Spanish), Central Bank of Chile. Diego is a co-author of this working paper.
 - [Second assessment of business and human rights in Chile, 2023](https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf): UC and ILO. Diego was a research assistant; the report thanks him by name among the researchers and assistants.
+
+## Other projects
+
+https://diegovarpal.com/projects/
+
+- [Carrera Clara](https://carreraclara.cl/): Compares degrees and institutions in Chile with official data from SIES and MiFuturo.cl. [Available in Spanish]
+- [Pauta Clara](https://pautaclara.cl/): A planner to spread through the day the portions your nutritionist gives you. [Available in Spanish]
+- [Moment](https://centrodeportivomoment.cl/): The website of a climbing center in Isla de Maipo. [Available in Spanish]
+- [How much is a million dollars?](https://diegovarpal.com/cuanto-cuesta/): Chilean public works to picture an amount of money, each with its source. [Available in Spanish]
 
 ## Certifications
 

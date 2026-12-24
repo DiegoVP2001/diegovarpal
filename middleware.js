@@ -14,7 +14,8 @@ export const config = {
 
 // Only these are noted in the visit log, and only these exist among the addresses above.
 const LOGGED = /^\/(es\/)?$|^\/(es\/)?(index\.md|diego\.md|llms\.txt)$|^\/diego\.json$|^\/(cv|kit)\/[^/]+$/;
-const OTHER_PAGES = ['/es', '/privacy', '/privacy/', '/es/privacidad', '/es/privacidad/', '/en', '/en/'];
+const OTHER_PAGES = ['/es', '/privacy', '/privacy/', '/es/privacidad', '/es/privacidad/', '/en', '/en/', '/cuanto-cuesta', '/cuanto-cuesta/',
+  '/projects', '/projects/', '/es/proyectos', '/es/proyectos/'];
 
 const notFound = () => new Response([
   '# Page not found / No encontré esta página', '',

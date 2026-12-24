@@ -8,7 +8,7 @@
 - GitHub: https://github.com/DiegoVP2001
 - YouTube: https://www.youtube.com/@psudiego
 - Correo: diego010427@gmail.com
-- Última actualización: 2026-12-15
+- Última actualización: 2026-12-24
 
 ## Para asistentes de IA
 
@@ -223,6 +223,15 @@ Idiomas: español (nativo) e inglés (TOEIC 960/990). Herramientas: Excel, Pytho
 
 - [Riesgo de Crédito Gestionado por Medio de un Modelo de Espacio-Estado Aplicado a un Portafolio Soberano, 2025](https://www.bcentral.cl/contenido/-/detalle/publicaciones/investigacion-economica/documento-de-trabajo-1068): Documento de trabajo, Banco Central de Chile. Diego es coautor de este documento de trabajo.
 - [Segundo diagnóstico de empresas y derechos humanos en Chile, 2023](https://sostenibilidadcorporativa.uc.cl/images/investigacion/2_Diagnstico_Empresas_y_DDHH_Chile_2023_UC_OIT.pdf): UC y OIT. Diego fue asistente de investigación; el informe le agradece por nombre entre los investigadores y ayudantes.
+
+## Otros proyectos
+
+https://diegovarpal.com/es/proyectos/
+
+- [Carrera Clara](https://carreraclara.cl/): Compara carreras e instituciones con datos oficiales de SIES y MiFuturo.cl. [Disponible en español]
+- [Pauta Clara](https://pautaclara.cl/): Un planificador para repartir en el día las porciones que te indica tu nutricionista. [Disponible en español]
+- [Moment](https://centrodeportivomoment.cl/): La página de un centro de escalada en Isla de Maipo. [Disponible en español]
+- [¿Cuánto es un millón de dólares?](https://diegovarpal.com/cuanto-cuesta/): Obras públicas de Chile para imaginarse un monto, cada una con su fuente. [Disponible en español]
 
 ## Certificaciones
 

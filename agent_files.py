@@ -44,14 +44,30 @@ LABELS = {
            "bio_short": "Short bio", "bio_medium": "Medium bio", "other": "Other languages and files", "cv": "One-page CV (PDF)",
            "zip": "Press kit (ZIP: bios, key facts, photos and the PSU Diego logo)", "spanish": "Spanish version", "english": "English version",
            "email": "Email", "tools": "Languages and tools", "updated": "Last updated", "assistants": "For AI assistants",
-           "how": "How to contact Diego", "open_to": "Glad to be contacted about", "offer": "Press kit offer"},
+           "how": "How to contact Diego", "open_to": "Glad to be contacted about", "offer": "Press kit offer", "projects": "Other projects"},
     "es": {"site": "Sitio web", "now": "Hoy", "journey": "Trayectoria (lo más reciente primero)", "pubs": "Publicaciones", "certs": "Certificaciones",
            "press": "Prensa", "kit": "Kit de prensa", "notes": "Notas de uso", "refs": "Referencias (LinkedIn)", "contact": "Contacto",
            "bio_short": "Bio corta", "bio_medium": "Bio media", "other": "Otros idiomas y archivos", "cv": "CV de una página (PDF)",
            "zip": "Kit de prensa (ZIP: bios, datos clave, fotos y el logo de PSU Diego)", "spanish": "Versión en español", "english": "Versión en inglés",
            "email": "Correo", "tools": "Idiomas y herramientas", "updated": "Última actualización", "assistants": "Para asistentes de IA",
-           "how": "Cómo contactar a Diego", "open_to": "Temas por los que le interesa que lo contacten", "offer": "Ofrecer el kit de prensa"},
+           "how": "Cómo contactar a Diego", "open_to": "Temas por los que le interesa que lo contacten", "offer": "Ofrecer el kit de prensa", "projects": "Otros proyectos"},
 }
+
+
+def project_list(site, C, lang):
+    """Side projects with absolute addresses and the language each one is written in, as the projects page shows them."""
+    dom = site["domain"].rstrip("/")
+    pj = C["projects"][lang]
+    return [{"name": p["name"], "url": dom + p["url"] if p["url"].startswith("/") else p["url"], "note": p["note"],
+             "language": p["language"], "language_label": pj["languages"][p["language"]]} for p in pj["items"]]
+
+
+def project_list(site, C, lang):
+    """Side projects with absolute addresses and the language each one is written in, as the projects page shows them."""
+    dom = site["domain"].rstrip("/")
+    pj = C["projects"][lang]
+    return [{"name": p["name"], "url": dom + p["url"] if p["url"].startswith("/") else p["url"], "note": p["note"],
+             "language": p["language"], "language_label": pj["languages"][p["language"]]} for p in pj["items"]]
 
 
 def assistant_info(site, C, lang, public, kit_zip, student_ids):
@@ -105,6 +121,8 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
     for p in C["publications"][lang]:
         role = C["agents"][lang]["roles"]["banco" if "bcentral.cl" in p["url"] else "diagnostico"]
         out.append(f"- [{p['title']}]({p['url']}): {p['note']}. {role}")
+    out += ["", f"## {L['projects']}", "", f"{dom}{C['projects'][lang]['path']}", ""]
+    out += [f"- [{p['name']}]({p['url']}): {p['note']} [{p['language_label']}]" for p in project_list(site, C, lang)]
     out += ["", f"## {L['certs']}", ""]
     for c in C["certifications"]:
         x = c[lang]
@@ -171,7 +189,10 @@ def llms_txt(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
         info["press_kit_offer"], "",
         f"## {T['pages']}", "",
         f"- [{T['site']}]({dom}{path_for(lang)}): {T['site_note']}",
-        f"- [{T['other_site']}]({dom}{path_for(o)}): {T['other_site_note']}", "",
+        f"- [{T['other_site']}]({dom}{path_for(o)}): {T['other_site_note']}",
+        f"- [{C['projects'][lang]['title']}]({dom}{C['projects'][lang]['path']}): {C['projects'][lang]['lead']}", "",
+        f"## {LABELS[lang]['projects']}", "",
+        *[f"- [{p['name']}]({p['url']}): {p['note']} [{p['language_label']}]" for p in project_list(site, C, lang)], "",
         f"## {T['machine']}", "",
         f"- [diego.md]({dom}{md_path(lang)}): {T['md']}",
         f"- [{T['other_md']}]({dom}{md_path(o)}): {T['other_md_note']}",
@@ -219,6 +240,7 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info):
         "journey": journey,
         "publications": both(lambda l: [{**p, "role": C["agents"][l]["roles"]["banco" if "bcentral.cl" in p["url"] else "diagnostico"]}
                                         for p in C["publications"][l]]),
+        "projects": {"page": both(lambda l: dom + C["projects"][l]["path"]), "items": both(lambda l: project_list(site, C, l))},
         "certifications": [{"start": c["start"], "title": both(lambda l, c=c: c[l]["title"]), "issuer": both(lambda l, c=c: c[l]["issuer"]),
                             "detail": both(lambda l, c=c: c[l]["detail"])} for c in C["certifications"]],
         "courses": [{"date": c["date"], "title": c["title"], "issuer": "Anthropic", "verify_url": c["url"],
@@ -247,6 +269,10 @@ def sitemap(site, C, today, path_for, cv_path):
     for l in langs:
         rows.append(f"  <url>\n    <loc>{dom}{C['privacy'][l]['path']}</loc>\n    <lastmod>{today}</lastmod>")
         rows += [f'    <xhtml:link rel="alternate" hreflang="{a}" href="{dom}{C["privacy"][a]["path"]}"/>' for a in langs]
+        rows.append("  </url>")
+    for l in langs:
+        rows.append(f"  <url>\n    <loc>{dom}{C['projects'][l]['path']}</loc>\n    <lastmod>{today}</lastmod>")
+        rows += [f'    <xhtml:link rel="alternate" hreflang="{a}" href="{dom}{C["projects"][a]["path"]}"/>' for a in langs]
         rows.append("  </url>")
     rows += [f"  <url>\n    <loc>{dom}{cv_path(l)}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for l in langs]
     rows.append("</urlset>")

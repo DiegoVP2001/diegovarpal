@@ -30,7 +30,7 @@ PATTERNS = {
     "phone number": re.compile(r"(\+?\s?56\s?9[\s-]?\d{4}[\s-]?\d{4})|\b9[\s-]\d{4}[\s-]\d{4}\b"),
     "signature file": re.compile(r"firma\.png|firma manuscrita|handwritten signature", re.I),
     "bank data": re.compile(r"cuenta\s+(corriente|vista|rut|de ahorro)|n[uú]mero de cuenta|\bIBAN\b|\bSWIFT\b|transferencia bancaria", re.I),
-    "placeholder marker": re.compile(r"por confirmar|to be confirmed|pendiente\b|\blogo pendiente|(?-i:TODO|FIXME)|\[[^\]\n]{0,60}(confirm|pendiente)[^\]\n]*\]", re.I),
+    "placeholder marker": re.compile(r"por confirmar|to be confirmed|\bpendiente\b|\blogo pendiente|(?-i:TODO|FIXME)|\[[^\]\n]{0,60}(confirm|pendiente)[^\]\n]*\]", re.I),
     "local path": re.compile(r"[A-Z]:\\\\?(Users|Otros)|Mi port[aá]til|/Users/|localhost:\d+", re.I),
 }
 BAD_NAMES = re.compile(r"firma|\brut\b|cv ech|cv - diego|certificado sustent", re.I)

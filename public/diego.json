@@ -1,6 +1,6 @@
 {
   "name": "Diego Vargas Palominos",
-  "updated": "2026-12-15",
+  "updated": "2026-12-24",
   "website": {
     "en": "https://diegovarpal.com/",
     "es": "https://diegovarpal.com/es/"
@@ -676,6 +676,74 @@
         "role": "Diego fue asistente de investigación; el informe le agradece por nombre entre los investigadores y ayudantes."
       }
     ]
+  },
+  "projects": {
+    "page": {
+      "en": "https://diegovarpal.com/projects/",
+      "es": "https://diegovarpal.com/es/proyectos/"
+    },
+    "items": {
+      "en": [
+        {
+          "name": "Carrera Clara",
+          "url": "https://carreraclara.cl/",
+          "note": "Compares degrees and institutions in Chile with official data from SIES and MiFuturo.cl.",
+          "language": "es",
+          "language_label": "Available in Spanish"
+        },
+        {
+          "name": "Pauta Clara",
+          "url": "https://pautaclara.cl/",
+          "note": "A planner to spread through the day the portions your nutritionist gives you.",
+          "language": "es",
+          "language_label": "Available in Spanish"
+        },
+        {
+          "name": "Moment",
+          "url": "https://centrodeportivomoment.cl/",
+          "note": "The website of a climbing center in Isla de Maipo.",
+          "language": "es",
+          "language_label": "Available in Spanish"
+        },
+        {
+          "name": "How much is a million dollars?",
+          "url": "https://diegovarpal.com/cuanto-cuesta/",
+          "note": "Chilean public works to picture an amount of money, each with its source.",
+          "language": "es",
+          "language_label": "Available in Spanish"
+        }
+      ],
+      "es": [
+        {
+          "name": "Carrera Clara",
+          "url": "https://carreraclara.cl/",
+          "note": "Compara carreras e instituciones con datos oficiales de SIES y MiFuturo.cl.",
+          "language": "es",
+          "language_label": "Disponible en español"
+        },
+        {
+          "name": "Pauta Clara",
+          "url": "https://pautaclara.cl/",
+          "note": "Un planificador para repartir en el día las porciones que te indica tu nutricionista.",
+          "language": "es",
+          "language_label": "Disponible en español"
+        },
+        {
+          "name": "Moment",
+          "url": "https://centrodeportivomoment.cl/",
+          "note": "La página de un centro de escalada en Isla de Maipo.",
+          "language": "es",
+          "language_label": "Disponible en español"
+        },
+        {
+          "name": "¿Cuánto es un millón de dólares?",
+          "url": "https://diegovarpal.com/cuanto-cuesta/",
+          "note": "Obras públicas de Chile para imaginarse un monto, cada una con su fuente.",
+          "language": "es",
+          "language_label": "Disponible en español"
+        }
+      ]
+    }
   },
   "certifications": [
     {

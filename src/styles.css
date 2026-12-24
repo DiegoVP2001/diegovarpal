@@ -417,3 +417,9 @@ html.lb-open { overflow: hidden; }
 
 /* ---------- Swipe: vertical movement and pinch zoom stay with the browser ---------- */
 .hero-sangre, .mc-view { touch-action: pan-y pinch-zoom; }
+
+/* Side projects: the block that closes the journey, and the page it opens */
+.projects-link { margin-top: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s3); }
+.projects-link p { color: var(--muted); margin-top: var(--s2); max-width: 60ch; }
+.legal a.tap { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.legal .rows { margin: var(--s3) 0; }

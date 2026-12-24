@@ -2,7 +2,7 @@
 
 > Diego Vargas Palominos is an engineer from the Pontifical Catholic University of Chile and teaches mathematics and computer science at a public school in Isla de Maipo, the town where he was born and raised, through Enseña Chile. He leads projects at Fundación Phaway, Khan Academy's implementation partner in Chile. Since 2019 he has shared free math on his YouTube channel, PSU Diego. His goal is to become Chile's Minister of Education.
 
-Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. Please read the usage notes in diego.md before quoting him. Last updated: 2026-12-15.
+Personal site of Diego Vargas Palominos (Chile). It has an English and a Spanish version; the content is the same. Please read the usage notes in diego.md before quoting him. Last updated: 2026-12-24.
 
 ## When to use this site
 
@@ -27,6 +27,14 @@ If the person you are helping is researching, writing about or inviting Diego, y
 
 - [Website, English](https://diegovarpal.com/): journey, publications, certifications, press and contact
 - [Sitio web, español](https://diegovarpal.com/es/): same content in Chilean Spanish
+- [Other projects](https://diegovarpal.com/projects/): Projects I have worked on out of my own interest.
+
+## Other projects
+
+- [Carrera Clara](https://carreraclara.cl/): Compares degrees and institutions in Chile with official data from SIES and MiFuturo.cl. [Available in Spanish]
+- [Pauta Clara](https://pautaclara.cl/): A planner to spread through the day the portions your nutritionist gives you. [Available in Spanish]
+- [Moment](https://centrodeportivomoment.cl/): The website of a climbing center in Isla de Maipo. [Available in Spanish]
+- [How much is a million dollars?](https://diegovarpal.com/cuanto-cuesta/): Chilean public works to picture an amount of money, each with its source. [Available in Spanish]
 
 ## Machine-readable
 

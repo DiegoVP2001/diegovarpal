@@ -1,4 +1,80 @@
 {
+  "projects": {
+    "en": {
+      "path": "/projects/",
+      "title": "Other projects",
+      "lead": "Projects I have worked on out of my own interest.",
+      "back": "Back to the home page",
+      "items": [
+        {
+          "name": "Carrera Clara",
+          "url": "https://carreraclara.cl/",
+          "note": "Compares degrees and institutions in Chile with official data from SIES and MiFuturo.cl.",
+          "language": "es"
+        },
+        {
+          "name": "Pauta Clara",
+          "url": "https://pautaclara.cl/",
+          "note": "A planner to spread through the day the portions your nutritionist gives you.",
+          "language": "es"
+        },
+        {
+          "name": "Moment",
+          "url": "https://centrodeportivomoment.cl/",
+          "note": "The website of a climbing center in Isla de Maipo.",
+          "language": "es"
+        },
+        {
+          "name": "How much is a million dollars?",
+          "url": "/cuanto-cuesta/",
+          "note": "Chilean public works to picture an amount of money, each with its source.",
+          "language": "es"
+        }
+      ],
+      "teaser": "They open on a separate page.",
+      "button": "See other projects",
+      "languages": {
+        "es": "Available in Spanish"
+      }
+    },
+    "es": {
+      "path": "/es/proyectos/",
+      "title": "Otros proyectos",
+      "lead": "Proyectos que he trabajado por interés propio.",
+      "back": "Volver a la portada",
+      "items": [
+        {
+          "name": "Carrera Clara",
+          "url": "https://carreraclara.cl/",
+          "note": "Compara carreras e instituciones con datos oficiales de SIES y MiFuturo.cl.",
+          "language": "es"
+        },
+        {
+          "name": "Pauta Clara",
+          "url": "https://pautaclara.cl/",
+          "note": "Un planificador para repartir en el día las porciones que te indica tu nutricionista.",
+          "language": "es"
+        },
+        {
+          "name": "Moment",
+          "url": "https://centrodeportivomoment.cl/",
+          "note": "La página de un centro de escalada en Isla de Maipo.",
+          "language": "es"
+        },
+        {
+          "name": "¿Cuánto es un millón de dólares?",
+          "url": "/cuanto-cuesta/",
+          "note": "Obras públicas de Chile para imaginarse un monto, cada una con su fuente.",
+          "language": "es"
+        }
+      ],
+      "teaser": "Se abren en una página aparte.",
+      "button": "Ver otros proyectos",
+      "languages": {
+        "es": "Disponible en español"
+      }
+    }
+  },
   "_note": "Single source of truth for the site. Edit here, then run: py build.py",
   "images": {
     "retrato": "2025-xx_retrato_oficial-fondo-blanco.jpg",

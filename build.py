@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import agent_files  # noqa: E402
+import cuanto  # noqa: E402
 
 PUBLIC = ROOT / "public"
 SRC = ROOT / "src"
@@ -573,6 +574,7 @@ def page_html(lang: str, v: dict) -> str:
 <section id="{ANCHORS[lang]["trayectoria"]}"><div class="wrap">
 <div class="head reveal"><h2>{esc(u["journey"])}</h2><div class="bar"><button type="button" class="btn quiet js-only" id="toggleView">{esc(u["show_all"])}</button></div></div>
 <div id="tl" data-view="summary">{journey_html(lang)}<p class="small indent tools only-full">{esc(u["tools"])}</p></div>
+<div class="indent projects-link reveal"><a class="btn" href="{C["projects"][lang]["path"]}">{esc(C["projects"][lang]["button"])}<span aria-hidden="true">&nbsp;→</span></a><p>{esc(C["projects"][lang]["lead"])} {esc(C["projects"][lang]["teaser"])}</p></div>
 </div></section>
 <section id="{ANCHORS[lang]["publicaciones"]}"><div class="wrap"><h2 class="reveal">{esc(u["publications"])}</h2><div class="rows">{"".join(f'<div class="row reveal"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["title"])}<span aria-hidden="true"> ↗</span></a><p>{esc(p["note"])}</p></div>' for p in C["publications"][lang])}</div><p class="small indent orcid"><a href="{esc(SITE["orcid"])}" target="_blank" rel="noopener">ORCID<span aria-hidden="true">&nbsp;↗</span></a></p></div></section>
 <section id="{ANCHORS[lang]["certificaciones"]}"><div class="wrap"><h2 class="reveal">{esc(u["certifications"])}</h2><div class="certs">{certs_html(lang)}</div></div></section>
@@ -628,6 +630,45 @@ def privacy_html(lang: str, v: dict) -> str:
 '''
 
 
+def projects_html(lang: str, v: dict) -> str:
+    """Side projects. Reached from the end of the journey; left out of the menu."""
+    u, pj = C["ui"][lang], C["projects"][lang]
+    alt = other(lang)
+    lang_btn = '<b>ES</b> | EN' if lang == "es" else 'ES | <b>EN</b>'
+    rows = "".join(f'<div class="row">{ext_link(p["url"], p["name"])}<p>{esc(p["note"])} [{esc(pj["languages"][p["language"]])}]</p></div>'
+                   for p in pj["items"])
+    links = "".join(f'<link rel="alternate" hreflang="{x}" href="{DOMAIN}{C["projects"][x]["path"]}">\n' for x in LANGS)
+    return f'''<!DOCTYPE html>
+<html lang="{"en" if lang == "en" else "es-CL"}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(pj["title"])} · {esc(SITE["name"])}</title>
+<meta name="description" content="{esc(pj["lead"])}">
+<meta name="theme-color" content="#0e1013">
+<link rel="canonical" href="{DOMAIN}{pj["path"]}">
+<meta property="og:title" content="{esc(pj["title"])} · {esc(SITE["name"])}">
+<meta property="og:description" content="{esc(pj["lead"])}">
+<meta property="og:url" content="{DOMAIN}{pj["path"]}">
+<meta property="og:image" content="{DOMAIN}/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{links}<link rel="alternate" hreflang="x-default" href="{DOMAIN}{C["projects"][SITE["default_language"]]["path"]}">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css?v={v["css"]}">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="name" href="{path_for(lang)}">{esc(SITE["name"])}</a>
+<a class="lang" href="{C["projects"][alt]["path"]}" hreflang="{"en" if alt == "en" else "es-CL"}" lang="{"en" if alt == "en" else "es"}" aria-label="{esc(u["switch_label"])}">{lang_btn}</a>
+</div></header>
+<main><section class="legal"><div class="wrap"><h1>{esc(pj["title"])}</h1><p class="indent">{esc(pj["lead"])}</p><div class="rows">{rows}</div><p class="indent"><a class="tap" href="{path_for(lang)}">{esc(pj["back"])}</a></p></div></section></main>
+<footer><div class="wrap">{footer_html(lang)}</div></footer>
+</body>
+</html>
+'''
+
+
 def not_found_html(v: dict) -> str:
     en, es = C["ui"]["en"], C["ui"]["es"]
     return f'''<!DOCTYPE html>
@@ -664,8 +705,12 @@ def main() -> None:
         legal = PUBLIC / C["privacy"][lang]["path"].strip("/") / "index.html"
         legal.parent.mkdir(parents=True, exist_ok=True)
         legal.write_text(privacy_html(lang, v), encoding="utf-8")
+        projects = PUBLIC / C["projects"][lang]["path"].strip("/") / "index.html"
+        projects.parent.mkdir(parents=True, exist_ok=True)
+        projects.write_text(projects_html(lang, v), encoding="utf-8")
     (PUBLIC / "404.html").write_text(not_found_html(v), encoding="utf-8")
     agent_files.write_all(PUBLIC, SITE, C, UPDATED, path_for, md_path, cv_path, KIT_ZIP, STUDENT_IDS)
+    cuanto.write(PUBLIC, SITE)
     (ROOT / "vercel.json").write_text(json.dumps(vercel_config(), indent=2) + "\n", encoding="utf-8")
     print("built:", ", ".join(sorted(p.name for p in PUBLIC.iterdir() if p.is_file())))
 
