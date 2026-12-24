@@ -498,7 +498,7 @@ def build_assets() -> dict:
         shutil.copyfile(ROOT.parent / "diseno" / "certificados-anthropic" / c["pdf"], PUBLIC / "certificates" / c["pdf"])
     return {
         "css": hashlib.sha1(css.encode()).hexdigest()[:8],
-        "js": hashlib.sha1((SRC / "site.js").read_bytes()).hexdigest()[:8],
+        "js": hashlib.sha1((SRC / "site.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8],
     }
 
 
