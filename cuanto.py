@@ -51,9 +51,12 @@ def card(work: dict) -> str:
     """One work as plain HTML, so it can be read without JavaScript. app.js redraws the list when it loads."""
     notes = "".join(f'<p class="note">{escape(n)}</p>' for n in work["notes"])
     links = "".join(f'<a href="{escape(s["url"])}" target="_blank" rel="noopener">[{s["ref"]}] {escape(s["title"])} ↗</a>' for s in work["sources"])
+    times = 100 / work["usd_millions"]  # the page starts with US$ 100 million
+    fits = "menos de 0,01" if times < 0.01 else number(times, 0 if times >= 10 else 1 if times >= 1 else 2)
     return (f'<article class="card open"><p class="kind">{escape(work["kind_of_work"])}</p><h3>{escape(work["name"])}</h3><p class="num">{money(work["usd_millions"])}</p>'
-            f'<p class="meta">{escape(size_text(work)[:1].upper() + size_text(work)[1:])}<br>{amount_kind(work)}. {escape(state_text(work))}</p>'
-            f'<p class="quote">"{escape(" ".join(work["quote"].split()), quote=False)}"</p><div class="more">{notes}{links}</div></article>')
+            f'<p class="times">Cabe <strong>{fits}</strong> veces</p>'
+            f'<p class="meta">{escape(size_text(work)[:1].upper() + size_text(work)[1:])}. {amount_kind(work)}</p>'
+            f'<p class="quote">"{escape(" ".join(work["quote"].split()), quote=False)}"</p><div class="more"><p>{escape(state_text(work))}</p>{notes}{links}</div></article>')
 
 
 def markdown(data: dict, intro: str, disclaimer: str, domain: str) -> str:
@@ -125,13 +128,11 @@ def write(public: Path, site: dict) -> None:
 <body>
 <header class="top"><a class="name" href="/es/">{escape(site["name"])}</a><a href="/es/">Volver a mi página</a></header>
 <div class="band in">
-<div class="title"><h1>{TITLE}</h1><p>{intro} Llévate los datos: <a href="{PATH}index.md">en texto (.md)</a> o <a href="{PATH}data.json">en JSON</a>.</p></div>
-<div class="amount">
-<label for="amount">Parte por un monto</label><span class="num">US$</span>
-<input id="amount" class="field" inputmode="decimal" value="100" autocomplete="off"><span class="num">millones</span>
-<span id="presets" class="amount" style="margin:0"></span>
-<select id="budget" class="field" aria-label="Usar un presupuesto 2026"><option value="">o elige un presupuesto 2026</option></select>
-</div>
+<h1 class="ask">¿Cuánto equivalen <span>US$</span>
+<span class="combo"><input id="amount" inputmode="decimal" value="100" autocomplete="off" aria-label="Monto en millones de dólares" aria-describedby="hint"><span class="pick"><select id="budget" aria-label="Elegir un presupuesto 2026"><option value="">Elige un presupuesto 2026</option></select></span></span>
+millones?</h1>
+<p class="hint" id="hint">Escribe un monto, o elige un presupuesto 2026 en la flecha.</p>
+<p class="lead">{intro} Llévate los datos: <a href="{PATH}index.md">en texto (.md)</a> o <a href="{PATH}data.json">en JSON</a>.</p>
 </div>
 <noscript><p style="padding:20px">Sin JavaScript no funcionan los filtros ni la comparación; abajo están todas las obras.</p></noscript>
 <button type="button" class="chip" id="toggleSide" aria-expanded="false" aria-controls="side">Filtros</button>
@@ -146,7 +147,12 @@ def write(public: Path, site: dict) -> None:
 <main>
 <div class="bar">
 <div><h2 id="count" aria-live="polite">{total} obras</h2><button type="button" class="chip" id="reset" hidden>Limpiar filtros</button></div>
+<div class="right">
+<div class="range" role="group" aria-label="Costo de la obra, en millones de dólares"><span>Costo de la obra</span>
+<label>mín US$ <input id="min" class="field" inputmode="decimal" autocomplete="off"></label>
+<label>máx US$ <input id="max" class="field" inputmode="decimal" autocomplete="off"></label><span>millones</span></div>
 <div id="sorts"><button type="button" class="chip" data-desc="0">De menor a mayor</button><button type="button" class="chip" data-desc="1">De mayor a menor</button></div>
+</div>
 </div>
 <section class="fits in" id="fits" aria-label="Cuántas caben" hidden><p id="fitsTitle"></p><ul id="fitsList"></ul></section>
 <p id="empty" hidden>Con esos filtros no aparece nada. Prueba sacando alguno.</p>

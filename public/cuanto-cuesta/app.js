@@ -34,7 +34,7 @@
   const byId = new Map(works.map(w => [w.id, w]));
 
   const PAGE = 24;
-  const state = { amount: 100, q: '', cat: new Set(), tipo: new Set(), stateKey: new Set(), open: new Set(), picked: [], shown: PAGE, desc: false };
+  const state = { amount: 100, min: null, max: null, q: '', cat: new Set(), tipo: new Set(), stateKey: new Set(), open: new Set(), picked: [], shown: PAGE, desc: false };
 
   // ---- filters
   const tipoHints = { 'costo final': 'Lo que costó la obra terminada', adjudicado: 'Lo que dice el contrato', anunciado: 'Lo que anunció una autoridad', presupuesto: 'Un cálculo antes de licitar o construir' };
@@ -61,17 +61,28 @@
   }
 
   // ---- amount
-  const presets = [1, 10, 100, 1000].map(v => ({ v, text: nf(v, 0) }));
-  const budgets = data.budgets.map(b => ({ v: b.usd_millions, text: nf(b.usd_millions, b.usd_millions >= 100 ? 0 : 1).replace(/,0$/, ''), label: b.label.split(' (')[0] }));
+  const budgets = data.budgets.map(b => ({ v: b.usd_millions, text: nf(b.usd_millions, b.usd_millions >= 100 ? 0 : 1).replace(/,0$/, ''), label: b.label.split(' (')[0] }))
+    .sort((a, b) => a.v - b.v);
+  // Chilean format (1.234,5); a lone dot before one or two digits is read as a decimal point
+  const parse = text => parseFloat(/^\d+\.\d{1,2}$/.test(text.trim()) ? text : text.replace(/\./g, '').replace(',', '.'));
   const setAmount = text => { $('amount').value = text; readAmount(); };
   const readAmount = () => {
-    state.amount = Math.max(0, parseFloat($('amount').value.replace(/\./g, '').replace(',', '.')) || 0);
+    state.amount = Math.max(0, parse($('amount').value) || 0);
     render();
   };
-  for (const p of presets) $('presets').append(el('button', { type: 'button', class: 'chip', 'data-text': p.text, onclick: () => setAmount(p.text) }, 'US$' + p.text + ' M'));
-  for (const b of budgets) $('budget').append(el('option', { value: b.text }, b.label));
+  for (const b of budgets) $('budget').append(el('option', { value: b.text }, b.label + ' (US$' + b.text + ' M)'));
   $('budget').addEventListener('change', e => e.target.value && setAmount(e.target.value));
   $('amount').addEventListener('input', readAmount);
+  $('amount').addEventListener('focus', e => e.target.select()); // typing replaces the number
+  // cost of the work, in millions; an empty box means no limit
+  for (const key of ['min', 'max']) {
+    $(key).addEventListener('input', e => {
+      const value = parse(e.target.value);
+      state[key] = Number.isFinite(value) ? value : null;
+      state.shown = PAGE;
+      render();
+    });
+  }
   $('search').addEventListener('input', e => { state.q = plain(e.target.value).trim(); state.shown = PAGE; render(); });
 
   // ---- cards: built once, then shown, hidden and reordered
@@ -87,7 +98,8 @@
     const pick = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, 'Comparar');
     const node = el('article', { class: 'card in' },
       el('p', { class: 'kind' }, w.kind), el('h3', {}, w.name), el('p', { class: 'num' }, money(w.usd)),
-      el('p', { class: 'meta' }, cap(sizeText(w)), el('br'), (w.tipo === 'costo final' ? 'Costo final' : 'Monto ' + w.tipo) + '. Cabe ', timesNode, ' veces'),
+      el('p', { class: 'times' }, 'Cabe ', timesNode, ' veces'),
+      el('p', { class: 'meta' }, cap(sizeText(w)) + '. ' + (w.tipo === 'costo final' ? 'Costo final' : 'Monto ' + w.tipo)),
       el('p', { class: 'quote' }, '"' + w.quote + '"'), more, el('div', { class: 'actions' }, open, pick));
     open.addEventListener('click', () => {
       more.hidden = !more.hidden;
@@ -125,10 +137,11 @@
 
   // ---- render
   const render = () => {
-    const list = works.filter(w => groups.every(g => !state[g.key].size || state[g.key].has(w[g.key])) && (!state.q || plain(w.name + ' ' + w.kind).includes(state.q)));
+    const list = works.filter(w => groups.every(g => !state[g.key].size || state[g.key].has(w[g.key])) && (!state.q || plain(w.name + ' ' + w.kind).includes(state.q))
+      && (state.min === null || w.usd >= state.min) && (state.max === null || w.usd <= state.max));
     if (state.desc) list.reverse();
     $('count').textContent = list.length + (list.length === 1 ? ' obra' : ' obras');
-    $('reset').hidden = !(state.q || groups.some(g => state[g.key].size));
+    $('reset').hidden = !(state.q || state.min !== null || state.max !== null || groups.some(g => state[g.key].size));
     $('empty').hidden = !!list.length;
 
     const full = state.picked.length >= 4;
@@ -159,7 +172,6 @@
       badge.hidden = !state[g.key].size;
       badge.textContent = state[g.key].size;
     }
-    for (const b of $('presets').children) b.setAttribute('aria-pressed', String(b.dataset.text === $('amount').value));
     $('budget').value = budgets.some(b => b.text === $('amount').value) ? $('amount').value : '';
     for (const b of $('sorts').children) b.setAttribute('aria-pressed', String((b.dataset.desc === '1') === state.desc));
     renderCompare();
@@ -167,6 +179,7 @@
 
   $('reset').addEventListener('click', () => {
     state.q = ''; $('search').value = ''; state.shown = PAGE;
+    state.min = state.max = null; $('min').value = $('max').value = '';
     for (const g of groups) { state[g.key].clear(); for (const b of $(g.box).children) b.setAttribute('aria-pressed', 'false'); }
     render();
   });
