@@ -51,8 +51,8 @@ def card(work: dict) -> str:
     """One work as plain HTML, so it can be read without JavaScript. app.js redraws the list when it loads."""
     notes = "".join(f'<p class="note">{escape(n)}</p>' for n in work["notes"])
     links = "".join(f'<a href="{escape(s["url"])}" target="_blank" rel="noopener">[{s["ref"]}] {escape(s["title"])} ↗</a>' for s in work["sources"])
-    return (f'<article class="card open"><h3>{escape(work["name"])}</h3><p class="num">{money(work["usd_millions"])}</p>'
-            f'<p class="meta">{escape(work["kind_of_work"])}, {escape(size_text(work))}<br>{amount_kind(work)}. {escape(state_text(work))}</p>'
+    return (f'<article class="card open"><p class="kind">{escape(work["kind_of_work"])}</p><h3>{escape(work["name"])}</h3><p class="num">{money(work["usd_millions"])}</p>'
+            f'<p class="meta">{escape(size_text(work)[:1].upper() + size_text(work)[1:])}<br>{amount_kind(work)}. {escape(state_text(work))}</p>'
             f'<p class="quote">"{escape(" ".join(work["quote"].split()), quote=False)}"</p><div class="more">{notes}{links}</div></article>')
 
 

@@ -63,6 +63,8 @@ h2 { font-size: 22px; }
 .card::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--accent); transition: width .45s var(--ease); }
 .card:hover { background: var(--soft); } .card:hover::before { width: 100%; }
 .card h3 { font: 600 15px/1.3 var(--f-body); }
+.card .kind { align-self: flex-start; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--muted); border-left: 3px solid var(--line); padding-left: 6px; transition: color .25s, border-color .25s; }
+.card.hit .kind { color: var(--ink); border-left-color: var(--muted); }
 .card .num { font-size: 28px; line-height: 1.1; color: var(--link); transition: color .3s; }
 .card:hover .num { color: var(--accent); }
 .meta { color: var(--muted); } .meta strong { color: var(--ink); }

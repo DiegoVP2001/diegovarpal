@@ -86,8 +86,8 @@
     const open = el('button', { type: 'button', class: 'chip', 'aria-expanded': 'false' }, 'Fuente');
     const pick = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, 'Comparar');
     const node = el('article', { class: 'card in' },
-      el('h3', {}, w.name), el('p', { class: 'num' }, money(w.usd)),
-      el('p', { class: 'meta' }, w.kind + ', ' + sizeText(w), el('br'), (w.tipo === 'costo final' ? 'Costo final' : 'Monto ' + w.tipo) + '. Cabe ', timesNode, ' veces'),
+      el('p', { class: 'kind' }, w.kind), el('h3', {}, w.name), el('p', { class: 'num' }, money(w.usd)),
+      el('p', { class: 'meta' }, cap(sizeText(w)), el('br'), (w.tipo === 'costo final' ? 'Costo final' : 'Monto ' + w.tipo) + '. Cabe ', timesNode, ' veces'),
       el('p', { class: 'quote' }, '"' + w.quote + '"'), more, el('div', { class: 'actions' }, open, pick));
     open.addEventListener('click', () => {
       more.hidden = !more.hidden;
@@ -134,6 +134,7 @@
     const full = state.picked.length >= 4;
     const visible = list.slice(0, state.shown).map(w => {
       const c = card(w), on = state.picked.includes(w.id);
+      c.node.classList.toggle('hit', state.cat.has(w.cat)); // the chosen types stand out on each card
       c.timesNode.textContent = times(state.amount / w.usd);
       c.pick.setAttribute('aria-pressed', String(on));
       c.pick.textContent = on ? '✓ Comparando' : full ? 'Máximo 4' : 'Comparar';
