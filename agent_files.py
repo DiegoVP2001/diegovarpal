@@ -274,6 +274,7 @@ def sitemap(site, C, today, path_for, cv_path):
         rows.append(f"  <url>\n    <loc>{dom}{C['projects'][l]['path']}</loc>\n    <lastmod>{today}</lastmod>")
         rows += [f'    <xhtml:link rel="alternate" hreflang="{a}" href="{dom}{C["projects"][a]["path"]}"/>' for a in langs]
         rows.append("  </url>")
+    rows.append(f"  <url>\n    <loc>{dom}/cuanto-cuesta/</loc>\n    <lastmod>{today}</lastmod>\n  </url>")
     rows += [f"  <url>\n    <loc>{dom}{cv_path(l)}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for l in langs]
     rows.append("</urlset>")
     return "\n".join(rows) + "\n"

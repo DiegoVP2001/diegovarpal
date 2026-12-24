@@ -15,7 +15,9 @@ export const config = {
 // Only these are noted in the visit log, and only these exist among the addresses above.
 const LOGGED = /^\/(es\/)?$|^\/(es\/)?(index\.md|diego\.md|llms\.txt)$|^\/diego\.json$|^\/(cv|kit)\/[^/]+$/;
 const OTHER_PAGES = ['/es', '/privacy', '/privacy/', '/es/privacidad', '/es/privacidad/', '/en', '/en/', '/cuanto-cuesta', '/cuanto-cuesta/',
-  '/projects', '/projects/', '/es/proyectos', '/es/proyectos/'];
+  '/projects', '/projects/', '/es/proyectos', '/es/proyectos/', '/cuanto-cuesta/index.md'];
+// Pages outside the home pages that also have a Markdown twin for agents.
+const TWINS = { '/cuanto-cuesta': '/cuanto-cuesta/index.md', '/cuanto-cuesta/': '/cuanto-cuesta/index.md' };
 
 const notFound = () => new Response([
   '# Page not found / No encontré esta página', '',
@@ -81,6 +83,11 @@ export default function middleware(request, context) {
   const userAgent = request.headers.get('user-agent') || '';
   const assistant = isAssistant(userAgent);
   const agent = findName(ASSISTANTS, userAgent) || findName(CRAWLERS, userAgent) || (asksMarkdown ? 'asked-for-markdown' : null);
+  const twin = TWINS[url.pathname];
+  if (twin && (asksMarkdown || assistant)) {
+    url.pathname = twin;
+    return new Response(null, { headers: { 'x-middleware-rewrite': url.toString(), Vary: 'Accept, User-Agent' } });
+  }
   if (!LOGGED.test(url.pathname)) {
     if (asksMarkdown && !OTHER_PAGES.includes(url.pathname)) return notFound();
     return new Response(null, { headers: { 'x-middleware-next': '1' } });

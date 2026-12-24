@@ -230,7 +230,7 @@ https://diegovarpal.com/projects/
 
 - [Carrera Clara](https://carreraclara.cl/): Compares degrees and institutions in Chile with official data from SIES and MiFuturo.cl. [Available in Spanish]
 - [Pauta Clara](https://pautaclara.cl/): A planner to spread through the day the portions your nutritionist gives you. [Available in Spanish]
-- [Moment](https://centrodeportivomoment.cl/): The website of a climbing center in Isla de Maipo. [Available in Spanish]
+- [Moment](https://centrodeportivomoment.cl/): The website I built for a climbing center in Isla de Maipo. [Available in Spanish]
 - [How much is a million dollars?](https://diegovarpal.com/cuanto-cuesta/): Chilean public works to picture an amount of money, each with its source. [Available in Spanish]
 
 ## Certifications

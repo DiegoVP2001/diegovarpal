@@ -21,7 +21,7 @@
         {
           "name": "Moment",
           "url": "https://centrodeportivomoment.cl/",
-          "note": "The website of a climbing center in Isla de Maipo.",
+          "note": "The website I built for a climbing center in Isla de Maipo.",
           "language": "es"
         },
         {
@@ -46,25 +46,25 @@
         {
           "name": "Carrera Clara",
           "url": "https://carreraclara.cl/",
-          "note": "Compara carreras e instituciones con datos oficiales de SIES y MiFuturo.cl.",
+          "note": "Para comparar carreras e instituciones con datos oficiales de SIES y MiFuturo.cl.",
           "language": "es"
         },
         {
           "name": "Pauta Clara",
           "url": "https://pautaclara.cl/",
-          "note": "Un planificador para repartir en el día las porciones que te indica tu nutricionista.",
+          "note": "Para repartir durante el día las porciones que te dio tu nutricionista.",
           "language": "es"
         },
         {
           "name": "Moment",
           "url": "https://centrodeportivomoment.cl/",
-          "note": "La página de un centro de escalada en Isla de Maipo.",
+          "note": "La página que hice para un centro de escalada en Isla de Maipo.",
           "language": "es"
         },
         {
           "name": "¿Cuánto es un millón de dólares?",
           "url": "/cuanto-cuesta/",
-          "note": "Obras públicas de Chile para imaginarse un monto, cada una con su fuente.",
+          "note": "Obras públicas de Chile para imaginarse cuánta plata es, cada una con su fuente.",
           "language": "es"
         }
       ],

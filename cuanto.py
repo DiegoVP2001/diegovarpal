@@ -1,11 +1,12 @@
 """Writes public/cuanto-cuesta/: a quiet page, linked only from "Other projects".
 
-It is left out of the menu and the sitemap, and asks search engines not
-to index it. That is not access control: anyone with the address, or reading this repository, can open it.
+It is left out of the menu, but it is in the sitemap and search engines may index it.
 Data: data/cuanto.json, a copy of datos.json produced by the research (works, figures and their sources).
+data/cuanto-notas.json rewords some notes in the author's voice; figures and quotes are never touched.
 """
 import hashlib
 import json
+import re
 from html import escape
 from pathlib import Path
 
@@ -20,25 +21,97 @@ def group(title: str, box: str, note: str = "") -> str:
             f'{hint}<div id="{box}"></div></details>')
 
 
+def number(value: float, decimals: int) -> str:
+    """Chilean format, as app.js writes it: 1.234,5"""
+    return f"{value:,.{decimals}f}".translate(str.maketrans(",.", ".,"))
+
+
+def money(value: float) -> str:
+    return "US$" + number(value, 0 if value >= 100 else 1 if value >= 1 else 3) + " M"
+
+
+def size_text(work: dict) -> str:
+    size, unit = work["size"], work["unit"]
+    if not size:
+        return "tamaño no informado"
+    plural = {"cama": "camas", "alumno": "alumnos", "niño": "niños", "vivienda": "viviendas", "plaza": "plazas", "metro": "metros"}
+    decimals = 0 if float(size).is_integer() else 1 if float(size * 10).is_integer() else 2
+    return number(size, decimals) + " " + (unit if size == 1 else plural.get(unit, unit))
+
+
+def amount_kind(work: dict) -> str:
+    return "Costo final" if work["amount_kind"] == "costo final" else "Monto " + work["amount_kind"]
+
+
+def state_text(work: dict) -> str:
+    return "Estado: " + work["state"] if work["state"] else "Estado no informado"
+
+
+def card(work: dict) -> str:
+    """One work as plain HTML, so it can be read without JavaScript. app.js redraws the list when it loads."""
+    notes = "".join(f'<p class="note">{escape(n)}</p>' for n in work["notes"])
+    links = "".join(f'<a href="{escape(s["url"])}" target="_blank" rel="noopener">[{s["ref"]}] {escape(s["title"])} ↗</a>' for s in work["sources"])
+    return (f'<article class="card open"><h3>{escape(work["name"])}</h3><p class="num">{money(work["usd_millions"])}</p>'
+            f'<p class="meta">{escape(work["kind_of_work"])}, {escape(size_text(work))}<br>{amount_kind(work)}. {escape(state_text(work))}</p>'
+            f'<p class="quote">"{escape(" ".join(work["quote"].split()), quote=False)}"</p><div class="more">{notes}{links}</div></article>')
+
+
+def markdown(data: dict, intro: str, disclaimer: str, domain: str) -> str:
+    out = [f"# {TITLE}", "", intro, "", disclaimer, "", f"- Página: {domain}{PATH}", f"- Los mismos datos en JSON: {domain}{PATH}data.json", ""]
+    for key, category in data["categories"].items():
+        works = sorted((w for w in data["works"] if w["category"] == key), key=lambda w: w["usd_millions"])
+        if not works:
+            continue
+        out += [f"## {category['title']}", ""]
+        median = category.get("reference_usd_millions")
+        if median:
+            per = f"por {category['unit']}" if category.get("per_unit") else "por obra"
+            out += [f"Mediana: {money(median)} {per}, con {category['cases']} obras.", ""]
+        for w in works:
+            sources = " ".join(f"[{s['title']}]({s['url']})" for s in w["sources"])
+            quote = " ".join(w["quote"].split())
+            out.append(f"- **{w['name']}**: {money(w['usd_millions'])}. {w['kind_of_work']}, {size_text(w)}. {amount_kind(w)}. "
+                       f"{state_text(w)}. La fuente dice: \"{quote}\". Fuente: {sources}")
+            out += [f"  - {n}" for n in w["notes"]]
+        out.append("")
+    return "\n".join(out)
+
+
 def write(public: Path, site: dict) -> None:
     domain = site["domain"].rstrip("/")
     data = json.loads((ROOT / "data" / "cuanto.json").read_text(encoding="utf-8"))
     css = (ROOT / "src" / "fonts" / "fonts.css").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "cuanto.css").read_text(encoding="utf-8")
     js = (ROOT / "src" / "cuanto.js").read_text(encoding="utf-8")
     ver = {k: hashlib.sha1(v.encode()).hexdigest()[:8] for k, v in (("css", css), ("js", js))}
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    rewrites = json.loads((ROOT / "data" / "cuanto-notas.json").read_text(encoding="utf-8"))
+    used = set()
+    for work in data["works"]:
+        for i, note in enumerate(work["notes"]):
+            text, ref = re.match(r"(.*?)((?:\s*\[\d+\])*)$", note, re.S).groups()
+            if text in rewrites:
+                used.add(text)
+                work["notes"][i] = rewrites[text] + ref
+    if used != set(rewrites):
+        raise SystemExit(f"cuanto-notas.json: these notes are no longer in the data: {set(rewrites) - used}")
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    data_version = hashlib.sha1(payload.encode()).hexdigest()[:8]
+    cards = "".join(card(w) for w in sorted(data["works"], key=lambda w: w["usd_millions"]))
     year, month, day = data["date"].split("-")
     total = len(data["works"])
-    intro = f"Junté {total} obras públicas de Chile para ver cuánto es un monto en cosas que uno puede imaginar. Cada cifra trae la frase de su fuente."
+    intro = f"Junté {total} obras públicas de Chile para aterrizar la plata en cosas que uno se puede imaginar. Cada cifra viene con la frase de su fuente, para que la puedas revisar."
+    disclaimer = (f"Pasé las cifras a dólares con el dólar y la UF del {day}-{month}-{year}. "
+                  "Ojo: revisé que la fuente diga esa cifra, no que la obra haya costado eso.")
     page = f'''<!DOCTYPE html>
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>{TITLE} · {escape(site["name"])}</title>
 <meta name="description" content="{escape(intro)}">
 <meta name="theme-color" content="#0e1013">
+<link rel="canonical" href="{domain}{PATH}">
+<link rel="alternate" type="text/markdown" href="{PATH}index.md" title="{TITLE} (Markdown)">
+<meta property="og:type" content="website">
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{escape(intro)}">
 <meta property="og:url" content="{domain}{PATH}">
@@ -52,23 +125,23 @@ def write(public: Path, site: dict) -> None:
 <body>
 <header class="top"><a class="name" href="/es/">{escape(site["name"])}</a><a href="/es/">Volver a mi página</a></header>
 <div class="band in">
-<div class="title"><h1>{TITLE}</h1><p>{intro}</p></div>
+<div class="title"><h1>{TITLE}</h1><p>{intro} Llévate los datos: <a href="{PATH}index.md">en texto (.md)</a> o <a href="{PATH}data.json">en JSON</a>.</p></div>
 <div class="amount">
-<label for="amount">Parte con un monto</label><span class="num">US$</span>
+<label for="amount">Parte por un monto</label><span class="num">US$</span>
 <input id="amount" class="field" inputmode="decimal" value="100" autocomplete="off"><span class="num">millones</span>
 <span id="presets" class="amount" style="margin:0"></span>
-<select id="budget" class="field" aria-label="Usar un presupuesto 2026"><option value="">o un presupuesto 2026</option></select>
+<select id="budget" class="field" aria-label="Usar un presupuesto 2026"><option value="">o elige un presupuesto 2026</option></select>
 </div>
 </div>
-<noscript><p style="padding:20px">Esta página necesita JavaScript para mostrar las obras.</p></noscript>
+<noscript><p style="padding:20px">Sin JavaScript no funcionan los filtros ni la comparación; abajo están todas las obras.</p></noscript>
 <button type="button" class="chip" id="toggleSide" aria-expanded="false" aria-controls="side">Filtros</button>
 <div class="wrap">
 <aside class="side" id="side" aria-label="Filtros">
-<label for="search">Elige qué mirar</label>
+<label for="search">¿Qué quieres mirar?</label>
 <input id="search" class="field" type="search" placeholder="Busca: Arica, puente" autocomplete="off">
 {group("Tipo de obra", "optCat")}
 {group("Qué significa el monto", "optTipo")}
-{group("En qué estaba la obra", "optState", "Según la fuente, en su fecha.")}
+{group("Cómo iba la obra", "optState", "Según la fuente, cuando la publicó.")}
 </aside>
 <main>
 <div class="bar">
@@ -76,17 +149,16 @@ def write(public: Path, site: dict) -> None:
 <div id="sorts"><button type="button" class="chip" data-desc="0">De menor a mayor</button><button type="button" class="chip" data-desc="1">De mayor a menor</button></div>
 </div>
 <section class="fits in" id="fits" aria-label="Cuántas caben" hidden><p id="fitsTitle"></p><ul id="fitsList"></ul></section>
-<p id="empty" hidden>No hay obras con esos filtros. Prueba quitando alguno.</p>
-<div class="grid" id="grid"></div>
+<p id="empty" hidden>Con esos filtros no aparece nada. Prueba sacando alguno.</p>
+<div class="grid" id="grid">{cards}</div>
 <button type="button" class="chip" id="more" style="margin-top:12px" hidden></button>
 <section class="compare in" id="compare" hidden><h2>Compara</h2><p id="pickHint"></p><div class="cols" id="cols"></div></section>
 <p class="end">Si ves una cifra que no calza, <a href="/es/#contacto">escríbeme desde mi página</a> y la reviso.</p>
-<p class="end small">Cifras al dólar y la UF del {day}-{month}-{year}. "Verificado" significa que la fuente citada dice esa cifra, no que la obra haya costado eso.</p>
+<p class="end small">{disclaimer}</p>
 <div class="tray in" id="tray" hidden><span id="trayText"></span><div><a href="#compare">Ver comparación</a><button type="button" class="chip" id="clearPicked">Quitar todas</button></div></div>
 </main>
 </div>
-<script type="application/json" id="data">{payload}</script>
-<script src="{PATH}app.js?v={ver["js"]}" defer></script>
+<script src="{PATH}app.js?v={ver["js"]}" data-data="{PATH}data.json?v={data_version}" defer></script>
 </body>
 </html>
 '''
@@ -95,3 +167,5 @@ def write(public: Path, site: dict) -> None:
     (out / "index.html").write_text(page, encoding="utf-8")
     (out / "styles.css").write_text(css, encoding="utf-8")
     (out / "app.js").write_text(js, encoding="utf-8")
+    (out / "data.json").write_text(payload, encoding="utf-8")
+    (out / "index.md").write_text(markdown(data, intro, disclaimer, domain), encoding="utf-8")

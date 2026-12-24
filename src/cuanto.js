@@ -1,6 +1,7 @@
 // "Cuánto es un millón de dólares": search, filters, comparison. Data comes embedded in the page.
-(() => {
-  const data = JSON.parse(document.getElementById('data').textContent);
+(async () => {
+  // if this fails, the list already written in the page stays
+  const data = await (await fetch(document.querySelector('script[data-data]').dataset.data)).json();
   const $ = id => document.getElementById(id);
   const el = (tag, props = {}, ...children) => {
     const node = document.createElement(tag);
@@ -36,7 +37,7 @@
   const state = { amount: 100, q: '', cat: new Set(), tipo: new Set(), stateKey: new Set(), open: new Set(), picked: [], shown: PAGE, desc: false };
 
   // ---- filters
-  const tipoHints = { 'costo final': 'Lo que costó la obra terminada', adjudicado: 'Lo que dice el contrato', anunciado: 'La inversión que informó una autoridad', presupuesto: 'Una estimación antes de construir o licitar' };
+  const tipoHints = { 'costo final': 'Lo que costó la obra terminada', adjudicado: 'Lo que dice el contrato', anunciado: 'Lo que anunció una autoridad', presupuesto: 'Un cálculo antes de licitar o construir' };
   const groups = [
     { key: 'cat', box: 'optCat', values: Object.keys(data.categories).filter(id => data.categories[id].cases), label: id => data.categories[id].title },
     { key: 'tipo', box: 'optTipo', values: ['costo final', 'adjudicado', 'anunciado', 'presupuesto'], label: cap, hint: v => tipoHints[v] },
@@ -112,7 +113,7 @@
     $('compare').hidden = $('tray').hidden = !picked.length;
     if (!picked.length) return;
     const top = Math.max(...picked.map(w => w.usd));
-    $('pickHint').textContent = picked.length === 1 ? 'Marca otra obra para compararlas.' : 'Las barras muestran el monto de cada una respecto de la más cara.';
+    $('pickHint').textContent = picked.length === 1 ? 'Marca otra obra para compararlas.' : 'La barra más larga es la obra más cara; las otras se miden contra ella.';
     $('trayText').textContent = picked.length + (picked.length === 1 ? ' obra marcada' : ' obras marcadas') + ' de 4';
     $('cols').replaceChildren(...picked.map(w => el('div', { class: 'col' },
       el('h3', {}, w.name), el('p', { class: 'num' }, money(w.usd)),
@@ -146,7 +147,7 @@
     $('more').textContent = 'Ver más obras (' + (list.length - state.shown) + ')';
 
     $('fits').hidden = !state.cat.size;
-    $('fitsTitle').textContent = 'Con US$ ' + $('amount').value + ' millones caben (se usa la mediana, o sea el caso del medio; no se suman)';
+    $('fitsTitle').textContent = 'Con US$ ' + $('amount').value + ' millones te alcanza para (uso la mediana, o sea, el caso del medio; cada tipo por separado, no se suman)';
     $('fitsList').replaceChildren(...[...state.cat].map(id => {
       const c = data.categories[id], ref = c.reference_usd_millions;
       return el('li', {}, el('span', { class: 'num' }, ref ? times(state.amount / ref) : 'sin dato'), ' ' + c.title);

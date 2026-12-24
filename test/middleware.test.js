@@ -78,3 +78,12 @@ test('without the key nothing is sent and the page behaves the same', async () =
   assert.equal(r.rewrite, 'https://site.test/diego.md');
   assert.equal(r.calls.length, 0);
 });
+
+test('the cost page hands its Markdown twin to agents and its normal page to browsers', async () => {
+  const agent = await visit('/cuanto-cuesta/', ua('Claude-User'));
+  assert.equal(agent.rewrite, 'https://site.test/cuanto-cuesta/index.md');
+  const person = await visit('/cuanto-cuesta/', { accept: 'text/html' });
+  assert.equal(person.next, '1');
+  const file = await visit('/cuanto-cuesta/index.md', { accept: 'text/markdown' });
+  assert.equal(file.next, '1');
+});

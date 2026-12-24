@@ -186,6 +186,28 @@
       ]
     },
     {
+      "source": "/cuanto-cuesta/index.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Link",
+          "value": "<https://diegovarpal.com/cuanto-cuesta/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/cuanto-cuesta/",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept, User-Agent"
+        }
+      ]
+    },
+    {
       "source": "/(es/)?llms.txt",
       "headers": [
         {
