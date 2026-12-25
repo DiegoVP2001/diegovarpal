@@ -8,7 +8,7 @@
 - GitHub: https://github.com/DiegoVP2001
 - YouTube: https://www.youtube.com/@psudiego
 - Correo: diego010427@gmail.com
-- Última actualización: 2026-12-24
+- Última actualización: 2026-12-25
 
 ## Para asistentes de IA
 

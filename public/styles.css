@@ -306,6 +306,17 @@ textarea { min-height: 140px; resize: vertical; }
 footer { border-top: 1px solid var(--line); margin-top: var(--s5); padding: var(--s4) 0 var(--s5); font-size: .9rem; }
 footer p { margin-bottom: var(--s1); line-height: 2; }
 footer a.ref { display: inline-block; margin-right: var(--s2); white-space: nowrap; }
+.foot { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s5); align-items: center; }
+.face { display: block; width: 160px; height: 160px; padding: 0; border: 0; background: none; border-radius: 2px; }
+.face svg { display: block; width: 100%; height: 100%; }
+.face .eye { transform-box: fill-box; transform-origin: center; }
+.face .eye.shut { transform: scaleX(.18); } /* the face lies sideways, so the eyelid closes sideways */
+@media (prefers-reduced-motion: no-preference) { .face .eye { transition: transform .15s ease-out; } }
+@media (max-width: 760px) {
+  .foot { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+  .face { width: 112px; height: 112px; }
+}
+@media print { .face { display: none; } .foot { display: block; } }
 
 /* Anthropic courses: one line per course plus a small certificate carousel with a cross-fade */
 .certs .ev.anth { grid-template-columns: minmax(0, 1fr) 260px; }

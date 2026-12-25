@@ -382,13 +382,24 @@ def url_quote(s: str) -> str:
     return quote(s, safe="")
 
 
-def footer_html(lang: str) -> str:
+def face_html(label: str) -> str:
+    """The ":D" of the tab icon (same drawing as src/favicon.svg), with eyes that src/face.js moves."""
+    mouth = re.search(r'<path[^>]* d="([^"]+)"', (SRC / "favicon.svg").read_text(encoding="utf-8")).group(1)
+    return (f'<button type="button" class="face" id="face" aria-label="{esc(label)}">'
+            '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="3" fill="#ff5a1f"/>'
+            '<g class="eyes" fill="#0e1013"><circle class="eye" cx="15" cy="21" r="7"/><circle cx="15" cy="43" r="7"/></g>'
+            f'<path fill="#0e1013" d="{mouth}"/></svg></button>')
+
+
+def footer_html(lang: str, v: dict, extra: str = "") -> str:
     u, pv = C["ui"][lang], C["privacy"][lang]
     refs = "".join(f'<a class="ref" href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["name"])}</a>' for r in C["references"])
-    return (f'<p><span class="small">{esc(u["references"])}</span> {refs}</p>'
+    return (f'<div class="foot">{face_html(u["wink_label"])}<div>'
+            f'<p><span class="small">{esc(u["references"])}</span> {refs}</p>'
             f'<p><a href="{cv_path(lang)}">{esc(u["cv_label"])}</a> &nbsp; '
             f'<span class="small">{esc(u["agents_label"])} <a href="{agent_files.llms_path(SITE, lang)}">llms.txt</a> · <a href="{md_path(lang)}">diego.md</a></span></p>'
-            f'<p class="small"><a href="{pv["path"]}">{esc(pv["title"])}</a></p>')
+            f'<p class="small"><a href="{pv["path"]}">{esc(pv["title"])}</a></p>{extra}</div></div>'
+            f'<script src="/face.js?v={v["face"]}" defer></script>')
 
 
 def org(name: str, url: str = "") -> dict:
@@ -470,7 +481,7 @@ def vercel_config() -> dict:
                  header("X-Frame-Options", "DENY"), header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")),
             *[page(lang) for lang in LANGS],
             rule("/fonts/(.*)", forever),
-            rule("/(styles\\.css|site\\.js)", forever),
+            rule("/(styles\\.css|site\\.js|face\\.js)", forever),
             rule("/(img|cv|kit|certificates)/(.*)", header("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400")),
             *[markdown(lang, source) for lang in LANGS for source in (md_path(lang), path_for(lang) + "index.md")],
             rule("/cuanto-cuesta/index.md", header("Content-Type", "text/markdown; charset=utf-8"),
@@ -493,12 +504,14 @@ def build_assets() -> dict:
     css = (SRC / "fonts" / "fonts.css").read_text(encoding="utf-8") + "\n" + (SRC / "styles.css").read_text(encoding="utf-8")
     (PUBLIC / "styles.css").write_text(css, encoding="utf-8")
     shutil.copyfile(SRC / "site.js", PUBLIC / "site.js")
+    shutil.copyfile(SRC / "face.js", PUBLIC / "face.js")
     (PUBLIC / "certificates").mkdir(exist_ok=True)
     for c in C["anthropic"]["items"]:
         shutil.copyfile(ROOT.parent / "diseno" / "certificados-anthropic" / c["pdf"], PUBLIC / "certificates" / c["pdf"])
     return {
         "css": hashlib.sha1(css.encode()).hexdigest()[:8],
         "js": hashlib.sha1((SRC / "site.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8],
+        "face": hashlib.sha1((SRC / "face.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8],
     }
 
 
@@ -584,7 +597,7 @@ def page_html(lang: str, v: dict) -> str:
 <section id="{ANCHORS[lang]["prensa"]}"><div class="wrap"><h2 class="reveal">{esc(u["press"])}</h2><div>{press_html(lang)}</div></div></section>
 <section id="{ANCHORS[lang]["contacto"]}"><div class="wrap"><div class="ct reveal">{contact_html(lang)}</div></div></section>
 </main>
-<footer><div class="wrap">{footer_html(lang)}</div></footer>
+<footer><div class="wrap">{footer_html(lang, v)}</div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="{esc(u["photo_alt"])}"><div id="lbbox"></div><button class="btn" type="button" id="lbx">{esc(u["close_photo"])}</button></div>
 <script type="application/json" id="i18n">{json.dumps(i18n, ensure_ascii=False)}</script>
 <script src="/site.js?v={v["js"]}" defer></script>
@@ -627,7 +640,7 @@ def privacy_html(lang: str, v: dict) -> str:
 <a class="lang" href="{C["privacy"][alt]["path"]}" hreflang="{"en" if alt == "en" else "es-CL"}" lang="{"en" if alt == "en" else "es"}" aria-label="{esc(u["switch_label"])}">{lang_btn}</a>
 </div></header>
 <main><section class="legal"><div class="wrap"><h1>{esc(pv["title"])}</h1><ul>{items}</ul></div></section></main>
-<footer><div class="wrap">{footer_html(lang)}</div></footer>
+<footer><div class="wrap">{footer_html(lang, v)}</div></footer>
 </body>
 </html>
 '''
@@ -666,7 +679,7 @@ def projects_html(lang: str, v: dict) -> str:
 <a class="lang" href="{C["projects"][alt]["path"]}" hreflang="{"en" if alt == "en" else "es-CL"}" lang="{"en" if alt == "en" else "es"}" aria-label="{esc(u["switch_label"])}">{lang_btn}</a>
 </div></header>
 <main><section class="legal"><div class="wrap"><h1>{esc(pj["title"])}</h1><p class="indent">{esc(pj["lead"])}</p><div class="rows">{rows}</div><p class="indent"><a class="tap" href="{path_for(lang)}">{esc(pj["back"])}</a></p></div></section></main>
-<footer><div class="wrap">{footer_html(lang)}</div></footer>
+<footer><div class="wrap">{footer_html(lang, v)}</div></footer>
 </body>
 </html>
 '''
@@ -674,6 +687,7 @@ def projects_html(lang: str, v: dict) -> str:
 
 def not_found_html(v: dict) -> str:
     en, es = C["ui"]["en"], C["ui"]["es"]
+    es_links = f'<p class="small" lang="es-CL"><a href="{cv_path("es")}">{esc(es["cv_label"])}</a> · <a href="{C["privacy"]["es"]["path"]}">{esc(C["privacy"]["es"]["title"])}</a></p>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -692,7 +706,7 @@ def not_found_html(v: dict) -> str:
 <p>{esc(en["not_found_text"])} <a href="/">{esc(en["back_home"])}</a></p>
 <p lang="es-CL">{esc(es["not_found_title"])}. {esc(es["not_found_text"])} <a href="/es/">{esc(es["back_home"])}</a></p>
 </div></main>
-<footer><div class="wrap">{footer_html("en").replace(esc(en["references"]) + "<", esc(en["references"] + " · " + es["references"]) + "<", 1)}<p class="small" lang="es-CL"><a href="{cv_path("es")}">{esc(es["cv_label"])}</a> · <a href="{C["privacy"]["es"]["path"]}">{esc(C["privacy"]["es"]["title"])}</a></p></div></footer>
+<footer><div class="wrap">{footer_html("en", v, es_links).replace(esc(en["references"]) + "<", esc(en["references"] + " · " + es["references"]) + "<", 1)}</div></footer>
 </body>
 </html>
 '''

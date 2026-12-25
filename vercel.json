@@ -116,7 +116,7 @@
       ]
     },
     {
-      "source": "/(styles\\.css|site\\.js)",
+      "source": "/(styles\\.css|site\\.js|face\\.js)",
       "headers": [
         {
           "key": "Cache-Control",

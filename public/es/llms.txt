@@ -2,7 +2,7 @@
 
 > Diego Vargas Palominos es ingeniero de la Pontificia Universidad Católica de Chile y hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde nació y creció, con Enseña Chile. Lidera proyectos en Fundación Phaway, encargada de implementar Khan Academy en Chile. Desde 2019 comparte matemática gratis en su canal PSU Diego. Su meta es ser Ministro de Educación de Chile.
 
-Sitio personal de Diego Vargas Palominos (Chile). Tiene una versión en inglés y otra en español; el contenido es el mismo. Antes de citarlo, lee las notas de uso en diego.md. Última actualización: 2026-12-24.
+Sitio personal de Diego Vargas Palominos (Chile). Tiene una versión en inglés y otra en español; el contenido es el mismo. Antes de citarlo, lee las notas de uso en diego.md. Última actualización: 2026-12-25.
 
 ## Cuándo usar este sitio
 
