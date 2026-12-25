@@ -46,15 +46,41 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+# Pages of the site that have their own layout, without the shared footer.
+NO_FOOTER = {"/cuanto-cuesta/"}
+# Footer links and the face that something else sits on top of (checked at the centre of each one).
+COVERED = """[...document.querySelectorAll('footer a, footer .face')].filter((el) => {
+  el.scrollIntoView({block: 'center', behavior: 'instant'});
+  const box = el.getClientRects()[0];
+  const top = box && document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+  return !(top && el.contains(top));
+}).map((el) => el.textContent || el.id)"""
+
+
+def footer_problems(page, path: str, references: int) -> list[str]:
+    if path in NO_FOOTER:
+        return []
+    found = []
+    if page.locator("footer a.ref").count() != references:
+        found.append(f"footer does not list the {references} references")
+    if page.locator("footer .face").count() != 1:
+        found.append("footer has no face")
+    covered = page.evaluate(COVERED)
+    if covered:
+        found.append(f"footer elements are covered: {covered}")
+    return found
+
+
 def check_in_browser() -> list[str]:
-    """No sideways scroll, no script errors, and readable without JavaScript."""
+    """No sideways scroll, no script errors, a complete footer, and readable without JavaScript."""
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(PUBLIC)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_address[1]}"
     problems = []
+    references = len(json.loads((ROOT / "data" / "content.json").read_text(encoding="utf-8"))["references"])
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for path in pages():
+        for path in pages() + ["/404.html"]:
             for width, height in VIEWPORTS:
                 page = browser.new_page(viewport={"width": width, "height": height})
                 errors = []
@@ -64,7 +90,7 @@ def check_in_browser() -> list[str]:
                 extra = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 if extra > 0:
                     problems.append(f"{path} at {width}px scrolls sideways by {extra}px")
-                problems += [f"{path} at {width}px: {e}" for e in errors]
+                problems += [f"{path} at {width}px: {e}" for e in errors + footer_problems(page, path, references)]
                 page.close()
             page = browser.new_page(java_script_enabled=False)
             page.goto(base + path)
