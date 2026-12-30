@@ -77,8 +77,7 @@ const ARTICLE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'c
   await page.click('[data-tab=medir]');
   A.equal(await page.inputValue('#unit'), 'jardin-las-galaxias-hualqui');
   A.deepEqual((await labels()).map(t => t.split(',')[0]), ['Tu monto', 'Jardín infantil Ribera Sur', 'Jardín infantil Mil Colores']);
-  await page.fill('#amount2', '768');
-  A.equal(await page.inputValue('#amount'), '768', 'both boxes hold the same amount');
+  await page.fill('#amount', '768');
   A.match(await texts(page), /1\.000/, '768 / 0,768');
   await page.selectOption('#unit', 'jardin-ribera-sur-buin');
   A.match(await texts(page), /733/, '768 / 1,048');

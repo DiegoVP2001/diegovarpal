@@ -173,7 +173,7 @@ millones?</h1>
 <div class="switch" role="group" aria-label="Qué gráfica"><button type="button" data-tab="comparar">Comparar obras</button><button type="button" data-tab="medir">Medir con una obra</button></div>
 <div id="blank"><p><strong>Tu gráfica está vacía</strong></p><p id="blankWhat"></p><p>Toca "A la gráfica" en las obras de la lista<span class="can-drag">, o arrastra sus cifras hasta aquí</span>.</p><button type="button" class="chip" id="fromArticle">Ver el ejemplo del artículo</button></div>
 <div id="made">
-<div id="measure"><label>Medir con <select id="unit" class="field"></select></label><label>Tu monto: US$ <input id="amount2" class="field" inputmode="decimal" autocomplete="off"> millones</label></div>
+<div id="measure"><label>Medir con <select id="unit" class="field"></select></label></div>
 <div class="plot"><div id="plot"></div><div id="tip" role="status" hidden></div></div>
 <p class="hint-top" id="chartHint"></p>
 <div class="row"><button type="button" class="chip" id="savePng">Descargar imagen</button><button type="button" class="chip" id="copyLink">Copiar enlace</button><button type="button" class="chip" id="clearChart">Vaciar</button><span id="taken" role="status"></span></div>

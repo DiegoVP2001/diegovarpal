@@ -351,7 +351,7 @@ if (typeof module !== 'undefined') module.exports = Graficos;
     const examples = chart.examples ? article.medir.montos : [];
     const amounts = [...examples, ...(state.amount > 0 && !examples.some(e => e.monto === state.amount) ? [{ monto: state.amount, nombre: 'Tu monto' }] : [])];
     const rows = Graficos.build(chart.tab, { works: chart.o.map(id => bySlug.get(id).raw), unit: bySlug.get(unitSlug()).raw, amounts });
-    const notes = rows.length ? Graficos.footnotes(chart.tab, data, rows) : ['Escribe un monto o suma otra obra para medirla con esta.'];
+    const notes = rows.length ? Graficos.footnotes(chart.tab, data, rows) : ['Escribe un monto en el título de la página, o suma otra obra para medirla con esta.'];
     return { rows, ...Graficos.draw(chart.tab, rows, { width, theme, pad, style, title: autoTitle(), notes }) };
   };
   let drawn = null;
@@ -401,8 +401,7 @@ if (typeof module !== 'undefined') module.exports = Graficos;
     $('measure').hidden = comparing;
     $('unit').replaceChildren(...chart.o.map(id => el('option', { value: id }, bySlug.get(id).kind + ' ' + bySlug.get(id).name)));
     $('unit').value = unitSlug();
-    if (document.activeElement !== $('amount2')) $('amount2').value = $('amount').value;
-    $('chartHint').textContent = (movable().length > 1 ? 'Arrastra una fila para cambiar el orden. ' : '') + (comparing ? '' : 'Para sumar otra obra, toca "A la gráfica" en la lista.');
+    $('chartHint').textContent = (movable().length > 1 ? 'Arrastra una fila para cambiar el orden. ' : '') + (comparing ? '' : 'Tu monto se cambia en el título de la página.');
     drawChart();
   };
   // order: the rows that are works can move; in the second chart the measure is not a row
@@ -482,7 +481,6 @@ if (typeof module !== 'undefined') module.exports = Graficos;
   for (const id of ['togglePanel', 'openPanel']) $(id).addEventListener('click', () => openPanel(true));
   $('panel').addEventListener('keydown', e => e.key === 'Escape' && !wide.matches && openPanel(false));
   $('unit').addEventListener('change', e => { chart.unit = e.target.value; renderPanel(); });
-  $('amount2').addEventListener('input', e => setAmount(e.target.value));
   $('clearChart').addEventListener('click', () => { chart.o = []; chart.examples = false; render(); });
   $('fromArticle').addEventListener('click', () => {
     chart.o = [...article[chart.tab].obras];

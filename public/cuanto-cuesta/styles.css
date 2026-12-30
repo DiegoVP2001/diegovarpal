@@ -163,7 +163,6 @@ h2 { font-size: 22px; }
 #tip strong { font-size: 16px; } #tip span { color: var(--muted); }
 #measure { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 8px; font-size: 15px; } #measure label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 #unit { flex: 1; min-width: 0; min-height: 40px; padding: 2px 8px; }
-#amount2 { width: 7ch; min-height: 40px; padding: 2px 8px; font-weight: 700; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; font-size: 13px; } th, td { text-align: left; padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
