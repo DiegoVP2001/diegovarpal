@@ -141,6 +141,25 @@ h2 { font-size: 22px; }
 .tray > div { display: flex; gap: 16px; align-items: center; }
 .end { margin-top: 32px; font-size: 14px; } .end.small { margin-top: 8px; color: var(--muted); font-size: 13px; }
 
+#views { display: inline-flex; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 14px; }
+.row > span:first-child { flex: 0 0 116px; color: var(--muted); }
+.row label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.row .field { min-height: 34px; padding: 2px 8px; }
+#addWork { width: 240px; max-width: 100%; }
+#showAmount { width: 18px; height: 18px; accent-color: var(--accent); }
+#chosen .chip { font-weight: 400; font-size: 13px; }
+.plot { position: relative; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 10px 0 12px; padding: 12px 0; max-width: 960px; }
+.plot svg { display: block; }
+.plot [data-i] { cursor: pointer; outline-offset: 0; }
+.plot [data-i] .m { transition: opacity .2s; }
+.plot [data-i]:hover .m { opacity: .75; }
+#tip { position: absolute; z-index: 2; pointer-events: none; display: grid; max-width: min(280px, 90%); background: var(--soft); border: 1px solid var(--muted); border-radius: 2px; padding: 8px 10px; font-size: 13px; }
+#tip strong { font-size: 16px; } #tip span { color: var(--muted); }
+#chartTitle { width: 340px; max-width: 100%; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13px; } th, td { text-align: left; padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .in { animation: rise .7s var(--ease) both; }
 #toggleSide { display: none; margin-bottom: 8px; }
@@ -150,7 +169,10 @@ h2 { font-size: 22px; }
   .side:not(.show) { display: none; }
   #toggleSide { display: block; margin: 10px 16px; }
   main { padding: 10px 16px 32px; }
-  .chip, .opt, .combo, .range input { min-height: 44px; }
+  .chip, .opt, .combo, .range input, .row .field { min-height: 44px; }
+  .row > span:first-child { flex-basis: auto; }
+  #presets, #types, #chosen { flex-wrap: nowrap; overflow-x: auto; padding: 4px 0; } #presets > *, #types > *, #chosen > * { flex: none; }
+  #chartTitle, #addWork { width: 100%; } .row label:has(#chartTitle), .row label:has(#addWork) { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after, details::details-content { transition: none !important; animation: none !important; }

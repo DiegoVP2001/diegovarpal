@@ -84,7 +84,8 @@ def write(public: Path, site: dict) -> None:
     domain = site["domain"].rstrip("/")
     data = json.loads((ROOT / "data" / "cuanto.json").read_text(encoding="utf-8"))
     css = (ROOT / "src" / "fonts" / "fonts.css").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "cuanto.css").read_text(encoding="utf-8")
-    js = (ROOT / "src" / "cuanto.js").read_text(encoding="utf-8")
+    js = "\n".join((ROOT / "src" / name).read_text(encoding="utf-8") for name in ("cuanto-graficos.js", "cuanto.js"))
+    presets = json.loads((ROOT / "data" / "cuanto-graficos.json").read_text(encoding="utf-8"))  # charts used in the article
     ver = {k: hashlib.sha1(v.encode()).hexdigest()[:8] for k, v in (("css", css), ("js", js))}
     rewrites = json.loads((ROOT / "data" / "cuanto-notas.json").read_text(encoding="utf-8"))
     used = set()
@@ -146,7 +147,7 @@ millones?</h1>
 </aside>
 <main>
 <div class="bar">
-<div><h2 id="count" aria-live="polite">{total} obras</h2><button type="button" class="chip" id="reset" hidden>Limpiar filtros</button></div>
+<div><h2 id="count" aria-live="polite">{total} obras</h2><span id="views" role="group" aria-label="Cómo verlas" hidden><button type="button" class="chip" data-view="lista">Lista</button><button type="button" class="chip" data-view="graficos">Gráficos</button></span><button type="button" class="chip" id="reset" hidden>Limpiar filtros</button></div>
 <div class="right">
 <div class="range" role="group" aria-label="Costo de la obra, en millones de dólares"><span>Costo de la obra</span>
 <label>mín US$ <input id="min" class="field" inputmode="decimal" autocomplete="off"></label>
@@ -154,6 +155,28 @@ millones?</h1>
 <div id="sorts"><button type="button" class="chip" data-desc="0">De menor a mayor</button><button type="button" class="chip" data-desc="1">De mayor a menor</button></div>
 </div>
 </div>
+<section class="charts" id="charts" aria-label="Gráficos" hidden>
+<p class="row" id="presets" role="group" aria-label="Gráficos del artículo"><span>Los del artículo</span></p>
+<p class="row" id="types" role="group" aria-label="Tipo de gráfico"><span>Arma el tuyo</span></p>
+<div class="row" id="options">
+<label data-for="obras caben cuadros">Agregar obra <input id="addWork" class="field" list="workNames" placeholder="Escribe un nombre" autocomplete="off"></label><datalist id="workNames"></datalist>
+<button type="button" class="chip" id="useFiltered" data-for="obras"></button>
+<label data-for="unidad">Tipo de obra <select id="unitCat" class="field"></select></label>
+<label data-for="caben">Medir con <select id="base" class="field"><option value="tipo">la mediana de cada tipo</option><option value="obras">las obras que elija</option></select></label>
+<label data-for="cuadros">Otros montos, separados por ; <input id="amount2" class="field" autocomplete="off" size="16" placeholder="180; 1.000"></label>
+<label data-for="obras caben unidad">Escala <select id="scale" class="field"><option value="">normal</option><option value="log">por diez (logarítmica)</option></select></label>
+<label data-for="obras puntos"><input id="showAmount" type="checkbox"> Marcar el monto de arriba</label>
+</div>
+<ul class="row" id="chosen" aria-label="Obras del gráfico"></ul>
+<p class="hint-top" id="chartHint"></p>
+<div class="plot"><div id="plot"></div><div id="tip" role="status" hidden></div></div>
+<div class="row" id="take">
+<label>Título <input id="chartTitle" class="field" autocomplete="off" maxlength="120"></label>
+<label>Fondo <select id="theme" class="field"><option value="claro">claro</option><option value="oscuro">oscuro</option></select></label>
+<button type="button" class="chip" id="savePng">Descargar imagen</button><button type="button" class="chip" id="copyLink">Copiar enlace</button><span id="taken" role="status"></span>
+</div>
+<details><summary>Ver los datos en una tabla</summary><div class="scroll"><table id="chartTable"></table></div></details>
+</section>
 <section class="fits in" id="fits" aria-label="Cuántas caben" hidden><p id="fitsTitle"></p><ul id="fitsList"></ul></section>
 <p id="empty" hidden>Con esos filtros no aparece nada. Prueba sacando alguno.</p>
 <div class="grid" id="grid">{cards}</div>
@@ -164,7 +187,7 @@ millones?</h1>
 <div class="tray in" id="tray" hidden><span id="trayText"></span><div><a href="#compare">Ver comparación</a><button type="button" class="chip" id="clearPicked">Quitar todas</button></div></div>
 </main>
 </div>
-<script src="{PATH}app.js?v={ver["js"]}" data-data="{PATH}data.json?v={data_version}" defer></script>
+<script src="{PATH}app.js?v={ver["js"]}" data-data="{PATH}data.json?v={data_version}" data-presets="{escape(json.dumps(presets, ensure_ascii=False, separators=(",", ":")))}" defer></script>
 </body>
 </html>
 '''
