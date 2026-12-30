@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
   if (file.endsWith(path.sep)) file += 'index.html';
   fs.readFile(file, (error, body) => { res.writeHead(error ? 404 : 200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' }); res.end(body); });
 });
-const PRESETS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'cuanto-graficos.json'), 'utf8'));
+const ARTICLE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'cuanto-graficos.json'), 'utf8'));
 
 (async () => {
   await new Promise(done => server.listen(0, '127.0.0.1', done));
@@ -28,71 +28,101 @@ const PRESETS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'c
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
   const texts = p => p.$$eval('#plot text', t => t.map(x => x.textContent).join('|'));
   const marks = () => page.$$eval('#plot [data-i]', x => x.length);
-  const open = async (url, p = page) => { await p.goto(url); await p.waitForSelector('#views:not([hidden])'); await p.evaluate(() => document.fonts.ready); };
+  const open = async (url, p = page) => { await p.goto(url); await p.waitForSelector('#togglePanel:not([hidden])'); await p.evaluate(() => document.fonts.ready); };
+  const copied = async () => { await page.click('#copyLink'); return page.evaluate(() => navigator.clipboard.readText()); };
+  const save = async name => {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#savePng')]);
+    const file = path.join(OUT, name + '.png');
+    await download.saveAs(file);
+    A.equal(fs.readFileSync(file).readUInt32BE(16), 1800, 'image width');
+  };
+  const card = name => page.locator('.card', { has: page.locator('h3', { hasText: name }) });
 
+  // the list and the panel, side by side
   await open(URL_);
-  A.ok(await page.isVisible('#grid') && !await page.isVisible('#charts'), 'the list comes first');
-  await page.click('[data-view=graficos]');
-  A.ok(!await page.isVisible('#grid'));
+  A.ok(await page.isVisible('#grid') && await page.isVisible('#panel'), 'both at once');
+  await page.click('#closePanel');
+  A.ok(!await page.isVisible('#panel') && await page.isVisible('#grid'));
+  await page.click('#togglePanel');
+  A.ok(await page.isVisible('#panel'));
 
-  const links = [];
-  for (const [i, preset] of PRESETS.entries()) {
-    await page.click(`#presets button[data-n="${i}"]`);
-    A.equal(await page.inputValue('#chartTitle'), preset.t);
-    await page.click('#copyLink');
-    links.push(await page.evaluate(() => navigator.clipboard.readText()));
-    const other = await context.newPage();
-    await open(links[i], other);
-    A.equal(await texts(other), await texts(page), 'a link opens the same chart: ' + preset.t);
-    await other.close();
-    for (const theme of ['claro', 'oscuro']) {
-      await page.selectOption('#theme', theme);
-      const [download] = await Promise.all([page.waitForEvent('download'), page.click('#savePng')]);
-      const file = path.join(OUT, `${i + 1}-${download.suggestedFilename().replace('.png', '')}-${theme}.png`);
-      await download.saveAs(file);
-      A.equal(fs.readFileSync(file).readUInt32BE(16), 1800, 'image width');
-    }
-  }
-
-  await page.click('#presets button[data-n="0"]');
-  A.equal(await marks(), PRESETS[0].o.length);
-  await page.fill('#addWork', 'Línea 8 (proyecto) · Metro');
-  A.equal(await marks(), PRESETS[0].o.length + 1, 'add a work');
-  A.notEqual(await page.inputValue('#chartTitle'), PRESETS[0].t, 'an edited preset drops its title');
-  await page.click('#chosen button >> nth=0');
-  A.equal(await marks(), PRESETS[0].o.length, 'remove a work');
-
-  await page.click('#types [data-g=puntos]');
+  // first chart: as in the article, then one made from the list
+  A.ok((await texts(page)).startsWith('De un jardín en Buin'));
+  A.equal(await marks(), ARTICLE.comparar.obras.length);
+  await save('1-comparar-obras');
+  const links = [await copied()];
+  await card('Las Galaxias, Hualqui').getByText('A la gráfica').click();
+  A.equal(await marks(), ARTICLE.comparar.obras.length + 1, 'a card adds its work');
+  A.ok((await texts(page)).startsWith('Obras de Chile'), 'an edited chart drops the title of the article');
+  await page.click('.out >> nth=0');
+  A.equal(await marks(), ARTICLE.comparar.obras.length, 'the cross takes it out');
+  await page.click('#clearChart');
+  A.equal(await marks(), 0);
+  A.ok((await texts(page)).includes('Todavía no hay obras'));
   await page.fill('#search', 'arica');
-  A.equal(await marks(), 4, 'the filters reach the chart');
+  for (const b of await page.$$('#grid .card .actions button:nth-child(2)')) await b.click();
+  A.equal(await marks(), 4, 'search, then add');
+  links.push(await copied());
   await page.fill('#search', '');
-  await page.click('#types [data-g=caben]');
-  await page.fill('#amount', '1.000');
-  A.ok((await texts(page)).includes('1.000 millones'));
+  await page.click('#fromArticle');
+  A.equal(await marks(), ARTICLE.comparar.obras.length);
+
+  // second chart
+  await page.click('[data-tab=medir]');
+  A.match(await texts(page), /Tu monto, US\$100\sM/);
+  await page.click('#fromArticle');
+  A.equal(await page.inputValue('#amount'), '550');
+  A.match(await texts(page), /18 liceos como el de/);
+  await save('2-medir-con-una-obra');
+  links.push(await copied());
+  await card('Las Galaxias, Hualqui').getByText('Usar esta').click();
+  A.match(await texts(page), /716/, '550 / 0,768');
+  await page.uncheck('#examples');
+  A.equal(await marks(), 1);
+  links.push(await copied());
+  await page.fill('#amount2', '768');
+  A.equal(await page.inputValue('#amount'), '768', 'both boxes hold the same amount');
+  A.match(await texts(page), /1\.000/);
   await page.fill('#amount', '0');
-  A.ok((await texts(page)).includes('nada que dibujar'));
+  A.match(await texts(page), /Escribe un monto/);
 
-  await open(URL_ + '?g=obras&o=metro-linea-7,noexiste&t=' + encodeURIComponent('<img src=x onerror=window.X=1>'));
-  A.equal(await page.evaluate(() => window.X), undefined, 'a title in a link is only text');
+  // every link opens the same chart
+  await open(URL_);
+  for (const link of links) {
+    await open(link);
+    const before = await texts(page);
+    A.equal(await copied(), link);
+    A.ok(before.length > 40, link);
+  }
+  await open(URL_ + '?g=comparar&o=metro-linea-7,noexiste,constructor');
   A.equal(await marks(), 1, 'unknown works are ignored');
-  await open(URL_ + '?g=constructor');
-  A.ok(await page.isVisible('#grid'), 'an unknown chart leaves the list');
+  await open(URL_ + '?g=otra');
+  A.equal(await marks(), ARTICLE.comparar.obras.length);
 
-  await open(links[0]);
   await page.focus('#plot [data-i="2"]');
-  A.match(await page.innerText('#tip'), /US\$30,6 M/);
-  await page.keyboard.press('Enter');
-  A.equal(await page.$$eval('#plot .m[fill="#ff5a1f"]', x => x.length), 1, 'Enter highlights one row');
-  await page.click('[data-view=lista]');
-  A.equal(await page.$$eval('#grid .card', x => x.length), 24);
+  A.match(await page.innerText('#tip'), /US\$30,6 M/, 'the keyboard shows the detail');
 
-  for (const width of [360, 768]) {
+  // small screens: the panel covers the list and closes with Escape
+  for (const width of [360, 390, 768, 1100]) {
     await page.setViewportSize({ width, height: 800 });
     for (const link of links) {
       await open(link);
+      A.ok(await page.isVisible('#panel'));
       A.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, `sideways scroll at ${width}`);
+      A.ok(await page.evaluate(() => { const p = document.getElementById('panel'); return p.scrollWidth <= p.clientWidth && [...p.querySelectorAll('svg text')].every(t => t.getBoundingClientRect().right <= p.getBoundingClientRect().right); }), `text cut at ${width}`);
+    }
+    if (width < 1100) {
+      await page.keyboard.press('Escape');
+      await page.focus('#closePanel'); await page.keyboard.press('Escape');
+      A.ok(!await page.isVisible('#panel'));
+      A.ok(await page.isVisible('#tray'), 'the bar at the bottom brings it back');
+      await page.click('#openPanel');
+      A.ok(await page.isVisible('#panel'));
     }
   }
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(URL_);
+  A.ok(!await page.isVisible('#panel'), 'a phone starts with the list');
   A.deepEqual(errors, []);
   await browser.close();
   server.close();
