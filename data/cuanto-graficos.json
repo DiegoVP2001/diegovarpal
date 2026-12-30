@@ -1,6 +1,6 @@
 [
-  {"label": "Del jardín a la Línea 7", "g": "obras", "e": "log", "t": "Del jardín de Buin a la Línea 7", "o": ["jardin-ribera-sur-buin", "cesfam-el-monte", "liceo-jose-de-la-cruz-miranda-canete-en-obra", "hosp-com-chile-chico", "parque-mapocho-rio-santiago", "hosp-alta-curico", "carcel-calama-por-construir", "chacao-chacao-colgante", "metro-linea-7"]},
-  {"label": "Medido en liceos", "g": "cuadros", "t": "¿Cuántos liceos como el de Cañete caben?", "m": 550, "ms": [180, 1000, 2528], "o": ["liceo-jose-de-la-cruz-miranda-canete-en-obra"],
+  {"label": "Del jardín a la Línea 7", "g": "obras", "e": "log", "t": "De un jardín en Buin a la Línea 7: una obra puede costar 2.400 veces más que otra", "o": ["jardin-ribera-sur-buin", "cesfam-el-monte", "liceo-jose-de-la-cruz-miranda-canete-en-obra", "hosp-com-chile-chico", "parque-mapocho-rio-santiago", "hosp-alta-curico", "carcel-calama-por-construir", "chacao-chacao-colgante", "metro-linea-7"]},
+  {"label": "Medido en liceos", "g": "cuadros", "t": "El fondo para el empleo equivale a unos 18 liceos como el de Cañete", "m": 550, "ms": [180, 1000, 2528], "o": ["liceo-jose-de-la-cruz-miranda-canete-en-obra"],
    "n": {"180": "Los Bronces, un mes detenida (estimado)", "550": "Fondo de empleo", "1000": "Puente Chacao", "2528": "Línea 7 del Metro"}},
   {"label": "Misma etiqueta, distinta plata", "g": "puntos", "t": "Misma etiqueta, distinta plata"}
 ]
