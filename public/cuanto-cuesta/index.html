@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/public-sans-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/cuanto-cuesta/styles.css?v=153f6d78">
+<link rel="stylesheet" href="/cuanto-cuesta/styles.css?v=89ec63f8">
 </head>
 <body>
 <header class="top"><a class="name" href="/es/">Diego Vargas Palominos</a><a href="/es/">Volver a mi página</a></header>
@@ -32,11 +32,14 @@ millones?</h1>
 <button type="button" class="chip" id="toggleSide" aria-expanded="false" aria-controls="side">Filtros</button>
 <div class="wrap">
 <aside class="side" id="side" aria-label="Filtros">
+<button type="button" class="fold" id="foldSide" aria-expanded="true" aria-controls="sideBody" hidden></button>
+<div class="fold-body" id="sideBody">
 <label for="search">¿Qué quieres mirar?</label>
 <input id="search" class="field" type="search" placeholder="Busca: Arica, puente" autocomplete="off">
 <details><summary>Tipo de obra<span class="picked" hidden></span></summary><div id="optCat"></div></details>
 <details><summary>Qué significa el monto<span class="picked" hidden></span></summary><div id="optTipo"></div></details>
 <details><summary>Cómo iba la obra<span class="picked" hidden></span></summary><p class="hint-top">Según la fuente, cuando la publicó.</p><div id="optState"></div></details>
+</div>
 </aside>
 <main>
 <div class="bar">
@@ -45,7 +48,7 @@ millones?</h1>
 <div class="range" role="group" aria-label="Costo de la obra, en millones de dólares"><span>Costo de la obra</span>
 <label>mín US$ <input id="min" class="field" inputmode="decimal" autocomplete="off"></label>
 <label>máx US$ <input id="max" class="field" inputmode="decimal" autocomplete="off"></label><span>millones</span></div>
-<button type="button" class="chip" id="togglePanel" aria-expanded="false" aria-controls="panel" hidden>Gráficas</button>
+<button type="button" class="chip" id="togglePanel" hidden>Ver gráficas</button>
 <div id="sorts"><button type="button" class="chip" data-desc="0">De menor a mayor</button><button type="button" class="chip" data-desc="1">De mayor a menor</button></div>
 </div>
 </div>
@@ -58,15 +61,20 @@ millones?</h1>
 <div class="tray in" id="tray" hidden><span id="trayText"></span><button type="button" class="chip" id="openPanel">Ver gráfica</button></div>
 </main>
 <aside class="panel" id="panel" aria-label="Gráficas" hidden>
-<div class="panel-top"><div class="tabs" role="group" aria-label="Qué gráfica"><button type="button" data-tab="comparar">Comparar obras</button><button type="button" data-tab="medir">Medir con una obra</button></div><button type="button" class="chip" id="closePanel" aria-label="Cerrar las gráficas">✕</button></div>
-<p class="hint-top" id="chartHint"></p>
-<label id="amountRow">Tu monto: US$ <input id="amount2" class="field" inputmode="decimal" autocomplete="off"> millones</label>
+<button type="button" class="fold" id="foldPanel" aria-expanded="true" aria-controls="panelBody"></button>
+<div class="fold-body" id="panelBody">
+<div class="switch" role="group" aria-label="Qué gráfica"><button type="button" data-tab="comparar">Comparar obras</button><button type="button" data-tab="medir">Medir con una obra</button></div>
+<div id="blank"><p><strong>Tu gráfica está vacía</strong></p><p id="blankWhat"></p><p>Toca "A la gráfica" en las obras de la lista<span class="can-drag">, o arrastra sus cifras hasta aquí</span>.</p><button type="button" class="chip" id="fromArticle">Ver el ejemplo del artículo</button></div>
+<div id="made">
+<div id="measure"><label>Medir con <select id="unit" class="field"></select></label><label>Tu monto: US$ <input id="amount2" class="field" inputmode="decimal" autocomplete="off"> millones</label></div>
 <div class="plot"><div id="plot"></div><div id="tip" role="status" hidden></div></div>
-<label id="examplesRow"><input id="examples" type="checkbox"> Mostrar también los ejemplos del artículo</label>
-<div class="row"><button type="button" class="chip" id="fromArticle">Ver la del artículo</button><button type="button" class="chip" id="clearChart">Empezar de cero</button><button type="button" class="chip" id="savePng">Descargar imagen</button><button type="button" class="chip" id="copyLink">Copiar enlace</button><span id="taken" role="status"></span></div>
+<p class="hint-top" id="chartHint"></p>
+<div class="row"><button type="button" class="chip" id="savePng">Descargar imagen</button><button type="button" class="chip" id="copyLink">Copiar enlace</button><button type="button" class="chip" id="clearChart">Vaciar</button><span id="taken" role="status"></span></div>
 <details><summary>Ver los datos en una tabla</summary><div class="scroll"><table id="chartTable"></table></div></details>
+</div>
+</div>
 </aside>
 </div>
-<script src="/cuanto-cuesta/app.js?v=f83d0423" data-data="/cuanto-cuesta/data.json?v=141f297c" data-article="{&quot;comparar&quot;:{&quot;titulo&quot;:&quot;De un jardín en Buin a la Línea 7: una obra puede costar 2.400 veces más que otra&quot;,&quot;obras&quot;:[&quot;jardin-ribera-sur-buin&quot;,&quot;cesfam-el-monte&quot;,&quot;liceo-jose-de-la-cruz-miranda-canete-en-obra&quot;,&quot;hosp-com-chile-chico&quot;,&quot;parque-mapocho-rio-santiago&quot;,&quot;hosp-alta-curico&quot;,&quot;carcel-calama-por-construir&quot;,&quot;chacao-chacao-colgante&quot;,&quot;metro-linea-7&quot;]},&quot;medir&quot;:{&quot;titulo&quot;:&quot;El fondo para el empleo equivale a unos 18 liceos como el de Cañete&quot;,&quot;obra&quot;:&quot;liceo-jose-de-la-cruz-miranda-canete-en-obra&quot;,&quot;monto&quot;:550,&quot;ejemplos&quot;:[{&quot;monto&quot;:180,&quot;nombre&quot;:&quot;Los Bronces, un mes detenida (estimado)&quot;},{&quot;monto&quot;:550,&quot;nombre&quot;:&quot;Fondo de empleo&quot;},{&quot;monto&quot;:1000,&quot;nombre&quot;:&quot;Puente Chacao&quot;},{&quot;monto&quot;:2528,&quot;nombre&quot;:&quot;Línea 7 del Metro&quot;}]}}" defer></script>
+<script src="/cuanto-cuesta/app.js?v=5656bb1f" data-data="/cuanto-cuesta/data.json?v=141f297c" data-article="{&quot;comparar&quot;:{&quot;titulo&quot;:&quot;De un jardín en Buin a la Línea 7: una obra puede costar 2.400 veces más que otra&quot;,&quot;obras&quot;:[&quot;jardin-ribera-sur-buin&quot;,&quot;cesfam-el-monte&quot;,&quot;liceo-jose-de-la-cruz-miranda-canete-en-obra&quot;,&quot;hosp-com-chile-chico&quot;,&quot;parque-mapocho-rio-santiago&quot;,&quot;hosp-alta-curico&quot;,&quot;carcel-calama-por-construir&quot;,&quot;chacao-chacao-colgante&quot;,&quot;metro-linea-7&quot;]},&quot;medir&quot;:{&quot;titulo&quot;:&quot;El fondo para el empleo equivale a unos 18 liceos como el de Cañete&quot;,&quot;medida&quot;:&quot;liceo-jose-de-la-cruz-miranda-canete-en-obra&quot;,&quot;obras&quot;:[&quot;liceo-jose-de-la-cruz-miranda-canete-en-obra&quot;,&quot;chacao-chacao-colgante&quot;,&quot;metro-linea-7&quot;],&quot;monto&quot;:550,&quot;montos&quot;:[{&quot;monto&quot;:180,&quot;nombre&quot;:&quot;Los Bronces, un mes detenida (estimado)&quot;},{&quot;monto&quot;:550,&quot;nombre&quot;:&quot;Fondo de empleo&quot;}]}}" defer></script>
 </body>
 </html>

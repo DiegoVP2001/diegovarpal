@@ -17,16 +17,17 @@ const Graficos = (() => {
   const rows = {
     // the cost of each chosen work
     comparar: o => o.works.map(w => ({ id: slug(w), label: star(w), sub: w.kind_of_work, value: w.usd_millions, text: money(w.usd_millions), work: w })),
-    // how many times one work fits in each amount: { monto, nombre }
-    medir: o => o.amounts.map(a => ({ id: String(a.monto), label: a.nombre + ', ' + usd(a.monto), value: a.monto / o.unit.usd_millions, text: times(a.monto / o.unit.usd_millions), work: o.unit })),
+    // how many times one work (the measure) fits in each amount and in each of the other works
+    medir: o => [...o.amounts.map(a => ({ id: 'monto-' + a.monto, name: a.nombre, monto: a.monto })), ...o.works.filter(w => w !== o.unit).map(w => ({ id: slug(w), name: full(w) + (caveat(w) ? '*' : ''), monto: w.usd_millions, own: w }))]
+      .map(r => ({ id: r.id, label: r.name + ', ' + usd(r.monto), value: r.monto / o.unit.usd_millions, text: times(r.monto / o.unit.usd_millions), work: o.unit, own: r.own })),
   };
-  const build = (type, o) => rows[type](o).sort((a, b) => a.value - b.value);
+  const build = (type, o) => rows[type](o); // in the order the reader gave them
   // with a garden and a metro line together, normal bars would hide the garden
   const isLog = list => list.length > 1 && Math.max(...list.map(r => r.value)) / Math.min(...list.map(r => r.value)) > 50;
 
   // what the reader must know to compare fairly; always drawn with the chart
   const footnotes = (type, data, list) => {
-    const out = [], used = [...new Set(list.map(r => r.work))];
+    const out = [], used = [...new Set(list.flatMap(r => r.own ? [r.work, r.own] : [r.work]))];
     if (!used.length) return out;
     if (type === 'medir') {
       const n = squareSize(list), w = used[0];
@@ -103,7 +104,7 @@ const Graficos = (() => {
       const n = squareSize(list), size = narrow ? 18 : 26, gap = 4, per = Math.floor((X1 - X0 + gap) / (size + gap));
       list.forEach((r, i) => {
         y += 36;
-        tops.push(y - 26);
+        tops.push(y - 30);
         text(X0, y, r.text, { size: 34, weight: 700, family: HEAD });
         const x0 = X0 + measure(r.text, 34, 700, HEAD) + 10, lines = wrap(r.label, X1 - x0, 14);
         lines.forEach((l, k) => text(x0, y - (lines.length - 1 - k) * 17, l, { size: 14, fill: c.muted }));

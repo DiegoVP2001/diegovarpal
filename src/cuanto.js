@@ -104,6 +104,12 @@
       open.textContent = more.hidden ? 'Fuente' : 'Cerrar';
     });
     pick.addEventListener('click', () => choose(w.slug));
+    // the figure and the name can be dragged to the panel; the rest of the card stays selectable
+    for (const grip of [node.querySelector('h3'), node.querySelector('.num')]) {
+      grip.draggable = true;
+      grip.addEventListener('dragstart', e => { e.dataTransfer.setData('text/x-obra', w.slug); e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setDragImage(node, 20, 20); document.body.classList.add('dragging'); });
+      grip.addEventListener('dragend', () => document.body.classList.remove('dragging'));
+    }
     const entry = { node, timesNode, pick };
     cards.set(w.id, entry);
     return entry;
@@ -117,13 +123,13 @@
     $('reset').hidden = !(state.q || state.min !== null || state.max !== null || groups.some(g => state[g.key].size));
     $('empty').hidden = !!list.length;
 
-    const measuring = chart.tab === 'medir', full = !measuring && chart.o.length >= MAX;
+    const full = chart.o.length >= MAX;
     const visible = list.slice(0, state.shown).map(w => {
-      const c = card(w), on = measuring ? chart.unit === w.slug : chart.o.includes(w.slug);
+      const c = card(w), on = chart.o.includes(w.slug);
       c.node.classList.toggle('hit', state.cat.has(w.cat)); // the chosen types stand out on each card
       c.timesNode.textContent = times(state.amount / w.usd);
       c.pick.setAttribute('aria-pressed', String(on));
-      c.pick.textContent = measuring ? (on ? '✓ En uso' : 'Usar esta') : on ? '✓ En gráfica' : full ? 'Máximo ' + MAX : 'A la gráfica';
+      c.pick.textContent = on ? '✓ En gráfica' : full ? 'Máximo ' + MAX : 'A la gráfica';
       c.pick.disabled = full && !on;
       return c.node;
     });
@@ -153,108 +159,176 @@
   // ---- charts: a panel beside the list. The cards choose the works and the amount is the one at the top
   const article = JSON.parse(document.querySelector('script[data-article]').dataset.article);
   const MAX = 12;
-  const chart = { open: false, tab: 'comparar', o: [...article.comparar.obras], unit: article.medir.obra, examples: true };
+  // both charts use the same works, in the order the reader gives them; the measure is one of them
+  const chart = { open: false, tab: 'comparar', o: [], unit: null, examples: false };
+  const unitSlug = () => chart.o.includes(chart.unit) ? chart.unit : chart.o[0];
   const amountText = v => nf(v, Number.isInteger(v) ? 0 : 1);
   const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
-  const isArticle = () => chart.tab === 'comparar' ? same(chart.o, article.comparar.obras)
-    : chart.unit === article.medir.obra && state.amount === article.medir.monto && chart.examples;
+  const isArticle = () => same(chart.o, article[chart.tab].obras) && (chart.tab === 'comparar' || unitSlug() === article.medir.medida && state.amount === article.medir.monto && chart.examples);
   const autoTitle = () => {
     if (isArticle()) return article[chart.tab].titulo;
     if (chart.tab === 'comparar') return 'Obras de Chile, en millones de dólares';
-    const w = bySlug.get(chart.unit);
+    const w = bySlug.get(unitSlug());
     return '¿Cuántas veces cabe ' + w.kind + ' ' + w.name + '?';
   };
   const picture = (width, theme, pad, style) => {
-    const named = article.medir.ejemplos.find(e => e.monto === state.amount);
-    const amounts = [...(state.amount > 0 && !(chart.examples && named) ? [{ monto: state.amount, nombre: 'Tu monto' }] : []), ...(chart.examples ? article.medir.ejemplos : [])];
-    const rows = Graficos.build(chart.tab, { works: chart.o.map(id => bySlug.get(id).raw), unit: bySlug.get(chart.unit).raw, amounts });
-    const notes = rows.length ? Graficos.footnotes(chart.tab, data, rows) : [chart.tab === 'comparar' ? 'Todavía no hay obras. Toca "A la gráfica" en cualquiera de la lista.' : 'Escribe un monto arriba.'];
-    return { rows, ...Graficos.draw(chart.tab, rows, { width, theme, pad, style, title: rows.length ? autoTitle() : '', notes }) };
+    const examples = chart.examples ? article.medir.montos : [];
+    const amounts = [...examples, ...(state.amount > 0 && !examples.some(e => e.monto === state.amount) ? [{ monto: state.amount, nombre: 'Tu monto' }] : [])];
+    const rows = Graficos.build(chart.tab, { works: chart.o.map(id => bySlug.get(id).raw), unit: bySlug.get(unitSlug()).raw, amounts });
+    const notes = rows.length ? Graficos.footnotes(chart.tab, data, rows) : ['Escribe un monto o suma otra obra para medirla con esta.'];
+    return { rows, ...Graficos.draw(chart.tab, rows, { width, theme, pad, style, title: autoTitle(), notes }) };
   };
   let drawn = null;
-  const GUTTER = 34; // room at the right for the buttons that take a work out
+  const LEFT = 26, RIGHT = 34; // room for the handle that moves a row and the button that takes it out
   const drawChart = () => {
     const width = Math.floor($('plot').clientWidth), comparing = chart.tab === 'comparar';
-    if (!chart.open || !width) return;
-    drawn = picture(width - (comparing ? GUTTER : 0), 'oscuro', 0);
+    if (!width || !chart.o.length) return;
+    drawn = picture(width - LEFT - RIGHT, 'oscuro', 0);
     $('plot').innerHTML = drawn.svg; // draw() escapes every text
-    if (comparing) drawn.rows.forEach((r, i) => $('plot').append(el('button', { type: 'button', class: 'out', style: 'top:' + drawn.tops[i] + 'px', 'aria-label': 'Quitar ' + r.work.name, onclick: () => { choose(r.id); $('plot').querySelector('.out')?.focus(); } }, '✕')));
-    const works = drawn.rows.length ? [...new Set(drawn.rows.map(r => r.work))].map(w => bySlug.get(slug(w))) : [];
+    drawn.rows.forEach((r, i) => {
+      const w = comparing ? r.work : r.own, name = w ? w.name : r.label, top = 'top:' + drawn.tops[i] + 'px';
+      if (w && chart.o.length > 1) {
+        const grip = el('button', { type: 'button', class: 'grip', style: top, 'data-id': r.id, 'aria-label': 'Mover ' + name + ' con las flechas arriba y abajo', title: 'Arrastra para ordenar' }, '⠿');
+        grip.addEventListener('keydown', e => {
+          const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          moveTo(r.id, movable()[movable().indexOf(r.id) + step]);
+          $('plot').querySelector('.grip[data-id="' + r.id + '"]').focus();
+        });
+        $('plot').append(grip);
+      }
+      if (w || chart.examples) $('plot').append(el('button', { type: 'button', class: 'out', style: top, 'aria-label': 'Quitar ' + name, onclick: () => { if (w) choose(r.id); else { chart.examples = false; render(); } $('plot').querySelector('.out')?.focus(); } }, '✕'));
+    });
+    if (dragged) $('plot').querySelector('.grip[data-id="' + dragged + '"]')?.classList.add('on');
+    const works = comparing ? chart.o.map(id => bySlug.get(id)) : [];
     const table = comparing ? [['Obra', 'Monto', 'Tamaño', 'Por unidad', 'El monto es', 'Estado'], ...works.map(w => [w.kind + ' ' + w.name, money(w.usd), sizeText(w), perUnit(w), w.tipo + (Graficos.caveat(w.raw) ? '; ' + Graficos.caveat(w.raw) : ''), w.state || 'no informado'])]
       : [['Monto', 'Cuántas caben'], ...drawn.rows.map(r => [r.label, r.text])];
     const line = (cells, tag) => el('tr', {}, ...cells.map(t => el(tag, {}, t)));
     $('chartTable').replaceChildren(el('thead', {}, line(table[0], 'th')), el('tbody', {}, ...table.slice(1).map(cells => line(cells, 'td'))));
   };
+  const foldText = (button, text, arrow, first) => button.replaceChildren(...[el('span', { 'aria-hidden': 'true' }, arrow), ' ' + text + ' '][first ? 'slice' : 'reverse']());
   const renderPanel = () => {
-    const comparing = chart.tab === 'comparar';
-    $('panel').hidden = !chart.open;
+    const comparing = chart.tab === 'comparar', some = chart.o.length > 0;
+    $('panel').classList.toggle('folded', !chart.open);
+    $('panelBody').inert = !chart.open;
+    $('foldPanel').setAttribute('aria-expanded', String(chart.open));
+    foldText($('foldPanel'), chart.open ? 'Ocultar gráficas' : 'Ver gráficas', chart.open ? '›' : '‹', !chart.open);
     document.body.classList.toggle('with-panel', chart.open);
-    $('togglePanel').setAttribute('aria-expanded', String(chart.open));
-    $('togglePanel').textContent = chart.open ? 'Ocultar gráficas' : 'Ver gráficas';
-    $('tray').hidden = chart.open || isArticle() || comparing && !chart.o.length;
-    $('trayText').textContent = comparing ? chart.o.length + (chart.o.length === 1 ? ' obra' : ' obras') + ' en la gráfica' : 'Midiendo con ' + bySlug.get(chart.unit).name;
+    $('tray').hidden = chart.open || !some;
+    $('trayText').textContent = chart.o.length + (chart.o.length === 1 ? ' obra' : ' obras') + ' en la gráfica';
     for (const b of $('panel').querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === chart.tab));
-    $('chartHint').textContent = comparing ? 'Suma obras desde la lista con "A la gráfica" y quítalas con la ✕.' : 'Escribe un monto y mira cuántas veces cabe una obra. Para cambiar la obra, toca "Usar esta" en la lista.';
-    $('examplesRow').hidden = $('amountRow').hidden = comparing;
+    $('blank').hidden = some;
+    $('made').hidden = !some;
+    $('blankWhat').textContent = comparing ? 'Aquí ves cuánto cuesta una obra al lado de otra.' : 'Aquí eliges una obra como medida y ves cuántas veces cabe en tu monto y en las demás.';
+    if (!some) return;
+    $('measure').hidden = comparing;
+    $('unit').replaceChildren(...chart.o.map(id => el('option', { value: id }, bySlug.get(id).kind + ' ' + bySlug.get(id).name)));
+    $('unit').value = unitSlug();
     if (document.activeElement !== $('amount2')) $('amount2').value = $('amount').value;
-    $('examples').checked = chart.examples;
-    $('fromArticle').hidden = isArticle();
-    $('clearChart').hidden = !comparing || !chart.o.length;
+    $('chartHint').textContent = (movable().length > 1 ? 'Arrastra una fila para cambiar el orden. ' : '') + (comparing ? '' : 'Para sumar otra obra, toca "A la gráfica" en la lista.');
     drawChart();
   };
+  // order: the rows that are works can move; in the second chart the measure is not a row
+  const movable = () => chart.tab === 'comparar' ? chart.o : chart.o.filter(id => id !== unitSlug());
+  const moveTo = (id, target) => {
+    if (!target || target === id) return;
+    const unit = unitSlug(), from = chart.o.indexOf(id), to = chart.o.indexOf(target);
+    chart.unit = unit; // the measure stays even if it was only the first one
+    chart.o.splice(to, 0, chart.o.splice(from, 1)[0]);
+    renderPanel();
+  };
   const choose = id => {
-    if (chart.tab === 'medir') chart.unit = id;
-    else if (chart.o.includes(id)) chart.o = chart.o.filter(x => x !== id);
-    else if (chart.o.length < MAX) chart.o.push(id);
+    if (chart.o.includes(id)) chart.o = chart.o.filter(x => x !== id);
+    else if (chart.o.length < MAX) { chart.o.push(id); if (wide.matches) chart.open = true; }
     render();
   };
   const wide = matchMedia('(min-width: 1100px)'); // below this the panel covers the list
   const openPanel = open => {
     chart.open = open;
-    render();
-    if (!wide.matches) (open ? $('closePanel') : $('togglePanel')).focus();
+    renderPanel();
+    if (!wide.matches) (open ? $('foldPanel') : $('togglePanel')).focus();
   };
+
+  // drag a row: with the mouse from anywhere on it, with a finger from its handle, so the page still scrolls
+  let dragged = null;
+  const rowUnder = y => drawn.rows.findIndex((r, i) => y >= drawn.tops[i] && y < (drawn.tops[i + 1] ?? Infinity));
+  $('plot').addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('.out') || e.pointerType === 'touch' && !e.target.closest('.grip')) return;
+    const row = drawn.rows[rowUnder(e.clientY - $('plot').getBoundingClientRect().top)];
+    if (!row || !movable().includes(row.id) || movable().length < 2) return;
+    e.preventDefault();
+    dragged = row.id;
+    $('tip').hidden = true;
+    $('plot').setPointerCapture(e.pointerId);
+    $('plot').classList.add('moving');
+    drawChart();
+  });
+  $('plot').addEventListener('pointermove', e => {
+    if (!dragged) return;
+    const y = e.clientY - $('plot').getBoundingClientRect().top, at = drawn.rows.findIndex(r => r.id === dragged), to = rowUnder(y);
+    if (to < 0 || to === at || !movable().includes(drawn.rows[to].id)) return;
+    // past the middle of the other row, so rows of different height do not flicker
+    const middle = (drawn.tops[to] + (drawn.tops[to + 1] ?? drawn.tops[to] + 60)) / 2;
+    if (to > at ? y > middle : y < middle) moveTo(dragged, drawn.rows[to].id);
+  });
+  for (const type of ['pointerup', 'pointercancel']) $('plot').addEventListener(type, () => { if (dragged) { dragged = null; $('plot').classList.remove('moving'); drawChart(); } });
+
+  // drop a card of the list on the panel, open or folded
+  const isWork = e => e.dataTransfer.types.includes('text/x-obra');
+  $('panel').addEventListener('dragover', e => { if (isWork(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+  $('panel').addEventListener('drop', e => {
+    const id = isWork(e) && e.dataTransfer.getData('text/x-obra');
+    if (!bySlug.has(id)) return;
+    e.preventDefault();
+    if (!chart.o.includes(id)) choose(id);
+  });
 
   // ---- a chart as a link
   const link = () => {
-    const q = new URLSearchParams(chart.tab === 'comparar' ? { g: 'comparar', o: chart.o.join(',') } : { g: 'medir', o: chart.unit, m: String(state.amount), ...(chart.examples ? {} : { ej: '0' }) });
+    const q = new URLSearchParams({ g: chart.tab, o: chart.o.join(','), ...(chart.tab === 'medir' ? { u: unitSlug(), m: String(state.amount), ...(chart.examples ? { ej: '1' } : {}) } : {}) });
     return location.origin + location.pathname + '?' + q;
   };
   const openLink = () => {
     const q = new URLSearchParams(location.search), ids = [...new Set((q.get('o') || '').split(','))].filter(id => bySlug.has(id));
     const amount = parseFloat(q.get('m'));
-    if (q.get('g') === 'comparar') chart.o = ids.slice(0, MAX);
-    else if (q.get('g') === 'medir') {
-      chart.tab = 'medir';
-      if (ids.length) chart.unit = ids[0];
-      chart.examples = q.get('ej') !== '0';
-      if (amount >= 0) { state.amount = amount; $('amount').value = amountText(amount); }
-    } else return false;
+    if (!['comparar', 'medir'].includes(q.get('g'))) return false;
+    chart.tab = q.get('g');
+    chart.o = ids.slice(0, MAX);
+    chart.unit = q.get('u');
+    chart.examples = q.get('ej') === '1';
+    if (chart.tab === 'medir' && amount >= 0) { state.amount = amount; $('amount').value = amountText(amount); }
     return true;
   };
 
-  for (const b of $('panel').querySelectorAll('[data-tab]')) b.addEventListener('click', () => { chart.tab = b.dataset.tab; render(); });
-  $('togglePanel').addEventListener('click', () => openPanel(!chart.open));
-  $('openPanel').addEventListener('click', () => openPanel(true));
-  $('closePanel').addEventListener('click', () => openPanel(false));
-  $('panel').addEventListener('keydown', e => e.key === 'Escape' && openPanel(false));
-  $('examples').addEventListener('change', e => { chart.examples = e.target.checked; renderPanel(); });
+  for (const b of $('panel').querySelectorAll('[data-tab]')) b.addEventListener('click', () => { chart.tab = b.dataset.tab; renderPanel(); });
+  $('foldPanel').addEventListener('click', () => openPanel(!chart.open));
+  for (const id of ['togglePanel', 'openPanel']) $(id).addEventListener('click', () => openPanel(true));
+  $('panel').addEventListener('keydown', e => e.key === 'Escape' && !wide.matches && openPanel(false));
+  $('unit').addEventListener('change', e => { chart.unit = e.target.value; renderPanel(); });
   $('amount2').addEventListener('input', e => setAmount(e.target.value));
-  $('clearChart').addEventListener('click', () => { chart.o = []; render(); });
+  $('clearChart').addEventListener('click', () => { chart.o = []; chart.examples = false; render(); });
   $('fromArticle').addEventListener('click', () => {
-    if (chart.tab === 'comparar') chart.o = [...article.comparar.obras];
-    else { chart.unit = article.medir.obra; chart.examples = true; state.amount = article.medir.monto; $('amount').value = amountText(state.amount); }
+    chart.o = [...article[chart.tab].obras];
+    if (chart.tab === 'medir') { chart.unit = article.medir.medida; chart.examples = true; state.amount = article.medir.monto; $('amount').value = amountText(state.amount); }
     render();
   });
+  const foldSide = folded => {
+    $('side').classList.toggle('folded', folded);
+    $('sideBody').inert = folded;
+    $('foldSide').setAttribute('aria-expanded', String(!folded));
+    foldText($('foldSide'), folded ? 'Ver filtros' : 'Ocultar filtros', folded ? '›' : '‹', true);
+  };
+  $('foldSide').addEventListener('click', () => foldSide(!$('side').classList.contains('folded')));
 
   // tooltip: same text for pointer and keyboard
   const showTip = e => {
-    const node = e.target.closest?.('[data-i]'), row = node && drawn.rows[node.dataset.i];
+    const node = !dragged && e.target.closest?.('[data-i]'), row = node && drawn.rows[node.dataset.i];
     $('tip').hidden = !row;
     if (!row) return;
-    const w = bySlug.get(slug(row.work)), box = $('plot').getBoundingClientRect(), mark = (node.querySelector('.m') || node).getBoundingClientRect();
+    const w = bySlug.get(slug(row.own || row.work)), box = $('plot').getBoundingClientRect(), mark = (node.querySelector('.m') || node).getBoundingClientRect();
     $('tip').replaceChildren(el('strong', {}, chart.tab === 'medir' ? row.text + (row.text === '1,0' ? ' vez' : ' veces') : row.text),
-      ...[chart.tab === 'medir' ? row.label : row.work.name, w.kind + ', ' + sizeText(w), (w.tipo === 'costo final' ? 'Costo final' : 'Monto ' + w.tipo) + (w.state ? '. Estado: ' + w.state : ''), Graficos.caveat(w.raw) && '* ' + cap(Graficos.caveat(w.raw))].filter(Boolean).map(t => el('span', {}, t)));
+      ...[chart.tab === 'medir' ? row.label : row.work.name, chart.tab === 'medir' && !row.own ? 'Medido con ' + w.kind + ' ' + w.name : w.kind + ', ' + sizeText(w), (w.tipo === 'costo final' ? 'Costo final' : 'Monto ' + w.tipo) + (w.state ? '. Estado: ' + w.state : ''), Graficos.caveat(w.raw) && '* ' + cap(Graficos.caveat(w.raw))].filter(Boolean).map(t => el('span', {}, t)));
     const x = (e.type === 'focusin' ? mark.right : e.clientX) - box.left, y = mark.top - box.top;
     $('tip').style.left = Math.max(0, Math.min(x + 12, box.width - $('tip').offsetWidth)) + 'px';
     $('tip').style.top = Math.max(0, y - $('tip').offsetHeight - 8) + 'px';
@@ -301,8 +375,9 @@
   $('copyLink').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(link()); say('Enlace copiado.'); } catch { history.replaceState(null, '', link()); say('El enlace quedó en la barra de direcciones.'); }
   });
-  $('togglePanel').hidden = false;
+  $('togglePanel').hidden = $('foldSide').hidden = $('panel').hidden = false;
   chart.open = openLink() || wide.matches;
+  foldSide(false);
 
   $('reset').addEventListener('click', () => {
     state.q = ''; $('search').value = ''; state.shown = PAGE;

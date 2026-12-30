@@ -139,11 +139,14 @@ millones?</h1>
 <button type="button" class="chip" id="toggleSide" aria-expanded="false" aria-controls="side">Filtros</button>
 <div class="wrap">
 <aside class="side" id="side" aria-label="Filtros">
+<button type="button" class="fold" id="foldSide" aria-expanded="true" aria-controls="sideBody" hidden></button>
+<div class="fold-body" id="sideBody">
 <label for="search">¿Qué quieres mirar?</label>
 <input id="search" class="field" type="search" placeholder="Busca: Arica, puente" autocomplete="off">
 {group("Tipo de obra", "optCat")}
 {group("Qué significa el monto", "optTipo")}
 {group("Cómo iba la obra", "optState", "Según la fuente, cuando la publicó.")}
+</div>
 </aside>
 <main>
 <div class="bar">
@@ -152,7 +155,7 @@ millones?</h1>
 <div class="range" role="group" aria-label="Costo de la obra, en millones de dólares"><span>Costo de la obra</span>
 <label>mín US$ <input id="min" class="field" inputmode="decimal" autocomplete="off"></label>
 <label>máx US$ <input id="max" class="field" inputmode="decimal" autocomplete="off"></label><span>millones</span></div>
-<button type="button" class="chip" id="togglePanel" aria-expanded="false" aria-controls="panel" hidden>Gráficas</button>
+<button type="button" class="chip" id="togglePanel" hidden>Ver gráficas</button>
 <div id="sorts"><button type="button" class="chip" data-desc="0">De menor a mayor</button><button type="button" class="chip" data-desc="1">De mayor a menor</button></div>
 </div>
 </div>
@@ -165,13 +168,18 @@ millones?</h1>
 <div class="tray in" id="tray" hidden><span id="trayText"></span><button type="button" class="chip" id="openPanel">Ver gráfica</button></div>
 </main>
 <aside class="panel" id="panel" aria-label="Gráficas" hidden>
-<div class="panel-top"><div class="tabs" role="group" aria-label="Qué gráfica"><button type="button" data-tab="comparar">Comparar obras</button><button type="button" data-tab="medir">Medir con una obra</button></div><button type="button" class="chip" id="closePanel" aria-label="Cerrar las gráficas">✕</button></div>
-<p class="hint-top" id="chartHint"></p>
-<label id="amountRow">Tu monto: US$ <input id="amount2" class="field" inputmode="decimal" autocomplete="off"> millones</label>
+<button type="button" class="fold" id="foldPanel" aria-expanded="true" aria-controls="panelBody"></button>
+<div class="fold-body" id="panelBody">
+<div class="switch" role="group" aria-label="Qué gráfica"><button type="button" data-tab="comparar">Comparar obras</button><button type="button" data-tab="medir">Medir con una obra</button></div>
+<div id="blank"><p><strong>Tu gráfica está vacía</strong></p><p id="blankWhat"></p><p>Toca "A la gráfica" en las obras de la lista<span class="can-drag">, o arrastra sus cifras hasta aquí</span>.</p><button type="button" class="chip" id="fromArticle">Ver el ejemplo del artículo</button></div>
+<div id="made">
+<div id="measure"><label>Medir con <select id="unit" class="field"></select></label><label>Tu monto: US$ <input id="amount2" class="field" inputmode="decimal" autocomplete="off"> millones</label></div>
 <div class="plot"><div id="plot"></div><div id="tip" role="status" hidden></div></div>
-<label id="examplesRow"><input id="examples" type="checkbox"> Mostrar también los ejemplos del artículo</label>
-<div class="row"><button type="button" class="chip" id="fromArticle">Ver la del artículo</button><button type="button" class="chip" id="clearChart">Empezar de cero</button><button type="button" class="chip" id="savePng">Descargar imagen</button><button type="button" class="chip" id="copyLink">Copiar enlace</button><span id="taken" role="status"></span></div>
+<p class="hint-top" id="chartHint"></p>
+<div class="row"><button type="button" class="chip" id="savePng">Descargar imagen</button><button type="button" class="chip" id="copyLink">Copiar enlace</button><button type="button" class="chip" id="clearChart">Vaciar</button><span id="taken" role="status"></span></div>
 <details><summary>Ver los datos en una tabla</summary><div class="scroll"><table id="chartTable"></table></div></details>
+</div>
+</div>
 </aside>
 </div>
 <script src="{PATH}app.js?v={ver["js"]}" data-data="{PATH}data.json?v={data_version}" data-article="{escape(json.dumps(article, ensure_ascii=False, separators=(",", ":")))}" defer></script>

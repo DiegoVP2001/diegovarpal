@@ -5,13 +5,12 @@
   },
   "medir": {
     "titulo": "El fondo para el empleo equivale a unos 18 liceos como el de Cañete",
-    "obra": "liceo-jose-de-la-cruz-miranda-canete-en-obra",
+    "medida": "liceo-jose-de-la-cruz-miranda-canete-en-obra",
+    "obras": ["liceo-jose-de-la-cruz-miranda-canete-en-obra", "chacao-chacao-colgante", "metro-linea-7"],
     "monto": 550,
-    "ejemplos": [
+    "montos": [
       {"monto": 180, "nombre": "Los Bronces, un mes detenida (estimado)"},
-      {"monto": 550, "nombre": "Fondo de empleo"},
-      {"monto": 1000, "nombre": "Puente Chacao"},
-      {"monto": 2528, "nombre": "Línea 7 del Metro"}
+      {"monto": 550, "nombre": "Fondo de empleo"}
     ]
   }
 }

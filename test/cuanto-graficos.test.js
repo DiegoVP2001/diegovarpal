@@ -24,30 +24,33 @@ test('the published medians match the works', () => {
   }
 });
 
-test('comparing works keeps each amount, from less to more', () => {
-  const rows = G.build('comparar', { works: [...data.works].reverse() });
-  assert.deepEqual(rows.map(r => r.value), data.works.map(w => w.usd_millions).sort((a, b) => a - b));
+test('comparing works keeps each amount and the order of the reader', () => {
+  const works = [...data.works].reverse();
+  assert.deepEqual(G.build('comparar', { works }).map(r => r.value), works.map(w => w.usd_millions));
 });
 
-test('how many times a work fits: the amount divided by its cost, for the 85 works', () => {
+test('measuring with a work: every amount and every other work divided by its cost', () => {
   const amounts = [1, 180, 550].map(monto => ({ monto, nombre: 'x' }));
-  for (const unit of data.works) for (const r of G.build('medir', { unit, amounts })) near(r.value * unit.usd_millions, +r.id);
+  for (const unit of data.works) {
+    const rows = G.build('medir', { unit, works: data.works, amounts });
+    assert.equal(rows.length, 3 + data.works.length - 1, 'the measure is not a row');
+    rows.forEach((r, i) => near(r.value * unit.usd_millions, r.own ? r.own.usd_millions : amounts[i].monto));
+  }
 });
 
 test('the figures of the article', () => {
-  for (const s of [...article.comparar.obras, article.medir.obra]) assert.ok(bySlug.has(s), s);
-  const rows = G.build('medir', { unit: bySlug.get(article.medir.obra), amounts: article.medir.ejemplos });
+  const { comparar, medir } = article;
+  for (const s of [...comparar.obras, ...medir.obras, medir.medida]) assert.ok(bySlug.has(s), s);
+  const rows = G.build('medir', { unit: bySlug.get(medir.medida), works: medir.obras.map(s => bySlug.get(s)), amounts: medir.montos });
   assert.deepEqual(rows.map(r => r.text), ['5,9', '18', '33', '83']);
-  // the examples that are works of the list use the amount of the list
-  for (const [name, slug] of [['Puente Chacao', 'chacao-chacao-colgante'], ['Línea 7 del Metro', 'metro-linea-7']]) assert.equal(article.medir.ejemplos.find(e => e.nombre === name).monto, bySlug.get(slug).usd_millions);
-  const costs = article.comparar.obras.map(s => bySlug.get(s).usd_millions);
+  const costs = comparar.obras.map(s => bySlug.get(s).usd_millions);
   assert.equal(Math.round(Math.max(...costs) / Math.min(...costs) / 100) * 100, 2400);
 });
 
 test('the drawing has one square per work, and groups them when they are too many', () => {
-  const liceo = G.build('medir', { unit: bySlug.get(article.medir.obra), amounts: [{ monto: 550, nombre: 'x' }] });
+  const liceo = G.build('medir', { unit: bySlug.get(article.medir.medida), works: [], amounts: [{ monto: 550, nombre: 'x' }] });
   assert.equal([...draw('medir', liceo).matchAll(/rx="2" fill="#ff5a1f"/g)].length, 18);
-  const garden = G.build('medir', { unit: bySlug.get('jardin-las-galaxias-hualqui'), amounts: [{ monto: 2528, nombre: 'x' }] });
+  const garden = G.build('medir', { unit: bySlug.get('jardin-las-galaxias-hualqui'), works: [], amounts: [{ monto: 2528, nombre: 'x' }] });
   assert.equal(G.squareSize(garden), 100);
   assert.match(G.footnotes('medir', data, garden).join(), /son 100 obras/);
 });
@@ -58,7 +61,8 @@ test('amounts that leave out VAT always carry the asterisk and its note', () => 
   const rows = G.build('comparar', { works }), notes = G.footnotes('comparar', data, rows).join('\n');
   for (const r of rows) { assert.ok(r.label.endsWith('*')); assert.ok(notes.includes(r.work.name)); }
   assert.match(notes, /Sin IVA/);
-  assert.match(G.footnotes('medir', data, G.build('medir', { unit: works[0], amounts: [{ monto: 550, nombre: 'x' }] })).join(), /Sin IVA/);
+  assert.match(G.footnotes('medir', data, G.build('medir', { unit: bySlug.get(article.medir.medida), works: [works[0]], amounts: [] })).join(), /Sin IVA/, 'also when it is only compared');
+  assert.match(G.footnotes('medir', data, G.build('medir', { unit: works[0], works: [], amounts: [{ monto: 550, nombre: 'x' }] })).join(), /Sin IVA/);
   assert.ok(!G.star(data.works.find(w => w.includes === 'con IVA')).endsWith('*'));
 });
 
