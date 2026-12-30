@@ -1,0 +1,16 @@
+{
+  "comparar": {
+    "titulo": "De un jardín en Buin a la Línea 7: una obra puede costar 2.400 veces más que otra",
+    "obras": ["jardin-ribera-sur-buin", "cesfam-el-monte", "liceo-jose-de-la-cruz-miranda-canete-en-obra", "hosp-com-chile-chico", "parque-mapocho-rio-santiago", "hosp-alta-curico", "carcel-calama-por-construir", "chacao-chacao-colgante", "metro-linea-7"]
+  },
+  "medir": {
+    "titulo": "El fondo para el empleo equivale a unos 18 liceos como el de Cañete",
+    "medida": "liceo-jose-de-la-cruz-miranda-canete-en-obra",
+    "obras": ["liceo-jose-de-la-cruz-miranda-canete-en-obra", "chacao-chacao-colgante", "metro-linea-7"],
+    "monto": 550,
+    "montos": [
+      {"monto": 180, "nombre": "Los Bronces, un mes detenida (estimado)"},
+      {"monto": 550, "nombre": "Fondo de empleo"}
+    ]
+  }
+}

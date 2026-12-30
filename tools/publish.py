@@ -129,7 +129,7 @@ def main() -> None:
     if changed:
         raise SystemExit(f"FAIL: the build differs from what is committed. Review and commit:\n{changed}")
     print("ok  public/ matches the sources")
-    run("node", "--test", "test/middleware.test.js")
+    run("node", "--test", "test/middleware.test.js", "test/cuanto-graficos.test.js")
     print("ok  tests")
     run(sys.executable, "tools/privacy_check.py", "--publish")
     print("ok  privacy")

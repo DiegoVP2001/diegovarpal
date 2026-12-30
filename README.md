@@ -35,6 +35,8 @@ A static site with no framework. The server code is small: a Vercel routing midd
 py make.py                                # regenerate everything
 py tools/privacy_check.py --publish       # must pass before publishing
 node --test test/middleware.test.js       # middleware tests
+node --test test/cuanto-graficos.test.js  # figures and drawing of the cost charts
+node test/cuanto-graficos.browser.js      # the same charts in Chromium (needs playwright)
 cd worker && npm test                     # mailbox tests
 ```
 
