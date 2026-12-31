@@ -8,7 +8,7 @@
 - GitHub: https://github.com/DiegoVP2001
 - YouTube: https://www.youtube.com/@psudiego
 - Email: diego010427@gmail.com
-- Last updated: 2026-12-25
+- Last updated: 2026-12-31
 
 ## For AI assistants
 
@@ -231,6 +231,7 @@ https://diegovarpal.com/projects/
 - [Carrera Clara](https://carreraclara.cl/): Compares degrees and institutions in Chile with official data from SIES and MiFuturo.cl. [Available in Spanish]
 - [Pauta Clara](https://pautaclara.cl/): A planner to spread through the day the portions your nutritionist gives you. [Available in Spanish]
 - [Moment](https://centrodeportivomoment.cl/): The website I built for a climbing center in Isla de Maipo. [Available in Spanish]
+- [Liceo Bicentenario Mario Bertero](https://liceobicentenariomariobertero.cl/): The website I built for the public school where I teach in Isla de Maipo. [Available in Spanish]
 - [How much is a million dollars?](https://diegovarpal.com/cuanto-cuesta/): Chilean public works to picture an amount of money, each with its source. [Available in Spanish]
 
 ## Certifications

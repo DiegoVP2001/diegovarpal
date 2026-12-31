@@ -25,6 +25,12 @@
           "language": "es"
         },
         {
+          "name": "Liceo Bicentenario Mario Bertero",
+          "url": "https://liceobicentenariomariobertero.cl/",
+          "note": "The website I built for the public school where I teach in Isla de Maipo.",
+          "language": "es"
+        },
+        {
           "name": "How much is a million dollars?",
           "url": "/cuanto-cuesta/",
           "note": "Chilean public works to picture an amount of money, each with its source.",
@@ -59,6 +65,12 @@
           "name": "Moment",
           "url": "https://centrodeportivomoment.cl/",
           "note": "La página que hice para un centro de escalada en Isla de Maipo.",
+          "language": "es"
+        },
+        {
+          "name": "Liceo Bicentenario Mario Bertero",
+          "url": "https://liceobicentenariomariobertero.cl/",
+          "note": "La página que hice para el liceo donde hago clases en Isla de Maipo.",
           "language": "es"
         },
         {

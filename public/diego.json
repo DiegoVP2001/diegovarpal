@@ -1,6 +1,6 @@
 {
   "name": "Diego Vargas Palominos",
-  "updated": "2026-12-25",
+  "updated": "2026-12-31",
   "website": {
     "en": "https://diegovarpal.com/",
     "es": "https://diegovarpal.com/es/"
@@ -706,6 +706,13 @@
           "language_label": "Available in Spanish"
         },
         {
+          "name": "Liceo Bicentenario Mario Bertero",
+          "url": "https://liceobicentenariomariobertero.cl/",
+          "note": "The website I built for the public school where I teach in Isla de Maipo.",
+          "language": "es",
+          "language_label": "Available in Spanish"
+        },
+        {
           "name": "How much is a million dollars?",
           "url": "https://diegovarpal.com/cuanto-cuesta/",
           "note": "Chilean public works to picture an amount of money, each with its source.",
@@ -732,6 +739,13 @@
           "name": "Moment",
           "url": "https://centrodeportivomoment.cl/",
           "note": "La página que hice para un centro de escalada en Isla de Maipo.",
+          "language": "es",
+          "language_label": "Disponible en español"
+        },
+        {
+          "name": "Liceo Bicentenario Mario Bertero",
+          "url": "https://liceobicentenariomariobertero.cl/",
+          "note": "La página que hice para el liceo donde hago clases en Isla de Maipo.",
           "language": "es",
           "language_label": "Disponible en español"
         },

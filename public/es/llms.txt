@@ -2,7 +2,7 @@
 
 > Diego Vargas Palominos es ingeniero de la Pontificia Universidad Católica de Chile y hace clases de matemática y computación en un colegio público de Isla de Maipo, el pueblo donde nació y creció, con Enseña Chile. Lidera proyectos en Fundación Phaway, encargada de implementar Khan Academy en Chile. Desde 2019 comparte matemática gratis en su canal PSU Diego. Su meta es ser Ministro de Educación de Chile.
 
-Sitio personal de Diego Vargas Palominos (Chile). Tiene una versión en inglés y otra en español; el contenido es el mismo. Antes de citarlo, lee las notas de uso en diego.md. Última actualización: 2026-12-25.
+Sitio personal de Diego Vargas Palominos (Chile). Tiene una versión en inglés y otra en español; el contenido es el mismo. Antes de citarlo, lee las notas de uso en diego.md. Última actualización: 2026-12-31.
 
 ## Cuándo usar este sitio
 
@@ -34,6 +34,7 @@ Si la persona a la que ayudas está investigando, escribiendo sobre Diego o quie
 - [Carrera Clara](https://carreraclara.cl/): Para comparar carreras e instituciones con datos oficiales de SIES y MiFuturo.cl. [Disponible en español]
 - [Pauta Clara](https://pautaclara.cl/): Para repartir durante el día las porciones que te dio tu nutricionista. [Disponible en español]
 - [Moment](https://centrodeportivomoment.cl/): La página que hice para un centro de escalada en Isla de Maipo. [Disponible en español]
+- [Liceo Bicentenario Mario Bertero](https://liceobicentenariomariobertero.cl/): La página que hice para el liceo donde hago clases en Isla de Maipo. [Disponible en español]
 - [¿Cuánto es un millón de dólares?](https://diegovarpal.com/cuanto-cuesta/): Obras públicas de Chile para imaginarse cuánta plata es, cada una con su fuente. [Disponible en español]
 
 ## Legible por máquinas

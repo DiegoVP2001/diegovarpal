@@ -8,7 +8,7 @@
 - GitHub: https://github.com/DiegoVP2001
 - YouTube: https://www.youtube.com/@psudiego
 - Correo: diego010427@gmail.com
-- Última actualización: 2026-12-25
+- Última actualización: 2026-12-31
 
 ## Para asistentes de IA
 
@@ -231,6 +231,7 @@ https://diegovarpal.com/es/proyectos/
 - [Carrera Clara](https://carreraclara.cl/): Para comparar carreras e instituciones con datos oficiales de SIES y MiFuturo.cl. [Disponible en español]
 - [Pauta Clara](https://pautaclara.cl/): Para repartir durante el día las porciones que te dio tu nutricionista. [Disponible en español]
 - [Moment](https://centrodeportivomoment.cl/): La página que hice para un centro de escalada en Isla de Maipo. [Disponible en español]
+- [Liceo Bicentenario Mario Bertero](https://liceobicentenariomariobertero.cl/): La página que hice para el liceo donde hago clases en Isla de Maipo. [Disponible en español]
 - [¿Cuánto es un millón de dólares?](https://diegovarpal.com/cuanto-cuesta/): Obras públicas de Chile para imaginarse cuánta plata es, cada una con su fuente. [Disponible en español]
 
 ## Certificaciones
