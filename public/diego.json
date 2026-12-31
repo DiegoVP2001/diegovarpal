@@ -848,6 +848,13 @@
       "issuer": "Anthropic",
       "verify_url": "https://academy.claude.com/verify/effddb6cad6597f96bc63e19848fb2a5",
       "pdf": "https://diegovarpal.com/certificates/2026-09_anthropic_ai-fluency-for-pk-12-educators.pdf"
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Introduction to evals",
+      "issuer": "Anthropic",
+      "verify_url": "https://academy.claude.com/verify/8c2eee258a3dd9372d21a664e868d37b",
+      "pdf": "https://diegovarpal.com/certificates/2026-12_anthropic_introduction-to-evals.pdf"
     }
   ],
   "press": {
