@@ -20,6 +20,6 @@
     "ids": ["descifra", "encuentro", "lun"],
     "include": true,
     "consent_confirmed": true,
-    "consent_note": "Diego confirmed consent photo by photo on 2026-12-12 (descifra, encuentro, lun). The 2026 consent expires 2026-12-31: review it again before then."
+    "consent_note": "Diego confirmed consent photo by photo on 2026-12-12 (descifra, encuentro, lun). He confirmed on 2026-12-31 that the consent is in place."
   }
 }

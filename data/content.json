@@ -114,7 +114,7 @@
     "antsubagents": "2026-06_anthropic_introduction-to-subagents.jpg",
     "antcode": "2026-07_anthropic_claude-code-in-action.jpg",
     "antk12": "2026-09_anthropic_ai-fluency-for-pk-12-educators.jpg",
-    "studiopaes": "20xx-xx_studio-paes_episodio-4-portada.jpg"
+    "studiopaes": "2024-09_studio-paes_episodio-4-portada.jpg"
   },
   "logos": {
     "psu": "logo_psu-diego.jpg",
@@ -973,19 +973,19 @@
       "id": "studio-paes",
       "image": "studiopaes",
       "url": "https://www.youtube.com/watch?v=opybqBF3J7s",
-      "date": null,
+      "date": "2024-09-01",
       "episode": 4,
       "series": "Studio PAES",
       "publisher": "Puntaje Nacional",
       "en": {
-        "title": "Studio PAES, a video podcast by Puntaje Nacional",
+        "title": "Studio PAES, a video podcast by Puntaje Nacional, September 1, 2024",
         "text": "\"Educación y Pasión\" (Education and Passion): the interview they did with me for episode 4, in Spanish.",
         "link": "Watch the interview on YouTube",
         "caption": "Episode 4 of Studio PAES",
         "alt": "Cover of episode 4 of Studio PAES, with Diego and the interviewer"
       },
       "es": {
-        "title": "Studio PAES, videopodcast de Puntaje Nacional",
+        "title": "Studio PAES, videopodcast de Puntaje Nacional, 1 de septiembre de 2024",
         "text": "\"Educación y Pasión\": la entrevista que me hicieron en el episodio 4.",
         "link": "Ver la entrevista en YouTube",
         "caption": "Episodio 4 de Studio PAES",

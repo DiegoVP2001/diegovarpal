@@ -250,7 +250,7 @@ https://diegovarpal.com/projects/
 ## Press
 
 - [Las Últimas Noticias, June 4, 2026](https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0): "It is a way of giving back to the district where I was born": the story of a UC engineer who returned to his neighborhood to become a math teacher (quote translated from Spanish).
-- [Studio PAES, a video podcast by Puntaje Nacional](https://www.youtube.com/watch?v=opybqBF3J7s): "Educación y Pasión" (Education and Passion): the interview they did with me for episode 4, in Spanish.
+- [Studio PAES, a video podcast by Puntaje Nacional, September 1, 2024](https://www.youtube.com/watch?v=opybqBF3J7s): "Educación y Pasión" (Education and Passion): the interview they did with me for episode 4, in Spanish.
 
 ## Press kit
 
