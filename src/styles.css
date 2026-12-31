@@ -215,6 +215,24 @@ html:not(.js) #tl[data-view] .ev.ff { border-top: 0; }
 .press figcaption { margin-top: var(--s1); font-size: .875rem; color: var(--muted); }
 .press h3 { font: var(--hw) 1.25rem/1.3 var(--f-head); margin-bottom: var(--s1); }
 .press p { margin-bottom: var(--s1); max-width: 56ch; }
+/* several entries share one cell, so the arrows stay still; without JavaScript they are listed one under the other */
+.pr { position: relative; }
+.pr-view { display: grid; gap: var(--s5); }
+.pr-view > .press { align-content: start; }
+html.js .pr-view > .press { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+html.js .pr-view > .press.is-on { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+.pr .mc-nav { justify-content: flex-start; margin-top: var(--s2); }
+.pr .mc-nav .btn { min-width: 44px; padding: 0; }
+.pr .mc-n { font-size: .875rem; }
+.press .play { position: relative; display: block; }
+.play svg { position: absolute; left: 50%; top: 50%; margin: -28px 0 0 -28px; }
+.play circle { fill: rgba(14, 16, 19, .8); stroke: #fff; stroke-width: 1.5; }
+.play path { fill: #fff; }
+@media (min-width: 761px) {
+  html.js .pr:not(.flow) .press > div { padding-bottom: 60px; }
+  .pr:not(.flow) .mc-nav { position: absolute; left: calc(340px + var(--s4)); bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html.js .pr-view > .press, html.js .pr-view > .press.is-on { transition: none; } }
 details.box { border: 1px solid var(--line); padding: 0 var(--s3); margin-top: var(--s5); }
 details.box > summary { cursor: pointer; min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s2); list-style: none; }
 details.box > summary::-webkit-details-marker { display: none; }
@@ -418,6 +436,8 @@ html.lb-open { overflow: hidden; }
   .year { position: static; }
   /* a text version: photos are left out (they load late and would print as empty boxes) */
   .pics .ph, .press figure, .thumbs, .mc { display: none !important; }
+  html.js .pr-view > .press { grid-area: auto; opacity: 1; visibility: visible; }
+  html.js .pr .press > div { padding-bottom: 0; }
   .ev.t-foto, .certs .ev, .certs .ev.anth { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -427,7 +447,7 @@ html.lb-open { overflow: hidden; }
 }
 
 /* ---------- Swipe: vertical movement and pinch zoom stay with the browser ---------- */
-.hero-sangre, .mc-view { touch-action: pan-y pinch-zoom; }
+.hero-sangre, .mc-view, .pr-view { touch-action: pan-y pinch-zoom; }
 
 /* Side projects: the block that closes the journey, and the page it opens */
 .projects-link { margin-top: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s3); }

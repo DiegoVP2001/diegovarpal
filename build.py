@@ -307,6 +307,10 @@ def anthropic_html(lang: str) -> str:
             f'<div class="mc"><div class="mc-view">{"".join(slides)}</div>{nav}</div></article></div></div>')
 
 
+PLAY_ICON = ('<svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27"/>'
+             '<path d="M23 18l16 10-16 10z"/></svg>')
+
+
 def press_html(lang: str) -> str:
     u = C["ui"][lang]
     lun = next(e for e in C["events"] if e["id"] == "lun")
@@ -316,8 +320,21 @@ def press_html(lang: str) -> str:
         img = (f'<figure><a href="{large_url("lun")}" data-lb="{large_url("lun")}">'
                f'{img_tag("lun", u["press_photo_alt"], "(max-width: 760px) 92vw, 340px")}</a>'
                f'<figcaption>{esc(u["press_photo_caption"])}</figcaption></figure>')
-    h = (f'<div class="indent"><div class="press reveal{"" if has_img else " no-img"}">{img}<div>'
-         f'<h3>{esc(u["press_title"])}</h3><p>{rich(u["press_text"])}</p><p>{ext_link(lun["url"], u["press_link"])}</p></div></div>')
+    entries = [f'<article class="press is-on{"" if has_img else " no-img"}">{img}<div>'
+               f'<h3>{esc(u["press_title"])}</h3><p>{rich(u["press_text"])}</p><p>{ext_link(lun["url"], u["press_link"])}</p></div></article>']
+    for p in C["press_more"]:
+        x = p[lang]
+        entries.append(f'<article class="press"><figure><a class="play" href="{esc(p["url"])}" target="_blank" rel="noopener">'
+                       f'{img_tag(p["image"], x["alt"], "(max-width: 760px) 92vw, 340px")}{PLAY_ICON}</a>'
+                       f'<figcaption>{esc(x["caption"])}</figcaption></figure><div>'
+                       f'<h3>{esc(x["title"])}</h3><p>{rich(x["text"])}</p><p>{ext_link(p["url"], x["link"])}</p></div></article>')
+    nav = ""
+    if len(entries) > 1:
+        nav = (f'<div class="mc-nav js-only"><button type="button" class="btn" data-mc="-1" aria-label="{esc(u["prev"])}">←</button>'
+               f'<span class="mc-n" aria-live="polite">1 / {len(entries)}</span>'
+               f'<button type="button" class="btn" data-mc="1" aria-label="{esc(u["next"])}">→</button></div>')
+    h = (f'<div class="indent"><div class="pr reveal{"" if has_img else " flow"}">'
+         f'<div class="pr-view">{"".join(entries)}</div>{nav}</div>')
     # press kit (hidden until clicked)
     kit = (f'<details class="box reveal" id="kit"><summary><b>{esc(u["kit_title"])}</b>'
            f'<span class="small">{esc(u["kit_subtitle"])}</span></summary>'
@@ -430,9 +447,13 @@ def json_ld(lang: str) -> str:
         "workLocation": {"@type": "Place", "name": "Isla de Maipo, Chile"},
         "knowsLanguage": ["es", "en"], "knowsAbout": a["knows_about"], "award": a["awards"],
         "hasCredential": credentials,
-        "subjectOf": {"@type": "NewsArticle", "name": u["press_title"], "description": plain(u["press_text"]),
-                      "url": events["lun"]["url"], "datePublished": "2026-06-04", "inLanguage": "es-CL",
-                      "publisher": org("Las Últimas Noticias")},
+        "subjectOf": [{"@type": "NewsArticle", "name": u["press_title"], "description": plain(u["press_text"]),
+                       "url": events["lun"]["url"], "datePublished": "2026-06-04", "inLanguage": "es-CL",
+                       "publisher": org("Las Últimas Noticias")}]
+                     + [{"@type": "PodcastEpisode", "name": p[lang]["title"], "description": plain(p[lang]["text"]),
+                         "url": p["url"], "episodeNumber": p["episode"], "inLanguage": "es-CL",
+                         "partOfSeries": {"@type": "PodcastSeries", "name": p["series"]}, "publisher": org(p["publisher"]),
+                         **({"datePublished": p["date"]} if p["date"] else {})} for p in C["press_more"]],
     }
     works = []
     for p in C["publications"][lang]:

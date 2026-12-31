@@ -859,7 +859,21 @@
     "summary": {
       "en": "\"It is a way of giving back to the district where I was born\": the story of a UC engineer who returned to his neighborhood to become a math teacher (quote translated from Spanish).",
       "es": "«Es un poco devolverle la mano a la comuna donde nací»: la historia de un ingeniero UC que volvió a su barrio para ser profesor de matemática."
-    }
+    },
+    "more": [
+      {
+        "url": "https://www.youtube.com/watch?v=opybqBF3J7s",
+        "date": null,
+        "title": {
+          "en": "Studio PAES, a video podcast by Puntaje Nacional",
+          "es": "Studio PAES, videopodcast de Puntaje Nacional"
+        },
+        "summary": {
+          "en": "\"Educación y Pasión\" (Education and Passion): the interview they did with me for episode 4, in Spanish.",
+          "es": "\"Educación y Pasión\": la entrevista que me hicieron en el episodio 4."
+        }
+      }
+    ]
   },
   "references": [
     {

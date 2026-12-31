@@ -250,6 +250,7 @@ https://diegovarpal.com/es/proyectos/
 ## Prensa
 
 - [Las Últimas Noticias, 4 de junio de 2026](https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-06-04&EsAviso=0&PaginaId=18&bodyid=0): «Es un poco devolverle la mano a la comuna donde nací»: la historia de un ingeniero UC que volvió a su barrio para ser profesor de matemática.
+- [Studio PAES, videopodcast de Puntaje Nacional](https://www.youtube.com/watch?v=opybqBF3J7s): "Educación y Pasión": la entrevista que me hicieron en el episodio 4.
 
 ## Kit de prensa
 

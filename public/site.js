@@ -112,14 +112,15 @@
     });
   }
 
-  /* ---------- Certificate mini carousel: arrows only, it never moves by itself ---------- */
-  all('.mc').forEach(function (mc) {
-    var slides = all('.mc-slide', mc), out = mc.querySelector('.mc-n'), cur = 0;
+  /* ---------- Certificates and press entries: arrows only, they never move by themselves ---------- */
+  all('.mc, .pr').forEach(function (mc) {
+    var slides = all('.mc-slide, .press', mc), out = mc.querySelector('.mc-n'), cur = 0;
     function go(i) {
       slides[cur].classList.remove('is-on');
       cur = (i + slides.length) % slides.length;
       slides[cur].classList.add('is-on');
-      slides[cur].querySelector('img').loading = 'eager';
+      var img = slides[cur].querySelector('img');
+      if (img) img.loading = 'eager';
       if (out) out.textContent = (cur + 1) + ' / ' + slides.length;
     }
     onSwipe(mc, function (d) { go(cur + d); });
@@ -205,7 +206,7 @@
      The state lives in this tab only and is erased as soon as it is read. */
   (function keepPlace() {
     var KEY = 'lang-switch';
-    var BLOCKS = 'main > section, .hs-rest, .ev, .row, .press, #kit, .ct, footer';
+    var BLOCKS = 'main > section, .hs-rest, .ev, .row, .pr, #kit, .ct, footer';
     var FIELDS = ['name', 'email', 'reason', 'message'];
     function offset() { return header ? header.getBoundingClientRect().bottom : 0; }
     if (langBtn) langBtn.addEventListener('click', function (e) {

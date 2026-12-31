@@ -133,7 +133,8 @@ def diego_md(site, C, lang, path_for, md_path, cv_path, kit_zip, info, today):
         out.append(f"  - {c['title']} ({_months(C, lang, c['date'][:7])}): [{a[lang]['verify']}]({c['url']}) · "
                    f"[PDF]({dom}/certificates/{c['pdf']})")
     lun = next(e for e in C["events"] if e["id"] == "lun")
-    out += ["", f"## {L['press']}", "", f"- [{u['press_title']}]({lun['url']}): {_strip(u['press_text'])}", ""]
+    out += ["", f"## {L['press']}", "", f"- [{u['press_title']}]({lun['url']}): {_strip(u['press_text'])}"]
+    out += [f"- [{p[lang]['title']}]({p['url']}): {_strip(p[lang]['text'])}" for p in C["press_more"]] + [""]
     out += [f"## {L['kit']}", "", f"- {L['zip']}: {dom}{kit_zip}", f"- {L['cv']}: {dom}{cv_path(lang)}", ""]
     out += [f"### {L['bio_short']}", "", C["bio"][lang]["short"], "", f"### {L['bio_medium']}", "", C["bio"][lang]["medium"], ""]
     out += [f"## {L['notes']}", ""] + [f"- {n}" for n in C["agents"][lang]["use_notes"]] + [""]
@@ -245,7 +246,9 @@ def diego_json(site, C, today, path_for, md_path, cv_path, kit_zip, info):
                             "detail": both(lambda l, c=c: c[l]["detail"])} for c in C["certifications"]],
         "courses": [{"date": c["date"], "title": c["title"], "issuer": "Anthropic", "verify_url": c["url"],
                      "pdf": f"{dom}/certificates/{c['pdf']}"} for c in C["anthropic"]["items"]],
-        "press": {"url": lun["url"], "title": both(lambda l: C["ui"][l]["press_title"]), "summary": both(lambda l: _strip(C["ui"][l]["press_text"]))},
+        "press": {"url": lun["url"], "title": both(lambda l: C["ui"][l]["press_title"]), "summary": both(lambda l: _strip(C["ui"][l]["press_text"])),
+                  "more": [{"url": p["url"], "date": p["date"], "title": both(lambda l, p=p: p[l]["title"]),
+                            "summary": both(lambda l, p=p: _strip(p[l]["text"]))} for p in C["press_more"]]},
         "references": C["references"],
         "files": {"llms_txt": dom + "/llms.txt", "llms_txt_es": dom + llms_path(site, "es"), "markdown": {"en": dom + md_path("en"), "es": dom + md_path("es")},
                   "cv_pdf": {"en": dom + cv_path("en"), "es": dom + cv_path("es")}, "press_kit_zip": dom + kit_zip},
